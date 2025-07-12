@@ -60,6 +60,7 @@ create table tasks (
 ### Gate Checklist for Project Phases
 
 - [ ] PRD Approved
+- [ ] Git Log Injection Verified (`inject_git_log.sh`)
 - [ ] Functional Specs Approved
 - [ ] Design Complete
 - [ ] Development Started
@@ -185,5 +186,11 @@ Define the process for handing off tasks between agents.
 <!-- DO NOT EDIT MANUALLY. This section is automatically populated by `inject_git_log.sh` -->
 
 ```text
-[GIT_LOG_PLACEHOLDER]
+ce914c1 2025-07-12 | Test: add trigger comment to test Git log injection
+a17b4b3 2025-07-12 | Fix: safe Git log injection using validated gawk approach
+22ea3d8 2025-07-12 | Locking in full v1 system after restore
+61437d0 2025-07-12 | Trigger Git log injection test
+8b5363f 2025-07-12 | Fix: add injection script and update v1 spec
+f6034ee 2025-07-12 | Test: trigger post-commit log injection
+0182d47 2025-07-12 | Initial commit: Project Template System v1
 ```
