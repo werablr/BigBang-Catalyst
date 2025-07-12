@@ -445,3 +445,42 @@ echo ".DS_Store" > .gitignore
 echo "node_modules/" >> .gitignore
 echo "*.log" >> .gitignore
 
+git add .
+
+**Brian:  /Users/brianrogers/Documents/Projects/Project_Builder_Template % git commit -m "Initial commit: Project Template System v1"
+[main (root-commit) 0182d47] Initial commit: Project Template System v1
+ Committer: Brian Rogers <brianrogers@Brians-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 4 files changed, 5241 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 Project Requirements and Functional Specs Setup v1.txt
+ create mode 100644 Project Requirements and Functional Specs Setup.txt
+ create mode 100644 ProjectTemplateSystem_v1.md
+
+**ChatGPT:
+
+git status
+
+**Brian:
+
+/Users/brianrogers/Documents/Projects/Project_Builder_Template % git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   Project Requirements and Functional Specs Setup v1.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+/Users/brianrogers/Documents/Projects/Project_Builder_Template % 
+
