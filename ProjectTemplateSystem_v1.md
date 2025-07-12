@@ -1,5 +1,5 @@
 # Project Template System v1
-
+<!-- Test edit for Git log hook -->
 ## 1. Overview
 
 This document establishes the **v1 industrial-grade framework** for your Project Template System, incorporating all recommendations for traceability, auditability, and agent-driven workflows. All templates are provided in Markdown format for use in VS Code, with Google Docs as the reference library and Supabase as the metadata and audit system.
