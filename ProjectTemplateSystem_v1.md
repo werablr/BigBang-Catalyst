@@ -26,6 +26,8 @@ This document establishes the **v1 industrial-grade framework** for your Project
     HandoffExample.md
   /Control/
     ProjectControl.md
+  /.git/hooks/
+    post-commit.disabled
 ```
 
 ## 3. Supabase Schema (SupabaseSchema.sql)
@@ -406,4 +408,3 @@ This v1 system is now ready for immediate implementation: **rigid, auditable, ag
 
 Sources
 [1] Project-Requirements-and-Functional-Specs-Setup.txt https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/500ff45a-ac51-4c39-8452-194c0952a9f9/Project-Requirements-and-Functional-Specs-Setup.txt
-
