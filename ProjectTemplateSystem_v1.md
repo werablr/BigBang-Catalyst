@@ -1,5 +1,5 @@
 # Project Template System v1
-<!-- Test edit for Git log hook -->
+<!-- force commit -->
 ## 1. Overview
 
 This document establishes the **v1 industrial-grade framework** for your Project Template System, incorporating all recommendations for traceability, auditability, and agent-driven workflows. All templates are provided in Markdown format for use in VS Code, with Google Docs as the reference library and Supabase as the metadata and audit system.
@@ -404,6 +404,17 @@ blocker_description: [If blocked, why?]
 
 This v1 system is now ready for immediate implementation: **rigid, auditable, agent-ready, and future-proofed for your solo and AI-driven workflows**[1].
 
+
 Sources
 [1] Project-Requirements-and-Functional-Specs-Setup.txt https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/500ff45a-ac51-4c39-8452-194c0952a9f9/Project-Requirements-and-Functional-Specs-Setup.txt
+
+---
+
+### 8. Git Commit Log (Auto-Injected)
+
+<!-- DO NOT EDIT MANUALLY. This section is automatically populated by `inject_git_log.sh` -->
+
+```text
+[GIT_LOG_PLACEHOLDER]
+```
 
