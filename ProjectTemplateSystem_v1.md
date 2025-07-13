@@ -408,3 +408,20 @@ This v1 system is now ready for immediate implementation: **rigid, auditable, ag
 
 Sources
 [1] Project-Requirements-and-Functional-Specs-Setup.txt https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/500ff45a-ac51-4c39-8452-194c0952a9f9/Project-Requirements-and-Functional-Specs-Setup.txt
+
+
+<!-- BEGIN GIT LOG -->
+```log
+e86c5fe (HEAD -> dev, origin/dev) Restore: Verified complete v1 project template system (manual save)
+59d3a14 Restore: Verified complete v1 project template system
+02c0759 Add: docs directory and Control_Document.md for dual injection
+7d6bb66 Enhance: dual Git log injection into template + control doc
+ce914c1 Test: add trigger comment to test Git log injection
+a17b4b3 Fix: safe Git log injection using validated gawk approach
+22ea3d8 Locking in full v1 system after restore
+61437d0 Trigger Git log injection test
+8b5363f Fix: add injection script and update v1 spec
+f6034ee Test: trigger post-commit log injection
+0182d47 Initial commit: Project Template System v1
+```
+<!-- END GIT LOG -->

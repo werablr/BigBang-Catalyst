@@ -1,74 +1,53 @@
 #!/bin/bash
 
-# Safety check: Verify the markdown file exists and is not empty
-if [ ! -s "ProjectTemplateSystem_v1.md" ]; then
-    echo "Error: ProjectTemplateSystem_v1.md is missing or empty"
+set -e
+
+TARGET="ProjectTemplateSystem_v1.md"
+BACKUP="${TARGET}.bak"
+TMP="${TARGET}.tmp"
+LOG_START="<!-- BEGIN GIT LOG -->"
+LOG_END="<!-- END GIT LOG -->"
+
+# 1. Safety: Check file exists and is not empty
+if [ ! -s "$TARGET" ]; then
+    echo "Error: $TARGET is missing or empty"
     exit 1
 fi
 
-# Create a backup before making changes
-cp ProjectTemplateSystem_v1.md ProjectTemplateSystem_v1.md.backup
+# 1.1 Check for presence of both log markers
+if ! grep -q "$LOG_START" "$TARGET" || ! grep -q "$LOG_END" "$TARGET"; then
+    echo "Error: Missing log markers ($LOG_START or $LOG_END) in $TARGET"
+    exit 1
+fi
 
-# Write the latest 30 git commits to a temporary file
-git log --pretty=format:"%h %ad | %s" --date=short | head -n 30 > gitlog.txt
+# 2. Backup
+cp "$TARGET" "$BACKUP"
 
-# Replace the content between ```text and ``` that contains [GIT_LOG_PLACEHOLDER]
-gawk '
-BEGIN {
-    in_block = 0
-    # Read git log into memory
-    while ((getline line < "gitlog.txt") > 0) {
-        log_lines[log_count++] = line
-    }
-    close("gitlog.txt")
-}
-
-# When we find ```text followed by [GIT_LOG_PLACEHOLDER]
-/^```text$/ {
-    print $0  # Print ```text
-    getline   # Read next line
-    if ($0 ~ /\[GIT_LOG_PLACEHOLDER\]/) {
-        # Replace placeholder with actual git log
-        for (i = 0; i < log_count; i++) {
-            print log_lines[i]
+# 3. Inject git log between markers (only if markers exist)
+awk -v start="$LOG_START" -v end="$LOG_END" '
+    BEGIN {inlog=0}
+    $0 ~ start {
+        print
+        print "```log";
+        if (system("git log --oneline --decorate | head -n 30") != 0) {
+            print "Error: git log failed"; exit 1;
         }
-        in_block = 1
-        next
-    } else {
-        # Not our block, print the line we read
-        print $0
+        print "```";
+        inlog=1; next
     }
-}
+    $0 ~ end {inlog=0}
+    !inlog {print}
+' "$BACKUP" > "$TMP"
 
-# When in our block and we find closing ```
-in_block && /^```$/ {
-    print $0
-    in_block = 0
-    next
-}
-
-# Skip lines inside our block
-in_block {
-    next
-}
-
-# Print all other lines
-{
-    print $0
-}
-' ProjectTemplateSystem_v1.md > temp.md
-
-# Verify the new file is not empty and is larger than just the git log
-if [ -s temp.md ] && [ $(wc -l < temp.md) -gt 50 ]; then
-    mv temp.md ProjectTemplateSystem_v1.md
-    echo "Git log successfully injected"
-    rm ProjectTemplateSystem_v1.md.backup
-else
-    echo "Error: Generated file seems corrupted, restoring backup"
-    mv ProjectTemplateSystem_v1.md.backup ProjectTemplateSystem_v1.md
-    rm -f temp.md
+# 4. Validate output
+if [ ! -s "$TMP" ] || [ $(wc -l < "$TMP") -lt 10 ]; then
+    echo "Error: Output file is empty or too small. Restoring backup."
+    mv "$BACKUP" "$TARGET"
+    rm -f "$TMP"
     exit 1
 fi
 
-# Clean up
-rm -f gitlog.txt
+# 5. Replace original
+mv "$TMP" "$TARGET"
+rm -f "$BACKUP"
+echo "SUCCESS: Git log injected into $TARGET"
