@@ -6,25 +6,37 @@
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-    const supabase = createClient(
-      'https://jtjtoyfpzdoddsvwygth.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
-    );
+    const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
+    const supabase = createClient(supabaseUrl, supabaseKey);
 
-    async function loadProjects() {
-      const { data, error } = await supabase.from('projects').select('*');
-      if (error) {
-        console.error('Error loading projects:', error);
-        return;
+    async function fetchGovernanceState() {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('governance_state')
+        .eq('project_code', 'GENESIS')
+        .single();
+
+      const stateElement = document.getElementById('governance-state');
+      if (stateElement) {
+        if (error) {
+          console.error('Error fetching governance state:', error);
+          stateElement.textContent = 'Error ❌';
+        } else {
+          let emoji = '❓';
+          if (data.governance_state === 'pending') emoji = '🟡';
+          else if (data.governance_state === 'approved') emoji = '🟢';
+          else if (data.governance_state === 'rejected') emoji = '🔴';
+          stateElement.textContent = `${emoji} ${data.governance_state}`;
+        }
       }
-
-      console.log('Projects:', data);
     }
 
-    loadProjects();
+    fetchGovernanceState();
   </script>
 </head>
 <body>
+  <p><strong>Governance State:</strong> <span id="governance-state">Loading...</span></p>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
 </body>
 </html>
