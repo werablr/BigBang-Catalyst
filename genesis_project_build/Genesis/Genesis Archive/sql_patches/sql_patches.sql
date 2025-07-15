@@ -16,6 +16,18 @@
       padding: 0.2em 0.5em;
       border-radius: 3px;
     }
+    .status-live {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .status-draft {
+      background-color: #FFC107;
+      color: black;
+    }
+    .status-blocked {
+      background-color: #F44336;
+      color: white;
+    }
   </style>
 </head>
 <body>
@@ -41,7 +53,7 @@
 
         card.innerHTML = `
           <h3>${project.name}</h3>
-          <p><strong>Status:</strong> <span class="status-badge">${project.governance_state}</span></p>
+          <p><strong>Status:</strong> <span class="status-badge status-${project.governance_state.toLowerCase()}">${project.governance_state}</span></p>
           <a href="${project.dashboard_url}" target="_blank">View Dashboard</a>
         `;
 
