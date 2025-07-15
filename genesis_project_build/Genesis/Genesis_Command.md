@@ -5,7 +5,7 @@ You can copy and paste the content below directly into your Genesis_Command.md f
 Markdown
 # 🏛️ Genesis_Command.md — Single Source of Truth (SSoT) for Project Genesis
 
-**Version:** 1.0
+**Version:** 1.1
 **Status:** Active
 **Project Code:** GENESIS-V1
 **Project Owner:** Brian Rogers
@@ -255,7 +255,7 @@ SupabaseSchema.sql comment header.
 Schema change must reference Genesis_Command.md approval.
 
 SQL
--- Controlled by: /genesis/Genesis_Command.md v1.0
+-- Controlled by: /genesis/Genesis_Command.md v1.1
 -- Approved by: Brian Rogers
 -- Last_Updated: YYYY-MM-DD
 
@@ -316,6 +316,51 @@ ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE gates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE change_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+
+-- approvals table
+CREATE TABLE approvals (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  gate_id uuid REFERENCES gates(id),
+  status text NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
+  approved_by text,
+  approved_at timestamp WITH time zone DEFAULT now(),
+  change_summary text
+);
+
+-- dashboard_sync_status table
+CREATE TABLE dashboard_sync_status (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  last_synced_at timestamp WITH time zone DEFAULT now(),
+  status text NOT NULL CHECK (status IN ('synced', 'error', 'pending')),
+  message text
+);
+
+-- governance_state_log table
+CREATE TABLE governance_state_log (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_type text NOT NULL,
+  actor text NOT NULL,
+  summary text NOT NULL,
+  timestamp timestamp WITH time zone DEFAULT now()
+);
+
+-- milestones table
+CREATE TABLE milestones (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  name text NOT NULL,
+  target_date date NOT NULL,
+  status text NOT NULL CHECK (status IN ('not_started', 'in_progress', 'complete')),
+  created_at timestamp WITH time zone DEFAULT now()
+);
+
+-- Enable Row-Level Security on all new tables
+ALTER TABLE approvals ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dashboard_sync_status ENABLE ROW LEVEL SECURITY;
+ALTER TABLE governance_state_log ENABLE ROW LEVEL SECURITY;
+ALTER TABLE milestones ENABLE ROW LEVEL SECURITY;
 3.4 Template Governance
 
 All templates reside in 
