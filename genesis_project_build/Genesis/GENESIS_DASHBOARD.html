@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <title>GENESIS_DASHBOARD</title>
+  <!--
+    GENESIS_DASHBOARD.html
+    This dashboard visualizes real-time governance status and historical transitions for the GENESIS project.
+    It uses Supabase to fetch current project state and change logs, enabling transparent audit and compliance tracking.
+  -->
   <script type="module">
+    // This script fetches the real-time governance status and full change history from Supabase
+    // and updates the dashboard with current status and historical transitions.
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
     const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
@@ -34,10 +41,37 @@
     }
 
     fetchGovernanceState();
+
+    async function fetchGovernanceHistory() {
+      const { data, error } = await supabase
+        .from('governance_state_log')
+        .select('previous_state, new_state, changed_by, changed_at')
+        .eq('project_code', 'GENESIS')
+        .order('changed_at', { ascending: false });
+
+      const list = document.getElementById('governance-history');
+      if (list) {
+        if (error) {
+          console.error('Error fetching governance history:', error);
+          list.innerHTML = '<li>Error loading history ❌</li>';
+          return;
+        }
+
+        list.innerHTML = data.map(row => {
+          const icon = row.previous_state === row.new_state ? '🔁' : row.new_state === 'approved' ? '✅' : '🔄';
+          const date = new Date(row.changed_at).toLocaleString();
+          return `<li>${icon} ${row.previous_state} → ${row.new_state} (by ${row.changed_by}, ${date})</li>`;
+        }).join('');
+      }
+    }
+
+    fetchGovernanceHistory();
   </script>
 </head>
 <body>
   <p><strong>Governance State:</strong> <span id="governance-state">Loading...</span></p>
+  <h3>Governance History</h3>
+  <ul id="governance-history"></ul>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
 </body>
 </html>
