@@ -1,0 +1,927 @@
+Here it is, Brian. The definitive, "bomb-proof," and "industrial-grade" Genesis_Command.md document, incorporating all our discussions, analyses, and refinements. This is the Single Source of Truth that will guide Project Genesis.
+
+You can copy and paste the content below directly into your Genesis_Command.md file in VS Code.
+
+Markdown
+# 🏛️ Genesis_Command.md — Single Source of Truth (SSoT) for Project Genesis
+
+**Version:** 1.0
+**Status:** Active
+**Project Code:** GENESIS-V1
+**Project Owner:** Brian Rogers
+**Authority:** Sole Approval by Brian Rogers
+**Purpose:** This file is the **only authoritative source** for all project governance, architecture, validation, and history related to Project Genesis, which produces the Catalyst Framework. [cite_start]Every decision, rule, and artifact must trace back to this document[cite: 1709, 1710].
+
+---
+
+## ⚠️ CRITICAL AUTHORITY STATEMENT
+
+**Genesis_Command.md is the ONLY source of truth.**
+[cite_start]No other document or agent—human or artificial—may override, bypass, or supersede the policies and logic captured herein[cite: 1711]. [cite_start]Any changes must be approved by **Brian Rogers**, updated here first, then propagated outward[cite: 1712].
+
+---
+
+## 1. Strategic Mandate
+
+### 1.1 Problem Statement
+Initial development conflated the **project** (temporary build effort) with the **product** (reusable framework), resulting in:
+* Authority confusion [cite: 1550]
+* [cite_start]Artifact contamination [cite: 1550]
+* [cite_start]Scalability limitations [cite: 1550]
+* Lack of traceable validation [cite: 1550]
+
+### 1.2 Lifecycle Model: A.1.1 → B.1.1 → C.1.1 → A.1.2
+The following lifecycle is adopted as the foundational rule for how the Catalyst Framework is created, used, and evolved[cite: 1031, 1551].
+
+| Phase     | Code    | Description                                   |
+|-----------|---------|-----------------------------------------------|
+| Genesis   | A.1.1   | Temporary project to create Catalyst v1.0 [cite: 1551] |
+| Catalyst  | B.1.1   | Reusable product cloned by future projects [cite: 1553] |
+| Project   | C.1.1   | Future effort using Catalyst, governed independently [cite: 1554] |
+| Upgrade   | A.1.2   | New Genesis project to build Catalyst v2.0 [cite: 1555] |
+
+#### Lifecycle Visualization
+```mermaid
+graph TD
+    subgraph "Project Genesis v1 (A.1.1)"
+        A[Build Templates] --> B[Validate System]
+    end
+    subgraph "Catalyst Framework v1 (B.1.1)"
+        C[Reusable Product]
+    end
+    subgraph "Future Project (C.1.1)"
+        D[Clone Framework] --> E[Execute New Project]
+    end
+    B --> C
+    C --> D
+    C --> F[Initiate Genesis v2 (A.1.2)]
+    F --> G[Build v2 Templates]
+    G --> H[Validate v2 System]
+    subgraph "Catalyst Framework v2 (B.1.2)"
+        I[Reusable Product v2]
+    end
+    H --> I
+1.3 Strategic Rationale
+
+This bifurcation creates:
+
+Separation of Concerns: Project logic and product artifacts must never mix.
+
+Future-Proofing: Framework must resist drift, misuse, and conflation by future agents.
+
+Agent Enablement: Templates and protocols must support autonomous collaboration and validation.
+
+Clear Authority: One document governs the project; templates govern product usage.
+
+Audit Clarity: Complete traceability of decisions and deliverables.
+
+2. Repository Structure
+/project-system/
+├── /genesis/              # Project Genesis artifacts
+│   ├── Genesis_Command.md # THIS FILE — master record
+│   ├── CHANGELOG.md
+│   ├── GENESIS_DASHBOARD.md # Build dashboard (project only)
+│   └── /archive/          # Legacy sources, all read-only
+│       ├── Control_Document.md
+│       ├── Conflating_the_Project_and_the_Product.txt
+│       ├── Project_Requirements_and_Functional_Specs_Setup_v1.txt
+│       └── ProjectTemplateSystem_v1.md
+│       └── /validation/       # Validation procedures, dry runs, emergencies
+│           ├── DryRun_Criteria.md
+│           ├── Validation_Scripts_Requirements.md
+│           └── Emergency_Procedures.md
+├── /catalyst/             # Reusable product
+│   ├── Catalyst_Framework_v1.md
+│   ├── /Templates/        # All controlled templates
+│   │   ├── ProjectControl.md
+│   │   ├── Dashboard.md
+│   │   ├── PRD.md
+│   │   ├── FS.md
+│   │   ├── PAD.md
+│   │   ├── TS.md
+│   │   ├── ADR.md
+│   │   ├── UG.md
+│   │   ├── PDP.md
+│   │   ├── TP.md
+│   │   ├── CR.md
+│   │   └── OnboardingChecklist.md
+│   └── /Metadata/         # SupabaseSchema.sql, GateChecklist.md
+│       ├── SupabaseSchema.sql
+│       ├── GateChecklist.md
+│       └── Integration_Specifications.md
+├── /scripts/              # Enforcement logic
+│   ├── inject_git_log.sh
+│   ├── validate_separation.sh
+│   └── /requirements/
+└── README.md
+2.1 Authority & Ownership Table
+
+Area
+
+SSoT Document
+
+Directory
+
+Status
+
+Authority
+
+Genesis
+
+Genesis_Command.md
+
+/genesis/
+
+Archived post-release
+
+Brian Rogers 
+
+
+
+Product
+
+Catalyst_Framework_v1.md
+
+/catalyst/
+
+Active
+
+Brian Rogers 
+
+
+
+3. Governance & Change Management
+3.1 Approval Authority Structure
+
+Brian Rogers:
+
+Sole authority for all file changes to 
+
+Genesis_Command.md and subordinate files.
+
+
+
+Final approval on all governance decisions.
+
+Emergency override authority.
+
+Can delegate operational tasks but retains approval authority.
+
+AI Agents (Advisory Only):
+
+Provide recommendations and analysis.
+
+Draft content and proposals.
+
+Execute approved changes.
+
+No independent authority to modify files.
+
+
+
+
+3.2 Change Request Protocol
+
+All changes must follow this process:
+
+Proposal Phase:
+
+AI agent or human proposes change.
+
+Documents rationale and impact.
+
+References affected files and dependencies.
+
+Utilize the 
+
+ChangeRequest.md template located in /catalyst/Templates/.
+
+Review Phase:
+
+Brian reviews proposal with AI agent input.
+
+Considers impact on separation of concerns.
+
+Evaluates risks and mitigation strategies.
+
+Approval Phase:
+
+Brian approves/rejects with documented rationale.
+
+If approved: 
+
+Genesis_Command.md updated first.
+
+Dependent files updated only 
+
+after SSoT change committed.
+
+Implementation Phase:
+
+Changes implemented in dependency order.
+
+Validation scripts executed.
+
+Results logged in 
+
+CHANGELOG.md.
+
+3.3 Supabase Schema Governance
+
+SupabaseSchema.sql is SUBORDINATE to Genesis_Command.md. It must NOT be modified directly.
+
+All schema changes require:
+
+Approval logged in 
+
+Genesis_Command.md.
+
+Genesis_Command.md updated first.
+
+Matching version noted in 
+
+SupabaseSchema.sql comment header.
+
+Schema change must reference Genesis_Command.md approval.
+
+SQL
+-- Controlled by: /genesis/Genesis_Command.md v1.0
+-- Approved by: Brian Rogers
+-- Last_Updated: YYYY-MM-DD
+
+-- projects table
+CREATE TABLE projects (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_code text UNIQUE NOT NULL,
+  name text NOT NULL,
+  status text NOT NULL CHECK (status IN ('planning', 'in_progress', 'completed', 'on_hold')),
+  created_at timestamp WITH time zone DEFAULT now(),
+  updated_at timestamp WITH time zone DEFAULT now()
+);
+
+-- documents table
+CREATE TABLE documents (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  doc_type text NOT NULL,
+  doc_id text UNIQUE NOT NULL,
+  status text NOT NULL CHECK (status IN ('draft', 'review', 'approved', 'published', 'archived')),
+  last_updated timestamp WITH time zone DEFAULT now()
+);
+
+-- gates table
+CREATE TABLE gates (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  gate_number int NOT NULL,
+  status text NOT NULL CHECK (status IN ('open', 'approved', 'blocked')),
+  approved_by text,
+  approved_at timestamp WITH time zone
+);
+
+-- change_requests table
+CREATE TABLE change_requests (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  description text NOT NULL,
+  status text NOT NULL CHECK (status IN ('pending', 'approved', 'rejected', 'resolved')),
+  created_at timestamp WITH time zone DEFAULT now(),
+  resolved_at timestamp WITH time zone
+);
+
+-- audit_logs table
+CREATE TABLE audit_logs (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id uuid REFERENCES projects(id),
+  doc_id text,
+  action text NOT NULL,
+  agent_id text,
+  timestamp timestamp WITH time zone DEFAULT now(),
+  details jsonb
+);
+
+-- Enable Row-Level Security on all tables
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE gates ENABLE ROW LEVEL SECURITY;
+ALTER TABLE change_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+3.4 Template Governance
+
+All templates reside in 
+
+/catalyst/Templates/ and are governed by this document.
+
+
+Template Enforcement Rules:
+
+Must include 
+
+machine-readable YAML front matter.
+
+
+Must include 
+
+Agent Handoff Block.
+
+
+May not be altered unless:
+
+Genesis_Command.md is updated.
+
+Gate review is passed.
+
+Authority is logged.
+
+No changes permitted unless approved and updated in Genesis_Command.md first.
+
+Must reference Genesis_Command.md in YAML front matter.
+
+Must be version-locked and pass gate review before use.
+
+Required YAML Front Matter Example:
+
+YAML
+---
+ssot: /genesis/Genesis_Command.md
+template_version: 1.0.0
+approval_required_by: Brian Rogers
+gate_status: approved
+last_updated: YYYY-MM-DD
+---
+Required Handoff Block (at end of every template):
+
+YAML
+# AGENT HANDOFF BLOCK (DO NOT MODIFY MANUALLY)
+agent_id: [Agent Name]
+timestamp: [YYYY-MM-DDTHH:MM:SSZ]
+session_id: [Git SHA or Manual ID]
+status: [IN_PROGRESS | COMPLETE | BLOCKED | NEEDS_APPROVAL]
+summary: [What was accomplished]
+next_action: [What needs to happen next]
+next_agent: [Assigned agent name]
+blockers: [None or description]
+3.5 Gate-Based Approval System
+
+Project progress occurs via 
+
+Gate Reviews, with each gate requiring specific artifacts and explicit approval.
+
+
+Gate
+
+Artifacts
+
+Criteria
+
+Brian's Sign-off Required
+
+Gate 1
+
+PRD, PAD, Project Folder Initialized 
+
+Structure complete, YAML validated 
+
+Yes 
+
+Gate 2
+
+FS, TS, TP 
+
+Requirements + tests finalized 
+
+Yes 
+
+Gate 3
+
+UG, PDP, CR 
+
+Documentation + deployment reviewed 
+
+Yes 
+
+Gate 4
+
+Dry Run Report, Final Review 
+
+Validation complete, no critical defects 
+
+Yes 
+
+GateChecklist.md must reflect real-time gate status.
+
+No artifact may progress unless marked approved in both:
+
+Supabase (gates table) 
+
+GateChecklist.md 
+
+4. Automation, Validation & Enforcement
+4.1 Automated Controls
+
+Located in /scripts/:
+
+validate_structure.sh
+
+check_conflation.sh
+
+validate_yaml_headers.sh
+
+inject_git_log.sh (Genesis only) 
+
+
+Pre-commit hooks based on these scripts will:
+
+Block edits to archived files and 
+
+Genesis_Command.md (once FINAL).
+
+
+Validate 
+
+Genesis_Command.md structure.
+
+
+Check for conflation (e.g., 
+
+/genesis/ content in /catalyst/).
+
+
+Prevent simultaneous edits to both project and product control docs.
+
+
+
+4.2 Validation Scripts
+
+validate_separation.sh: Audits for project/product cross-contamination.
+
+
+Link checker: Ensures all Markdown links are functional.
+
+
+Template validator: Confirms required front matter and handoff blocks.
+
+
+No Undocumented Work: All work must be documented and tracked. Any deviation from process must be logged and resolved via Change Request.
+
+4.3 Failure Response
+
+Failure Type
+
+Action Required
+
+Schema Drift
+
+Revert, isolate branch, require audit 
+
+Template Tampering
+
+Lock repo, require manual override 
+
+Invalid Gate Skip
+
+Block commit, escalate to audit protocol 
+
+5. Industrial-Grade Framework Specifications
+5.1 Supabase Schema (Reference & Governance)
+
+See 
+
+/catalyst/Metadata/SupabaseSchema.sql for full SQL.
+
+All changes must be approved in 
+
+Genesis_Command.md first.
+
+5.2 Template Library
+
+All templates in Markdown, with machine-readable YAML, agent handoff block, standard sections, version history, and cross-linking.
+
+Templates reside in 
+
+/catalyst/Templates/ and are subordinate to Genesis_Command.md.
+
+5.3 Agent Handoff Protocol
+
+The 
+
+AGENT HANDOFF BLOCK YAML structure is mandatory at the end of all Markdown files in the Catalyst Framework for seamless AI workflow.
+
+
+5.4 Automation & Git Log Injection
+
+inject_git_log.sh is used for auto-injecting commit logs into Genesis build artifacts.
+
+Not used in product templates.
+
+6. Anti-Conflation Controls & Emergency Protocols
+6.1 Meta-Problem Solution
+
+The Catalyst Framework includes built-in controls to prevent future users from repeating the original conflation mistakes.
+
+
+Mandatory Project Declaration (in all ProjectControl.md templates):
+
+Markdown
+## 0.0 PROJECT DECLARATION (MANDATORY - DO NOT SKIP)
+*This section enforces separation of project from product and must be completed before any work begins.*
+
+**This Project's Name (The Build Effort):** [e.g., Project Phoenix]
+**This Project's Deliverable (The Product):** [e.g., Phoenix Mobile App v1.0]
+**Confirmation:** I acknowledge that this ProjectControl.md tracks the PROJECT execution, not the PRODUCT features.
+**Signed:** [Name] **Date:** [YYYY-MM-DD]
+Template-Level Controls:
+
+Every template includes conflation warnings.
+
+Mandatory separation checklists.
+
+References back to governance principles.
+
+Validation prompts before proceeding.
+
+Validation scripts audit for conflation in all new projects.
+
+
+6.2 Emergency Separation Protocol
+
+If contamination or version conflation is detected:
+
+
+STOP all work immediately.
+
+Run validation and audit scripts.
+
+Separate concerns using 
+
+Genesis_Command.md as reference.
+
+Validate separation before resuming work.
+
+Update anti-conflation controls and document lessons learned.
+
+7. Plan of Action & Milestones (POAM)
+7.1 Build Execution Plan
+
+Governance Foundation ✅ COMPLETE
+
+Establish SSoT structure and authority (
+
+Genesis_Command.md).
+
+Codify lifecycle and separation logic.
+
+Archive legacy documents with clear warnings.
+
+Core Template Development 🟡 IN PROGRESS
+
+Create all template files in 
+
+/catalyst/Templates/.
+
+Populate with industrial-grade specifications.
+
+Implement agent handoff protocols and metadata blocks.
+
+Owner: AI Team with Brian's approval.
+
+Metadata & Infrastructure 🟡 IN PROGRESS
+
+Deploy Supabase schema with all required tables.
+
+Create comprehensive validation procedures.
+
+Set up automation script requirements.
+
+Owner: Brian with AI support.
+
+Validation Framework ⏸️ PENDING
+
+Develop comprehensive testing procedures.
+
+Create validation scripts and requirements.
+
+Establish dry run criteria and procedures.
+
+Owner: AI Team with Brian's approval.
+
+System Validation ⏸️ PENDING
+
+Execute full dry run using Catalyst Framework.
+
+Validate all templates and processes.
+
+Confirm anti-conflation controls effectiveness.
+
+Owner: Brian with AI support.
+
+Release & Archive ⏸️ PENDING
+
+Final validation of all deliverables.
+
+Archive Project Genesis build folder.
+
+Release Catalyst Framework v1.0.
+
+Owner: Brian.
+
+7.2 Milestone Status Tracker
+
+Milestone
+
+Target Date
+
+Status
+
+Owner
+
+Blockers
+
+Brian's Approval Status
+
+SSoT & Governance Complete
+
+2025-07-14
+
+✅ Complete
+
+Brian
+
+None
+
+✅ Approved
+
+Template Library Complete
+
+TBD
+
+🟡 In Progress
+
+AI Team
+
+Template creation
+
+⏸️ Pending
+
+Supabase Schema Deployed
+
+TBD
+
+⏸️ Pending
+
+Brian
+
+Template completion
+
+⏸️ Pending
+
+Validation Framework Ready
+
+TBD
+
+⏸️ Pending
+
+AI Team
+
+Infrastructure
+
+⏸️ Pending
+
+Dry Run Successful
+
+TBD
+
+⏸️ Pending
+
+Brian
+
+All components
+
+⏸️ Pending
+
+Framework Released v1.0
+
+TBD
+
+⏸️ Pending
+
+Brian
+
+Dry run success
+
+⏸️ Pending
+
+8. Risk Management & Continuous Improvement
+8.1 Identified Risks & Mitigation
+
+Risk
+
+Mitigation
+
+Drift
+
+Change only via Genesis_Command.md approval 
+
+Schema Conflict
+
+All changes gated + version-locked 
+
+Template Tampering
+
+Pre-commit validation, agent alerts 
+
+Agent Overreach
+
+Authority matrix locked, YAML validated 
+
+Future Conflation
+
+Built-in controls in Catalyst Framework templates 
+
+8.2 Continuous Improvement
+
+Quarterly Review: Assess template/process effectiveness.
+
+Lessons Learned: Log all insights in Genesis_Command.md.
+
+Framework Evolution: New versions require a new Genesis project and SSoT.
+
+9. Handoff & Archival Gate
+9.1 Release Validation Checklist
+
+Brian's Final Approval Required for Each Item:
+
+Templates & Documentation:
+
+[ ] All template files created and validated in 
+
+/catalyst/Templates/.
+
+[ ] Catalyst_Framework_v1.md complete and accurate.
+
+[ ] All internal links verified and functional.
+
+[ ] Documentation in 
+
+/catalyst/ is Genesis-free.
+
+[ ] Brian's approval: [ ] Granted [ ] Pending
+
+Infrastructure & Automation:
+
+[ ] Supabase schema deployed and tested.
+
+[ ] GateChecklist.md finalized and operational.
+
+[ ] All validation script requirements defined.
+
+[ ] Anti-conflation controls tested and effective.
+
+[ ] Brian's approval: [ ] Granted [ ] Pending
+
+System Validation:
+
+[ ] Complete dry run executed successfully.
+
+[ ] All templates tested in real project scenario.
+
+[ ] Framework can be used independently.
+
+[ ] No dependencies on Genesis project files.
+
+[ ] Brian's approval: [ ] Granted [ ] Pending
+
+Archival Preparation:
+
+[ ] Genesis_Command.md marked as FINAL.
+
+[ ] All build artifacts consolidated in 
+
+/genesis/.
+
+[ ] Product folder clean of build-specific content.
+
+[ ] Archive warnings implemented.
+
+[ ] Brian's final sign-off: [ ] Granted [ ] Pending
+
+9.2 Formal Handoff Process
+
+Prerequisites:
+
+All checklist items approved by Brian ✅.
+
+Dry run successful with independent project ✅.
+
+Product deployable without Genesis dependencies ✅.
+
+Documentation complete and Brian-approved ✅.
+
+Archival Actions (Brian's Authority Required):
+
+Mark 
+
+Genesis_Command.md as FINAL and READ-ONLY.
+
+Archive entire 
+
+/genesis/ directory.
+
+Tag Git repository with v1.0 release.
+
+Deliver 
+
+/catalyst/ as standalone Catalyst Framework v1.0.
+
+10. Historical Context & Archive References
+10.1 Source Document Integration Summary
+
+Content from the following original documents has been integrated and synthesized into this Genesis_Command.md:
+
+Control_Document.md: Gate methodology, change control, Git integration, project structure.
+
+Conflating_the_Project_and_the_Product.txt: Lifecycle model and separation theory.
+
+Project_Requirements_and_Functional_Specs_Setup_v1.txt: Supabase specs, metadata rules.
+
+ProjectTemplateSystem_v1.md: Template logic, directory structure.
+
+10.2 Archived Documents Location
+
+All original source documents are preserved in 
+
+/genesis/archive/ for historical context only.
+
+Control_Document.md → Historical project tracking.
+
+Conflating_the_Project_and_the_Product.txt → Problem analysis and solution rationale.
+
+Project_Requirements_and_Functional_Specs_Setup_v1.txt → Original comprehensive requirements.
+
+ProjectTemplateSystem_v1.md → Historical overview and build log.
+
+11. Appendix
+11.1 Glossary
+
+Term
+
+Meaning
+
+SSoT
+
+Single Source of Truth 
+
+PRD
+
+Product Requirements Document 
+
+FS
+
+Functional Specification 
+
+PAD
+
+Project Architecture Document 
+
+TS
+
+Technical Specification 
+
+UG
+
+User Guide 
+
+ADR
+
+Architecture Decision Record 
+
+PDP
+
+Project Deployment Plan 
+
+TP
+
+Test Plan 
+
+CR
+
+Change Request 
+
+POAM
+
+Plan of Action & Milestones 
+
+11.2 Contact & Escalation
+
+Primary Authority: Brian Rogers
+For Emergencies: Contact Brian immediately
+For Clarifications: Submit via AI agent with clear escalation flag
+For Approvals: All requests must go through Brian
+
+END OF DOCUMENT
+
+This Genesis_Command.md serves as the complete and authoritative record for Project Genesis. Upon project completion, this document will be archived as a read-only historical record. All authority rests with Brian Rogers.
+
+
+
+Document Status: Active | Approval Required By: Brian Rogers | Last Updated: 2025-07-14
