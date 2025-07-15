@@ -23,11 +23,12 @@
           console.error('Error fetching governance state:', error);
           stateElement.textContent = 'Error ❌';
         } else {
+          let state = data.governance_state?.replace(/^'+|'+$/g, '').trim();
           let emoji = '❓';
-          if (data.governance_state === 'pending') emoji = '🟡';
-          else if (data.governance_state === 'approved') emoji = '🟢';
-          else if (data.governance_state === 'rejected') emoji = '🔴';
-          stateElement.textContent = `${emoji} ${data.governance_state}`;
+          if (state === 'pending') emoji = '🟡';
+          else if (state === 'approved') emoji = '🟢';
+          else if (state === 'rejected') emoji = '🔴';
+          stateElement.textContent = `${emoji} ${state}`;
         }
       }
     }
