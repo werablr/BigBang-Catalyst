@@ -910,6 +910,78 @@ Display must include:
 
 A “View Full Log” link must connect to the full audit record for the project.
 
+---
+
+## Phase 2.5 Execution Plan - Integrated Recommendations
+
+This execution phase integrates validated recommendations from dGemini and Perplexity into a cohesive, production-grade implementation plan for the GENESIS Dashboard. It ensures traceability, governance, and technical clarity.
+
+### 🧩 Scope
+Implement a modular, auditable dashboard framework connected to Supabase for live project tracking, approvals, and milestone validation.
+
+---
+
+### ✅ Confirmed Prior Work (Foundation Complete)
+- GENESIS_DASHBOARD.html created and versioned
+- Governance artifacts committed: Genesis_Command.md, POAM, Decision_Log
+- Supabase schema and tables created (projects, tasks, approvals, gates, etc.)
+- RLS enabled and tested
+- Project is under GitHub source control with tag `v0.1.0-alpha`
+
+---
+
+### 🔧 Workstream 1: Supabase Integration
+
+**Objective:** Read from live Supabase tables and display real-time dashboard status.
+
+- [ ] Embed Supabase JS Client using secured anon key
+- [ ] Implement `projects`, `tasks`, `approvals` fetch and render
+- [ ] Gate status indicator from `gates` table logic
+- [ ] Read-only version complete and tested in browser
+
+---
+
+### 🧠 Workstream 2: Componentization and Architecture (Perplexity)
+
+**Objective:** Ensure dashboard is modular, extensible, and not hardcoded.
+
+- [ ] Create `<supabase-connector.js>` to centralize DB logic
+- [ ] Isolate rendering logic in `<dashboard-render.js>`
+- [ ] Define interface contracts for `project`, `task`, `gate`, and `approval` rows
+- [ ] Export versioned build to `public/` or `dist/` for deployment
+
+---
+
+### 🛡️ Workstream 3: Governance Reinforcement (dGemini)
+
+**Objective:** Maintain traceable, auditable, and non-conflated project separation.
+
+- [ ] Enforce that GENESIS dashboard components only reference `genesis_*` tables
+- [ ] Create `dashboard_change_log` table in Supabase for config change audits
+- [ ] Validate no Catalyst-linked schema is referenced in dashboard logic
+- [ ] Run `check_dashboard_conflation.sh` pre-push
+
+---
+
+### 📊 Workstream 4: UX + Operator Log (Integrated)
+
+**Objective:** Ensure operators (like Brian) can see what's happening and write logs.
+
+- [ ] Make `GenesisDashBoardDiscussion.txt` live-editable from dashboard (Phase 3)
+- [ ] Add section showing current user (anon) and role
+- [ ] Display RLS result for current user scope (i.e. can they approve?)
+- [ ] Summary banner: `[4 projects] [7 gates open] [3 approvals pending]`
+
+---
+
+### 🚦Exit Criteria for Phase 2.5
+- Live data shown in browser from Supabase
+- No Catalyst references in source
+- Logs, project control, and schema match Genesis_Command.md
+- Tag: `v0.2.0-beta`
+
+---
+
 END OF DOCUMENT
 
 This Genesis_Command.md serves as the complete and authoritative record for Project Genesis. Upon project completion, this document will be archived as a read-only historical record. All authority rests with Brian Rogers.
