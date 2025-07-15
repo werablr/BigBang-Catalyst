@@ -1,58 +1,53 @@
--- patch_rls_policies_2025_07_15.sql
--- Controlled by: /genesis/Genesis_Command.md v1.1
--- Approved by: Brian Rogers
--- Last_Updated: 2025-07-15
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genesis Dashboard</title>
+  <style>
+    .project-card {
+      border: 1px solid #ccc;
+      padding: 1em;
+      margin: 1em 0;
+      border-radius: 5px;
+    }
+    .status-badge {
+      background-color: #eee;
+      padding: 0.2em 0.5em;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="project-container"></div>
 
--- projects
-CREATE POLICY full_access_projects ON projects
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+  <script>
+    window.onload = async function fetchProjects() {
+      const { data, error } = await supabase
+        .from('projects')
+        .select('id, name, governance_state, dashboard_url');
 
--- documents
-CREATE POLICY full_access_documents ON documents
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+      if (error) {
+        console.error('Error loading projects:', error);
+        return;
+      }
 
--- gates
-CREATE POLICY full_access_gates ON gates
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+      const container = document.getElementById('project-container');
+      container.innerHTML = ''; // clear existing
 
--- change_requests
-CREATE POLICY full_access_cr ON change_requests
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+      data.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
 
--- audit_logs
-CREATE POLICY full_access_audit_logs ON audit_logs
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+        card.innerHTML = `
+          <h3>${project.name}</h3>
+          <p><strong>Status:</strong> <span class="status-badge">${project.governance_state}</span></p>
+          <a href="${project.dashboard_url}" target="_blank">View Dashboard</a>
+        `;
 
--- approvals
-CREATE POLICY full_access_approvals ON approvals
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
-
--- dashboard_sync_status
-CREATE POLICY full_access_sync ON dashboard_sync_status
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
-
--- governance_state_log
-CREATE POLICY full_access_gov_log ON governance_state_log
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
-
--- milestones
-CREATE POLICY full_access_milestones ON milestones
-  FOR ALL
-  USING (true)
-  WITH CHECK (true);
+        container.appendChild(card);
+      });
+    };
+  </script>
+</body>
+</html>
