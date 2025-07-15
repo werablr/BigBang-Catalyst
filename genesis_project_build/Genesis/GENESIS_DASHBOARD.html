@@ -4,92 +4,27 @@
   <meta charset="UTF-8" />
   <title>GENESIS_DASHBOARD</title>
   <script type="module">
-    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
     const supabase = createClient(
-      "https://jtjtoyfpzdoddsvwygth.supabase.co",
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE"
+      'https://jtjtoyfpzdoddsvwygth.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
     );
 
-    const projectCode = "GENESIS";
-
-    async function loadData() {
-      const { data: gates } = await supabase.from("gates").select("*").eq("project_code", projectCode);
-      const { data: milestones } = await supabase.from("milestones").select("*").eq("project_code", projectCode);
-      const { data: approvals } = await supabase.from("approvals").select("*").eq("project_code", projectCode);
-      const { data: logs } = await supabase.from("audit_logs").select("*").eq("project_code", projectCode);
-
-      renderStatus(gates, milestones, approvals, logs);
-    }
-
-    function renderStatus(gates, milestones, approvals, logs) {
-      const statusDiv = document.getElementById("status");
-      let html = `<h2>GENESIS DASHBOARD (Read-Only)</h2>`;
-
-      html += `<h3>Gate Status:</h3><ul>`;
-      gates.forEach(g => {
-        html += `<li><strong>${g.name}</strong>: ${g.status}</li>`;
-      });
-      html += `</ul>`;
-
-      const completeMilestones = milestones.filter(m => m.status === "complete").length;
-      const percent = Math.round((completeMilestones / milestones.length) * 100);
-      html += `<p><strong>Milestone Completion:</strong> ${percent}%</p>`;
-
-      const pendingApprovals = approvals.filter(a => a.status !== "approved");
-      if (pendingApprovals.length > 0) {
-        html += `<p style="color:red;"><strong>⚠️ ${pendingApprovals.length} approvals pending!</strong></p>`;
+    async function loadProjects() {
+      const { data, error } = await supabase.from('projects').select('*');
+      if (error) {
+        console.error('Error loading projects:', error);
+        return;
       }
 
-      html += `<h4>Recent Activity:</h4><ul>`;
-      logs.slice(0, 5).forEach(l => {
-        html += `<li>${l.timestamp}: ${l.event}</li>`;
-      });
-      html += `</ul>`;
-
-      statusDiv.innerHTML = html;
+      console.log('Projects:', data);
     }
 
-    loadData();
+    loadProjects();
   </script>
 </head>
 <body>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
 </body>
-<!-- Supabase Client -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/+esm" type="module"></script>
-
-<!-- Data Fetch & Render -->
-<script type="module">
-  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/+esm";
-
-  const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
-  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
-  const supabase = createClient(supabaseUrl, supabaseKey);
-
-  const { data, error } = await supabase.from('projects').select('*');
-  if (error) {
-    console.error('Error fetching projects:', error.message);
-  } else {
-    const container = document.createElement('div');
-    container.innerHTML = `
-      <h2>📋 Active Projects</h2>
-      <table border="1" cellpadding="6" cellspacing="0">
-        <thead>
-          <tr>
-            ${Object.keys(data[0] || {}).map(key => `<th>${key}</th>`).join('')}
-          </tr>
-        </thead>
-        <tbody>
-          ${data.map(row => `
-            <tr>
-              ${Object.values(row).map(value => `<td>${value}</td>`).join('')}
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    `;
-    document.body.appendChild(container);
-  }
-</script>
 </html>
