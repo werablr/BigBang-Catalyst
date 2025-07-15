@@ -56,4 +56,40 @@
 <body>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
 </body>
+<!-- Supabase Client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/+esm" type="module"></script>
+
+<!-- Data Fetch & Render -->
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.42.5/+esm";
+
+  const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
+  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
+  const supabase = createClient(supabaseUrl, supabaseKey);
+
+  const { data, error } = await supabase.from('projects').select('*');
+  if (error) {
+    console.error('Error fetching projects:', error.message);
+  } else {
+    const container = document.createElement('div');
+    container.innerHTML = `
+      <h2>📋 Active Projects</h2>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            ${Object.keys(data[0] || {}).map(key => `<th>${key}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(row => `
+            <tr>
+              ${Object.values(row).map(value => `<td>${value}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+    document.body.appendChild(container);
+  }
+</script>
 </html>
