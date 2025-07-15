@@ -1,3 +1,17 @@
+# macOS
 .DS_Store
-node_modules/
+
+# VS Code
+.vscode/
+
+# Logs and backups
 *.log
+*.bak
+*.tmp
+
+# Node / Python (if used)
+node_modules/
+__pycache__/
+
+# Archives
+/archive/
