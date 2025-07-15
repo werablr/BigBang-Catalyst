@@ -31,10 +31,21 @@
   </style>
 </head>
 <body>
+  <div>
+    <input type="text" id="nameFilter" placeholder="Search by name" />
+    <select id="statusFilter">
+      <option value="">All Statuses</option>
+      <option value="pending">Pending</option>
+      <option value="live">Live</option>
+      <option value="draft">Draft</option>
+      <option value="blocked">Blocked</option>
+    </select>
+  </div>
   <div id="project-container"></div>
 
   <script>
-    window.onload = async function fetchProjects() {
+    window.onload = fetchProjects;
+    async function fetchProjects() {
       const { data, error } = await supabase
         .from('projects')
         .select('id, name, governance_state, dashboard_url');
@@ -47,19 +58,55 @@
       const container = document.getElementById('project-container');
       container.innerHTML = ''; // clear existing
 
-      data.forEach(project => {
+      const nameQuery = document.getElementById('nameFilter').value.toLowerCase();
+      const statusQuery = document.getElementById('statusFilter').value.toLowerCase();
+
+      const filteredData = data.filter(project => {
+        return (
+          project.name.toLowerCase().includes(nameQuery) &&
+          (statusQuery === '' || project.governance_state.toLowerCase() === statusQuery)
+        );
+      });
+
+      filteredData.forEach(project => {
         const card = document.createElement('div');
         card.className = 'project-card';
 
         card.innerHTML = `
           <h3>${project.name}</h3>
-          <p><strong>Status:</strong> <span class="status-badge status-${project.governance_state.toLowerCase()}">${project.governance_state}</span></p>
+          <p><strong>Status:</strong> 
+            <span 
+              class="status-badge status-${project.governance_state.toLowerCase()}" 
+              onclick="showGovernanceHistory('${project.id}')"
+            >
+              ${project.governance_state}
+            </span>
+          </p>
           <a href="${project.dashboard_url}" target="_blank">View Dashboard</a>
         `;
 
         container.appendChild(card);
       });
-    };
+    }
+
+    document.getElementById('nameFilter').addEventListener('input', fetchProjects);
+    document.getElementById('statusFilter').addEventListener('change', fetchProjects);
+
+    supabase
+      .channel('public:projects')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'projects' },
+        (payload) => {
+          console.log('🔄 Detected change:', payload);
+          fetchProjects();
+        }
+      )
+      .subscribe();
+
+    async function showGovernanceHistory(projectId) {
+      alert(`TODO: Fetch history for project ${projectId}`);
+    }
   </script>
 </body>
 </html>
