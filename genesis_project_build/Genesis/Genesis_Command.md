@@ -105,10 +105,11 @@ Audit Clarity: Complete traceability of decisions and deliverables.
 │   │   ├── TP.md
 │   │   ├── CR.md
 │   │   └── OnboardingChecklist.md
-│   └── /Metadata/         # SupabaseSchema.sql, GateChecklist.md
-│       ├── SupabaseSchema.sql
-│       ├── GateChecklist.md
-│       └── Integration_Specifications.md
+│   └── /├── /Metadata/         # SupabaseSchema.sql, GateChecklist.md
+│   ├── SupabaseSchema.sql
+│   ├── SupabaseDashboardSchema.sql
+│   ├── GateChecklist.md
+│   └── Integration_Specifications.md
 ├── /scripts/              # Enforcement logic
 │   ├── inject_git_log.sh
 │   ├── validate_separation.sh
@@ -152,6 +153,15 @@ Brian Rogers
 
 3. Governance & Change Management
 3.1 Approval Authority Structure
+
+### 3.7 Delegation of Authority
+
+Brian Rogers is the sole governance authority for Genesis. He may delegate limited approval or operational responsibilities in writing, with specific scope and duration. All such delegations must be documented here and referenced in the approvals table.
+
+Example:
+- Delegate: Jane Doe
+- Scope: Task approvals for Milestone "Template Library"
+- Duration: 2025-07-16 to 2025-07-23
 
 Brian Rogers:
 
@@ -492,7 +502,7 @@ See
 All changes must be approved in 
 
 Genesis_Command.md first.
-
+SupabaseDashboardSchema.sql contains the enhanced schema needed for dashboard governance, including triggers, RLS, and validation logic. All updates are subordinate to Genesis_Command.md §9.6 and must be version-locked.
 5.2 Template Library
 
 All templates in Markdown, with machine-readable YAML, agent handoff block, standard sections, version history, and cross-linking.
@@ -627,89 +637,14 @@ Owner: Brian.
 
 7.2 Milestone Status Tracker
 
-Milestone
-
-Target Date
-
-Status
-
-Owner
-
-Blockers
-
-Brian's Approval Status
-
-SSoT & Governance Complete
-
-2025-07-14
-
-✅ Complete
-
-Brian
-
-None
-
-✅ Approved
-
-Template Library Complete
-
-TBD
-
-🟡 In Progress
-
-AI Team
-
-Template creation
-
-⏸️ Pending
-
-Supabase Schema Deployed
-
-TBD
-
-⏸️ Pending
-
-Brian
-
-Template completion
-
-⏸️ Pending
-
-Validation Framework Ready
-
-TBD
-
-⏸️ Pending
-
-AI Team
-
-Infrastructure
-
-⏸️ Pending
-
-Dry Run Successful
-
-TBD
-
-⏸️ Pending
-
-Brian
-
-All components
-
-⏸️ Pending
-
-Framework Released v1.0
-
-TBD
-
-⏸️ Pending
-
-Brian
-
-Dry run success
-
-⏸️ Pending
+| Milestone                   | Target Date | Status        | Owner  | Gate | Artifact             | Source | Blockers | Brian's Approval Status |
+|----------------------------|-------------|--------------|--------|------|----------------------|--------|----------|------------------------|
+| SSoT & Governance Complete | 2025-07-14  | ✅ Complete   | Brian  | 1    | Genesis_Command.md   | §3.2   | None     | ✅ Approved            |
+| Template Library Complete  | TBD         | 🟡 In Progress| AI Team| 2    | /catalyst/Templates/ | §5.2   | Template creation | ⏸️ Pending      |
+| Supabase Schema Deployed   | TBD         | ⏸️ Pending    | Brian  | 2    | SupabaseSchema.sql   | §3.3   | Template completion | ⏸️ Pending    |
+| Validation Framework Ready | TBD         | ⏸️ Pending    | AI Team| 3    | Validation_Scripts_Requirements.md | §4.2 | Infrastructure | ⏸️ Pending |
+| Dry Run Successful         | TBD         | ⏸️ Pending    | Brian  | 4    | DryRun_Criteria.md   | §6.2   | All components | ⏸️ Pending         |
+| Framework Released v1.0    | TBD         | ⏸️ Pending    | Brian  | 4    | Catalyst_Framework_v1.md | §9.1 | Dry run success | ⏸️ Pending      |
 
 8. Risk Management & Continuous Improvement
 8.1 Identified Risks & Mitigation
@@ -917,6 +852,63 @@ Primary Authority: Brian Rogers
 For Emergencies: Contact Brian immediately
 For Clarifications: Submit via AI agent with clear escalation flag
 For Approvals: All requests must go through Brian
+
+### 9.10 Gate Validation Protocol
+
+All milestones and tasks linked to a governance gate MUST pass the following conditions before being marked "complete":
+
+- Gate must be marked `approved` in Supabase.gates table
+- Artifact must be present and valid (minimum YAML, correct filename, content completeness)
+- Approver must be `Brian Rogers` or an authorized delegate as defined in §3.7
+
+Automated enforcement scripts will validate these conditions and block dashboard updates otherwise.
+
+### 9.11 Approval Override Governance
+
+Overrides are permitted only under emergency or exceptional conditions. The following process is mandatory:
+
+- Initiated via Change Request (see §8.2.3)
+- `approvals` table must log: override flag, reason, authorizing approver, timestamp
+- Dashboard will show ⚠️ warning next to overridden item
+- Genesis_Command.md §8.2.4 must be updated with override summary
+- All overrides must be reviewed at the next governance gate review
+
+### 9.12 Artifact Completion Standards
+
+A document is considered “complete” only when:
+
+- All required YAML frontmatter fields are populated
+- Document passes structural validation (schema-specific)
+- Final signature block is included (see §4.3.2)
+- It is stored in the correct project directory (e.g., /genesis/ or /templates/)
+- Its version is recorded in Supabase.approvals.change_summary
+
+If any of these are missing, the status remains “in_progress”.
+
+### 9.13 Dashboard Template Cloning Protocol
+
+When instantiating a new Catalyst project:
+
+- Clone the Dashboard Template (`/templates/Dashboard.html`)
+- Perform the following validation checks:
+  - All `Genesis` references removed (text, links, metadata)
+  - Replace project code with `{{PROJECT_CODE}}` variable
+  - Redirect Supabase connections to new instance
+  - Run `check_dashboard_conflation.sh` — must return zero Genesis residues
+- Governance must approve the cloned dashboard before activation
+
+### 9.14 Dashboard Audit Trail Requirements
+
+Each dashboard must expose a real-time view of the last 5 changes, sourced from Supabase.audit_logs.
+
+Display must include:
+- Timestamp
+- Entity (gate, milestone, task)
+- Change summary
+- Actor (human/system)
+- Validation status
+
+A “View Full Log” link must connect to the full audit record for the project.
 
 END OF DOCUMENT
 
