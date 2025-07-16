@@ -955,6 +955,22 @@ Display must include:
 
 A “View Full Log” link must connect to the full audit record for the project.
 
+### 9.15 Task-Gate Linkage Requirements
+
+Each task in the Supabase `tasks` table must contain a `gate_id` field referencing a valid `id` in the `gates` table.
+
+This linkage:
+- Ensures traceability between implementation work and approval gates.
+- Enables validation logic to verify that no task proceeds without formal governance.
+- Supports automated dashboard rendering and enforcement logic under §9.0.3.
+
+This schema requirement is enforced by:
+- A foreign key constraint in Supabase (see SupabaseSchema.sql).
+- Validation scripts under /scripts/.
+- Real-time validators embedded in GENESIS_DASHBOARD.html.
+
+No task may be marked “done” or “complete” unless its corresponding gate has `status = 'approved'` in Supabase and has passed all criteria defined in §9.10.
+
 ---
 
 ## Phase 2.5 Execution Plan - Integrated Recommendations
