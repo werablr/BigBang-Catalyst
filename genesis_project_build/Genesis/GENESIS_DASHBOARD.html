@@ -71,7 +71,7 @@
     async function fetchGates() {
       const { data, error } = await supabase
         .from('gates')
-        .select('id, gate_name, status, approved_by, updated_at')
+        .select('id, name, status, approved_by, approved_on')
         .eq('project_code', 'GENESIS')
         .order('id');
 
@@ -86,10 +86,10 @@
         const statusIcon = g.status === 'approved' ? '🟢' : g.status === 'pending' ? '🟡' : '❌';
         return `<tr>
           <td>${g.id}</td>
-          <td>${g.gate_name}</td>
+          <td>${g.name}</td>
           <td>${statusIcon} ${g.status}</td>
           <td>${g.approved_by || '—'}</td>
-          <td>${new Date(g.updated_at).toLocaleString()}</td>
+          <td>${new Date(g.approved_on).toLocaleString()}</td>
         </tr>`;
       });
       table.innerHTML = header + rows.join('');
