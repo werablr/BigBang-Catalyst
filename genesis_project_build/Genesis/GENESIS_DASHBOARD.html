@@ -99,25 +99,22 @@
     async function fetchTasks() {
       const { data, error } = await supabase
         .from('tasks')
-        .select('id, description, status, gate_id, assigned_to')
-        .eq('project_code', 'GENESIS')
+        .select('id, description, status')
         .order('id');
 
       const table = document.getElementById('tasks-table');
       if (error || !Array.isArray(data)) {
-        table.innerHTML = '<tr><td colspan="5">Error loading tasks ❌</td></tr>';
+        table.innerHTML = '<tr><td colspan="3">Error loading tasks ❌</td></tr>';
         return;
       }
 
-      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th><th>Gate ID</th><th>Assigned To</th></tr>';
+      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th></tr>';
       const rows = data.map(t => {
-        const statusIcon = t.status === 'complete' ? '✅' : t.status === 'pending' ? '🟡' : '❌';
+        const statusIcon = t.status === 'done' ? '✅' : t.status === 'in-progress' ? '🟡' : '❌';
         return `<tr>
           <td>${t.id}</td>
           <td>${t.description}</td>
           <td>${statusIcon} ${t.status}</td>
-          <td>${t.gate_id}</td>
-          <td>${t.assigned_to || '—'}</td>
         </tr>`;
       });
       table.innerHTML = header + rows.join('');
