@@ -66,6 +66,65 @@
     }
 
     fetchGovernanceHistory();
+
+    // Fetch and render current gates
+    async function fetchGates() {
+      const { data, error } = await supabase
+        .from('gates')
+        .select('id, gate_name, status, approved_by, updated_at')
+        .eq('project_code', 'GENESIS')
+        .order('id');
+
+      const table = document.getElementById('gates-table');
+      if (error || !Array.isArray(data)) {
+        table.innerHTML = '<tr><td colspan="5">Error loading gates ❌</td></tr>';
+        return;
+      }
+
+      const header = '<tr><th>Gate ID</th><th>Name</th><th>Status</th><th>Approved By</th><th>Updated At</th></tr>';
+      const rows = data.map(g => {
+        const statusIcon = g.status === 'approved' ? '🟢' : g.status === 'pending' ? '🟡' : '❌';
+        return `<tr>
+          <td>${g.id}</td>
+          <td>${g.gate_name}</td>
+          <td>${statusIcon} ${g.status}</td>
+          <td>${g.approved_by || '—'}</td>
+          <td>${new Date(g.updated_at).toLocaleString()}</td>
+        </tr>`;
+      });
+      table.innerHTML = header + rows.join('');
+    }
+
+    // Fetch and render current tasks
+    async function fetchTasks() {
+      const { data, error } = await supabase
+        .from('tasks')
+        .select('id, description, status, gate_id, assigned_to')
+        .eq('project_code', 'GENESIS')
+        .order('id');
+
+      const table = document.getElementById('tasks-table');
+      if (error || !Array.isArray(data)) {
+        table.innerHTML = '<tr><td colspan="5">Error loading tasks ❌</td></tr>';
+        return;
+      }
+
+      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th><th>Gate ID</th><th>Assigned To</th></tr>';
+      const rows = data.map(t => {
+        const statusIcon = t.status === 'complete' ? '✅' : t.status === 'pending' ? '🟡' : '❌';
+        return `<tr>
+          <td>${t.id}</td>
+          <td>${t.description}</td>
+          <td>${statusIcon} ${t.status}</td>
+          <td>${t.gate_id}</td>
+          <td>${t.assigned_to || '—'}</td>
+        </tr>`;
+      });
+      table.innerHTML = header + rows.join('');
+    }
+
+    fetchGates();
+    fetchTasks();
   </script>
 </head>
 <body>
@@ -73,5 +132,9 @@
   <h3>Governance History</h3>
   <ul id="governance-history"></ul>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
+  <h3>Current Gates</h3>
+  <table id="gates-table" border="1" style="margin-bottom: 20px;"></table>
+  <h3>Current Tasks</h3>
+  <table id="tasks-table" border="1"></table>
 </body>
 </html>
