@@ -29,6 +29,29 @@
 
     fetchViewerInfo();
 
+    // Test RLS access on tasks table as anon role
+    async function testRLSAccess() {
+      const rlsStatus = document.getElementById('rls-status');
+
+      try {
+        const { data, error, status } = await supabase
+          .from('tasks')
+          .select('id')
+          .limit(1);
+
+        if (error || status === 403) {
+          rlsStatus.textContent = '❌ RLS policy blocking access to tasks table (anon role)';
+        } else {
+          rlsStatus.textContent = '✅ RLS access verified for tasks table (anon role)';
+        }
+      } catch (e) {
+        rlsStatus.textContent = '❌ RLS test failed due to unexpected error';
+        console.error('RLS test error:', e);
+      }
+    }
+
+    testRLSAccess();
+
     async function fetchGovernanceState() {
       const { data, error } = await supabase
         .from('projects')
@@ -207,6 +230,7 @@
 <body>
   <p><strong>Phase 1 – Governance Approval:</strong> <span id="governance-state">Loading...</span></p>
   <div id="viewer-info" style="margin: 10px 0; font-family: sans-serif;">Loading viewer info...</div>
+  <div id="rls-status" style="margin: 10px 0; font-style: italic; font-family: sans-serif;">Checking RLS access...</div>
   <div id="sync-status" style="margin: 10px 0; font-weight: bold; font-family: sans-serif;">Checking sync status...</div>
   <div id="phase-tracker" style="margin: 20px 0; font-family: sans-serif;">
     <h3>📘 Project Phase Tracker</h3>
@@ -216,7 +240,7 @@
       <li>🔒 Phase 3 – Deployment</li>
     </ul>
   </div>
-  <h3>Governance History</h3>
+  <h3>Phase 1 History</h3>
   <ul id="governance-history"></ul>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
   <h3>Current Gate Plan Approval</h3>
