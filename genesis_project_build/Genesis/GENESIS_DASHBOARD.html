@@ -179,11 +179,35 @@
     fetchGates();
     fetchTasks();
     fetchAuditLogs();
+
+    // Fetch and display dashboard sync status
+    async function fetchSyncStatus() {
+      const { data, error } = await supabase
+        .from('dashboard_sync_status')
+        .select('last_synced_at, status')
+        .eq('project_code', 'GENESIS')
+        .single();
+
+      const syncBanner = document.getElementById('sync-status');
+      if (error || !data) {
+        syncBanner.textContent = '❗ Sync status unavailable';
+      } else {
+        const lastSync = new Date(data.last_synced_at).toLocaleString();
+        const statusIcon = data.status === 'in-sync' ? '✅' : '❗';
+        const statusText = data.status === 'in-sync' 
+          ? `Dashboard is synced with Genesis_Command.md as of ${lastSync}`
+          : `Dashboard is out of sync — last update ${lastSync}`;
+        syncBanner.textContent = `${statusIcon} ${statusText}`;
+      }
+    }
+
+    fetchSyncStatus();
   </script>
 </head>
 <body>
   <p><strong>Governance State:</strong> <span id="governance-state">Loading...</span></p>
   <div id="viewer-info" style="margin: 10px 0; font-family: sans-serif;">Loading viewer info...</div>
+  <div id="sync-status" style="margin: 10px 0; font-weight: bold; font-family: sans-serif;">Checking sync status...</div>
   <h3>Governance History</h3>
   <ul id="governance-history"></ul>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
