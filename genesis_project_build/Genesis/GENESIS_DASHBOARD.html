@@ -141,8 +141,35 @@
       table.innerHTML = header + rows.join('');
     }
 
+    async function fetchAuditLogs() {
+      const { data, error } = await supabase
+        .from('audit_logs')
+        .select('timestamp, severity, event_type, table_name, actor, action_summary')
+        .eq('project_code', 'GENESIS')
+        .order('timestamp', { ascending: false })
+        .limit(5);
+
+      const table = document.getElementById('audit-log-table');
+      if (error || !Array.isArray(data)) {
+        table.innerHTML = '<tr><td colspan="6">Error loading audit logs ❌</td></tr>';
+        return;
+      }
+
+      const header = '<tr><th>When</th><th>Severity</th><th>Event</th><th>Table</th><th>By</th><th>Summary</th></tr>';
+      const rows = data.map(e => `<tr>
+        <td>${new Date(e.timestamp).toLocaleString()}</td>
+        <td>${e.severity || 'info'}</td>
+        <td>${e.event_type}</td>
+        <td>${e.table_name}</td>
+        <td>${e.actor}</td>
+        <td>${e.action_summary || '—'}</td>
+      </tr>`);
+      table.innerHTML = header + rows.join('');
+    }
+
     fetchGates();
     fetchTasks();
+    fetchAuditLogs();
   </script>
 </head>
 <body>
@@ -154,5 +181,7 @@
   <table id="gates-table" border="1" style="margin-bottom: 20px;"></table>
   <h3>Current Tasks</h3>
   <table id="tasks-table" border="1"></table>
+  <h3>Recent Audit Log Events</h3>
+  <table id="audit-log-table" border="1"></table>
 </body>
 </html>
