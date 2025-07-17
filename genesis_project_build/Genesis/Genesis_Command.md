@@ -971,6 +971,18 @@ This schema requirement is enforced by:
 
 No task may be marked “done” or “complete” unless its corresponding gate has `status = 'approved'` in Supabase and has passed all criteria defined in §9.10.
 
+### 9.16 Task Decomposition & Subtask Traceability
+
+Some implementation tasks involve multiple distinct execution steps (e.g., front-end display logic, back-end policy enforcement, documentation updates). In these cases:
+
+- Tasks must be decomposed into atomic subtasks, each representing a separate action unit.
+- Subtasks may be stored in a dedicated `subtasks` table linked to `tasks.id`, or as structured JSON within a `details` field on the `tasks` table.
+- The dashboard must support drill-down visibility to list and display subtask status under each parent task.
+- A parent task may not be marked `done` unless all subtasks are marked `done`.
+- Governance approval is invalid if any approved gate includes tasks marked `done` but containing incomplete subtasks.
+
+This rule ensures accurate representation of partial implementation and enforces execution-level traceability within governance reviews.
+
 ---
 
 ## Phase 2.5 Execution Plan - Integrated Recommendations
