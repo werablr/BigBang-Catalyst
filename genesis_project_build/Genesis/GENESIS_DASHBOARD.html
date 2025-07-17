@@ -201,9 +201,39 @@
 
     fetchGates();
     fetchTasks();
-    fetchAuditLogs();
+    async function fetchSubtasks() {
+      const { data: subtasks, error } = await supabase
+        .from('subtasks')
+        .select('id, task_id, description, status');
 
-    // Fetch and display dashboard sync status
+      if (error) {
+        console.error('Error fetching subtasks:', error);
+        return;
+      }
+
+      const taskTable = document.getElementById('tasks-table');
+      if (!taskTable) return;
+
+      const taskRows = taskTable.getElementsByTagName('tr');
+
+      for (let i = 1; i < taskRows.length; i++) {
+        const taskId = taskRows[i].children[0].textContent;
+        const childSubtasks = subtasks.filter(st => st.task_id === taskId);
+        if (childSubtasks.length > 0) {
+          const subtaskHTML = childSubtasks.map(st => {
+            const icon = st.status === 'done' ? '✅' :
+                         st.status === 'in-progress' ? '🟡' : '❌';
+            return `<div style="padding-left: 20px;">${icon} ${st.description}</div>`;
+          }).join('');
+          const subtaskRow = document.createElement('tr');
+          subtaskRow.innerHTML = `<td colspan="4">${subtaskHTML}</td>`;
+          taskRows[i].after(subtaskRow);
+        }
+      }
+    }
+
+    fetchSubtasks();
+
     async function fetchSyncStatus() {
       const { data, error } = await supabase
         .from('dashboard_sync_status')
