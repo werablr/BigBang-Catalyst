@@ -17,6 +17,18 @@
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
     const supabase = createClient(supabaseUrl, supabaseKey);
 
+    async function fetchViewerInfo() {
+      const { data: { user }, error } = await supabase.auth.getUser();
+      const viewerInfo = document.getElementById('viewer-info');
+      if (error || !user) {
+        viewerInfo.textContent = '🔒 Not authenticated (anon access)';
+      } else {
+        viewerInfo.textContent = `👤 ${user.email || 'authenticated user'} | Role: authenticated`;
+      }
+    }
+
+    fetchViewerInfo();
+
     async function fetchGovernanceState() {
       const { data, error } = await supabase
         .from('projects')
@@ -174,6 +186,7 @@
 </head>
 <body>
   <p><strong>Governance State:</strong> <span id="governance-state">Loading...</span></p>
+  <div id="viewer-info" style="margin: 10px 0; font-family: sans-serif;">Loading viewer info...</div>
   <h3>Governance History</h3>
   <ul id="governance-history"></ul>
   <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
@@ -182,6 +195,7 @@
   <h3>Current Tasks</h3>
   <table id="tasks-table" border="1"></table>
   <h3>Recent Audit Log Events</h3>
+  <p><a href="https://jtjtoyfpzdoddsvwygth.supabase.co/project/audit_logs" target="_blank">🔍 View Full Log</a></p>
   <table id="audit-log-table" border="1"></table>
 </body>
 </html>
