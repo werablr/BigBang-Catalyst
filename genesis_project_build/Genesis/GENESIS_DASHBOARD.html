@@ -95,28 +95,49 @@
       table.innerHTML = header + rows.join('');
     }
 
-    // Fetch and render current tasks
+    // Fetch and render current tasks with gate validation
     async function fetchTasks() {
-      const { data, error } = await supabase
+      const { data: gates, error: gatesError } = await supabase
+        .from('gates')
+        .select('id, status');
+
+      const { data: tasks, error: tasksError } = await supabase
         .from('tasks')
-        .select('id, description, status')
+        .select('id, description, status, gate_id')
         .order('id');
 
       const table = document.getElementById('tasks-table');
-      if (error || !Array.isArray(data)) {
-        table.innerHTML = '<tr><td colspan="3">Error loading tasks ❌</td></tr>';
+      if (gatesError || tasksError || !Array.isArray(tasks)) {
+        table.innerHTML = '<tr><td colspan="4">Error loading tasks ❌</td></tr>';
         return;
       }
 
-      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th></tr>';
-      const rows = data.map(t => {
-        const statusIcon = t.status === 'done' ? '✅' : t.status === 'in-progress' ? '🟡' : '❌';
+      const gateMap = new Map(gates.map(g => [g.id, g.status]));
+
+      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th><th>Validation</th></tr>';
+      const rows = tasks.map(t => {
+        const statusIcon = t.status === 'done' ? '✅' :
+                           t.status === 'in-progress' ? '🟡' : '❌';
+
+        let validation = '';
+        if (!t.gate_id) {
+          validation = '⚠️ Missing gate_id';
+        } else if (!gateMap.has(t.gate_id)) {
+          validation = '⚠️ Gate not found';
+        } else if (gateMap.get(t.gate_id) !== 'approved') {
+          validation = '❌ Gate not approved';
+        } else {
+          validation = '✅ Valid';
+        }
+
         return `<tr>
           <td>${t.id}</td>
           <td>${t.description}</td>
           <td>${statusIcon} ${t.status}</td>
+          <td>${validation}</td>
         </tr>`;
       });
+
       table.innerHTML = header + rows.join('');
     }
 
