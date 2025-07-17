@@ -156,7 +156,7 @@
     async function fetchAuditLogs() {
       const { data, error } = await supabase
         .from('audit_logs')
-        .select('timestamp, severity, event_type, table_name, actor, action_summary')
+        .select('timestamp, actor, event')
         .eq('project_code', 'GENESIS')
         .order('timestamp', { ascending: false })
         .limit(5);
@@ -167,14 +167,11 @@
         return;
       }
 
-      const header = '<tr><th>When</th><th>Severity</th><th>Event</th><th>Table</th><th>By</th><th>Summary</th></tr>';
+      const header = '<tr><th>When</th><th>By</th><th>Event</th></tr>';
       const rows = data.map(e => `<tr>
         <td>${new Date(e.timestamp).toLocaleString()}</td>
-        <td>${e.severity || 'info'}</td>
-        <td>${e.event_type}</td>
-        <td>${e.table_name}</td>
         <td>${e.actor}</td>
-        <td>${e.action_summary || '—'}</td>
+        <td>${e.event}</td>
       </tr>`);
       table.innerHTML = header + rows.join('');
     }
