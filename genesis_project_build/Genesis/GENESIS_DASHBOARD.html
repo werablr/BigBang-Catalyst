@@ -2,287 +2,504 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>GENESIS_DASHBOARD</title>
-  <!--
-    GENESIS_DASHBOARD.html
-    This dashboard visualizes real-time governance status and historical transitions for the GENESIS project.
-    It uses Supabase to fetch current project state and change logs, enabling transparent audit and compliance tracking.
-  -->
+  <title>GENESIS Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header Section */
+    .header {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .project-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .phase-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .current-phase {
+      font-size: 16px;
+      color: #666;
+    }
+
+    .progress-badge {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1976d2;
+      transition: width 0.3s ease;
+    }
+
+    /* Phase Tabs */
+    .phase-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phase-tab {
+      padding: 10px 20px;
+      border: none;
+      background: #f0f0f0;
+      color: #666;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .phase-tab:hover {
+      background: #e0e0e0;
+    }
+
+    .phase-tab.active {
+      background: #1976d2;
+      color: white;
+    }
+
+    /* Main Layout */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+    }
+
+    /* Task Panel */
+    .task-panel {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .task-header {
+      padding: 20px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .task-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .view-toggles {
+      display: flex;
+      gap: 8px;
+    }
+
+    .view-toggle {
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      color: #666;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .view-toggle:hover {
+      background: #f0f0f0;
+    }
+
+    .view-toggle.active {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    /* Task List */
+    .task-list {
+      padding: 16px;
+    }
+
+    .task-item {
+      margin-bottom: 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .task-item:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .task-row {
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .expand-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .expand-icon svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+
+    .expand-icon.expanded svg {
+      transform: rotate(90deg);
+    }
+
+    .status-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .task-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .task-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Subtask Container */
+    .subtask-container {
+      border-left: 2px solid #e0e0e0;
+      margin-left: 32px;
+      padding-left: 16px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .subtask-item {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .subtask-item:hover {
+      background: #f5f5f5;
+    }
+
+    .subtask-name {
+      font-size: 14px;
+    }
+
+    /* Status Colors */
+    .status-complete { background: #e8f5e9; border-color: #4caf50; }
+    .status-in-progress { background: #fff3e0; border-color: #ff9800; }
+    .status-pending { background: #f5f5f5; border-color: #9e9e9e; }
+
+    /* Detail Panel */
+    .detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .detail-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .detail-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .detail-section {
+      margin-bottom: 20px;
+    }
+
+    .detail-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+    }
+
+    .document-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      color: #1976d2;
+      cursor: pointer;
+    }
+
+    .document-item:hover {
+      text-decoration: underline;
+    }
+
+    /* Status Summary */
+    .status-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .status-count {
+      font-weight: 600;
+    }
+
+    /* Add Task Button */
+    .add-task-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #1976d2;
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+
+    .add-task-btn:hover {
+      background: #1565c0;
+      transform: scale(1.05);
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+
+    /* Sync Status */
+    .sync-status {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-size: 13px;
+      color: #666;
+    }
+
+    .sync-status.synced {
+      border-left: 4px solid #4caf50;
+    }
+
+    .sync-status.out-of-sync {
+      border-left: 4px solid #ff9800;
+    }
+
+    /* Utility Classes */
+    .hidden {
+      display: none;
+    }
+
+    /* Icons */
+    .icon-chevron::before { content: '›'; }
+    .icon-check::before { content: '✓'; color: #4caf50; }
+    .icon-clock::before { content: '⏱'; color: #ff9800; }
+    .icon-circle::before { content: '○'; color: #9e9e9e; }
+    .icon-doc::before { content: '📄'; }
+    .icon-link::before { content: '🔗'; }
+  </style>
   <script type="module">
-    // This script fetches the real-time governance status and full change history from Supabase
-    // and updates the dashboard with current status and historical transitions.
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
     const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
     const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    async function fetchViewerInfo() {
-      const { data: { user }, error } = await supabase.auth.getUser();
-      const viewerInfo = document.getElementById('viewer-info');
-      if (error || !user) {
-        viewerInfo.textContent = '🔒 Not authenticated (anon access)';
-      } else {
-        viewerInfo.textContent = `👤 ${user.email || 'authenticated user'} | Role: authenticated`;
-      }
+    // Global state
+    let currentPhase = 2; // Default to Phase 2 as mentioned
+    let viewMode = 'current';
+    let expandedTasks = new Set();
+    let selectedTask = null;
+    let allTasks = [];
+    let allSubtasks = [];
+    let phases = [
+      { id: 1, name: 'Governance Approval', status: 'complete' },
+      { id: 2, name: 'Build & Configure', status: 'current' },
+      { id: 3, name: 'Deployment', status: 'pending' }
+    ];
+
+    // Initialize dashboard
+    async function init() {
+      setupEventListeners();
+      await fetchAllData();
+      renderDashboard();
     }
 
-    fetchViewerInfo();
+    function setupEventListeners() {
+      // Phase tabs
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('phase-tab')) {
+          const phaseId = parseInt(e.target.dataset.phaseId);
+          setCurrentPhase(phaseId);
+        }
 
-    // Test RLS access on tasks table as anon role
-    async function testRLSAccess() {
-      const rlsStatus = document.getElementById('rls-status');
+        if (e.target.classList.contains('view-toggle')) {
+          setViewMode(e.target.dataset.mode);
+        }
 
+        if (e.target.closest('.expand-icon')) {
+          const taskId = e.target.closest('.task-item').dataset.taskId;
+          toggleTaskExpansion(taskId);
+          e.stopPropagation();
+        }
+
+        if (e.target.closest('.task-row')) {
+          const taskId = e.target.closest('.task-item').dataset.taskId;
+          selectTask(taskId);
+        }
+
+        if (e.target.closest('.subtask-item')) {
+          const subtaskId = e.target.closest('.subtask-item').dataset.subtaskId;
+          selectSubtask(subtaskId);
+        }
+      });
+    }
+
+    async function fetchAllData() {
       try {
-        // Test tasks table access
-        const { data: tasksData, error: tasksError, status: tasksStatus } = await supabase
+        // Fetch tasks
+        const { data: tasksData, error: tasksError } = await supabase
           .from('tasks')
-          .select('id')
-          .limit(1);
+          .select('*')
+          .order('id');
 
-        // Test subtasks table access
-        const { data: subtasksData, error: subtasksError, status: subtasksStatus } = await supabase
+        if (tasksError) throw tasksError;
+        allTasks = tasksData || [];
+
+        // Fetch subtasks
+        const { data: subtasksData, error: subtasksError } = await supabase
           .from('subtasks')
-          .select('id')
-          .limit(1);
+          .select('*');
 
-        let message = '';
-        if (tasksError || tasksStatus === 403) {
-          message += '❌ Tasks table blocked';
-        } else {
-          message += '✅ Tasks table accessible';
-        }
-        
-        if (subtasksError || subtasksStatus === 403) {
-          message += ' | ❌ Subtasks table blocked';
-          console.error('Subtasks RLS error:', subtasksError);
-        } else {
-          message += ' | ✅ Subtasks table accessible';
-        }
-        
-        rlsStatus.textContent = message + ' (anon role)';
-      } catch (e) {
-        rlsStatus.textContent = '❌ RLS test failed due to unexpected error';
-        console.error('RLS test error:', e);
-      }
-    }
+        if (subtasksError) throw subtasksError;
+        allSubtasks = subtasksData || [];
 
-    testRLSAccess();
+        // Fetch sync status
+        await fetchSyncStatus();
 
-    async function fetchGovernanceState() {
-      const { data, error } = await supabase
-        .from('projects')
-        .select('governance_state')
-        .eq('project_code', 'GENESIS')
-        .single();
-
-      const stateElement = document.getElementById('governance-state');
-      if (stateElement) {
-        if (error) {
-          console.error('Error fetching governance state:', error);
-          stateElement.textContent = 'Error ❌';
-        } else {
-          let state = data.governance_state?.replace(/^'+|'+$/g, '').trim();
-          let emoji = '❓';
-          if (state === 'pending') emoji = '🟡';
-          else if (state === 'approved') emoji = '🟢';
-          else if (state === 'rejected') emoji = '🔴';
-          stateElement.textContent = `${emoji} ${state}`;
-        }
-      }
-    }
-
-    fetchGovernanceState();
-
-    async function fetchGovernanceHistory() {
-      const { data, error } = await supabase
-        .from('governance_state_log')
-        .select('previous_state, new_state, changed_by, changed_at')
-        .eq('project_code', 'GENESIS')
-        .order('changed_at', { ascending: false });
-
-      const list = document.getElementById('governance-history');
-      if (list) {
-        if (error) {
-          console.error('Error fetching governance history:', error);
-          list.innerHTML = '<li>Error loading history ❌</li>';
-          return;
-        }
-
-        list.innerHTML = data.map(row => {
-          const icon = row.previous_state === row.new_state ? '🔁' : row.new_state === 'approved' ? '✅' : '🔄';
-          const date = new Date(row.changed_at).toLocaleString();
-          return `<li>${icon} ${row.previous_state} → ${row.new_state} (by ${row.changed_by}, ${date})</li>`;
-        }).join('');
-      }
-    }
-
-    fetchGovernanceHistory();
-
-    // Fetch and render current gates
-    async function fetchGates() {
-      const { data, error } = await supabase
-        .from('gates')
-        .select('id, name, status, approved_by, approved_on')
-        .eq('project_code', 'GENESIS')
-        .order('id');
-
-      const table = document.getElementById('gates-table');
-      if (error || !Array.isArray(data)) {
-        table.innerHTML = '<tr><td colspan="5">Error loading gates ❌</td></tr>';
-        return;
-      }
-
-      const header = '<tr><th>Gate ID</th><th>Name</th><th>Status</th><th>Approved By</th><th>Updated At</th></tr>';
-      const rows = data.map(g => {
-        const statusIcon = g.status === 'approved' ? '🟢' : g.status === 'pending' ? '🟡' : '❌';
-        return `<tr>
-          <td>${g.id}</td>
-          <td>${g.name}</td>
-          <td>${statusIcon} ${g.status}</td>
-          <td>${g.approved_by || '—'}</td>
-          <td>${new Date(g.approved_on).toLocaleString()}</td>
-        </tr>`;
-      });
-      table.innerHTML = header + rows.join('');
-    }
-
-    // Fetch and render current tasks with gate validation
-    async function fetchTasks() {
-      const { data: gates, error: gatesError } = await supabase
-        .from('gates')
-        .select('id, status');
-
-      const { data: tasks, error: tasksError } = await supabase
-        .from('tasks')
-        .select('id, description, status, gate_id')
-        .order('id');
-
-      const table = document.getElementById('tasks-table');
-      if (gatesError || tasksError || !Array.isArray(tasks)) {
-        table.innerHTML = '<tr><td colspan="4">Error loading tasks ❌</td></tr>';
-        return;
-      }
-
-      const gateMap = new Map(gates.map(g => [g.id, g.status]));
-
-      const header = '<tr><th>Task ID</th><th>Description</th><th>Status</th><th>Validation</th></tr>';
-      const rows = tasks.map(t => {
-        const statusIcon = t.status === 'done' ? '✅' :
-                           t.status === 'in-progress' ? '🟡' : '❌';
-
-        let validation = '';
-        if (!t.gate_id) {
-          validation = '⚠️ Missing gate_id';
-        } else if (!gateMap.has(t.gate_id)) {
-          validation = '⚠️ Gate not found';
-        } else if (gateMap.get(t.gate_id) !== 'approved') {
-          validation = '❌ Gate not approved';
-        } else {
-          validation = '✅ Valid';
-        }
-
-        return `<tr>
-          <td>${t.id}</td>
-          <td>${t.description}</td>
-          <td>${statusIcon} ${t.status}</td>
-          <td>${validation}</td>
-        </tr>`;
-      });
-
-      table.innerHTML = header + rows.join('');
-    }
-
-    async function fetchAuditLogs() {
-      const { data, error } = await supabase
-        .from('audit_logs')
-        .select('timestamp, actor, event')
-        .eq('project_code', 'GENESIS')
-        .order('timestamp', { ascending: false })
-        .limit(5);
-
-      const table = document.getElementById('audit-log-table');
-      if (error || !Array.isArray(data)) {
-        table.innerHTML = '<tr><td colspan="6">Error loading audit logs ❌</td></tr>';
-        return;
-      }
-
-      const header = '<tr><th>When</th><th>By</th><th>Event</th></tr>';
-      const rows = data.map(e => `<tr>
-        <td>${new Date(e.timestamp).toLocaleString()}</td>
-        <td>${e.actor}</td>
-        <td>${e.event}</td>
-      </tr>`);
-      table.innerHTML = header + rows.join('');
-    }
-
-    fetchGates();
-    fetchTasks().then(() => {
-      // Add a small delay to ensure DOM is fully updated
-      setTimeout(() => {
-        fetchSubtasks();
-      }, 100);
-    });
-    fetchAuditLogs();
-    fetchSyncStatus();
-    // ✅ fetchSubtasks() renders ALL subtasks recursively via renderSubtaskTree().
-    // DO NOT REMOVE this logic or dashboard will lose hierarchical task depth.
-    async function fetchSubtasks() {
-      const { data: subtasks, error } = await supabase
-        .from('subtasks')
-        .select('id, task_id, description, status');
-
-      if (error) {
-        console.error('Error fetching subtasks:', error);
-        return;
-      }
-
-      console.log('Fetched subtasks:', subtasks);
-
-      const taskTable = document.getElementById('tasks-table');
-      if (!taskTable) {
-        console.error('Tasks table not found');
-        return;
-      }
-
-      const taskRows = taskTable.getElementsByTagName('tr');
-
-      // Index subtasks by task_id
-      const subtasksByTask = new Map();
-
-      for (const st of subtasks) {
-        if (!subtasksByTask.has(st.task_id)) {
-          subtasksByTask.set(st.task_id, []);
-        }
-        subtasksByTask.get(st.task_id).push(st);
-      }
-
-      console.log('Task rows:', taskRows.length);
-      console.log('Subtasks by task:', subtasksByTask);
-
-      for (const [taskId, subtasksList] of subtasksByTask.entries()) {
-        const row = Array.from(taskRows).find(r => {
-          const firstCell = r.children[0];
-          console.log('Checking row:', firstCell?.textContent, 'against taskId:', taskId);
-          return firstCell && firstCell.textContent.trim() === String(taskId).trim();
-        });
-        
-        if (!row) {
-          console.log('No row found for task:', taskId);
-          continue;
-        }
-        
-        // Render all subtasks for this task
-        const subtaskHTML = subtasksList.map(st => {
-          const icon = st.status === 'done' ? '✅' :
-                       st.status === 'in-progress' ? '🟡' : '❌';
-          return `<div>&nbsp;&nbsp;&nbsp;&nbsp;${icon} ${st.description}</div>`;
-        }).join('');
-        
-        const subtaskRow = document.createElement('tr');
-        subtaskRow.innerHTML = `<td colspan="4">${subtaskHTML}</td>`;
-        row.after(subtaskRow);
-        console.log('Added subtasks for task:', taskId);
+      } catch (error) {
+        console.error('Error fetching data:', error);
       }
     }
 
@@ -293,44 +510,342 @@
         .eq('project_code', 'GENESIS')
         .single();
 
-      const syncBanner = document.getElementById('sync-status');
+      const syncElement = document.getElementById('sync-status');
       if (error || !data) {
-        syncBanner.textContent = '❗ Sync status unavailable';
+        syncElement.textContent = '⚠️ Sync status unavailable';
+        syncElement.className = 'sync-status out-of-sync';
       } else {
-        const lastSync = new Date(data.last_synced_at).toLocaleString();
-        const statusIcon = data.status === 'in-sync' ? '✅' : '❗';
-        const statusText = data.status === 'in-sync' 
-          ? `Dashboard is synced with Genesis_Command.md as of ${lastSync}`
-          : `Dashboard is out of sync — last update ${lastSync}`;
-        syncBanner.textContent = `${statusIcon} ${statusText}`;
+        const lastSyncDate = new Date(data.last_synced_at);
+        const lastSync = lastSyncDate.toLocaleString('en-US', {
+          timeZone: 'America/New_York',
+          month: 'numeric',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+        // Determine if EST or EDT based on the date
+        const isDST = lastSyncDate.getMonth() >= 2 && lastSyncDate.getMonth() <= 10;
+        const timezone = isDST ? 'EDT' : 'EST';
+        
+        const isSynced = data.status === 'in-sync';
+        syncElement.textContent = isSynced 
+          ? `✅ Synced at ${lastSync} ${timezone}`
+          : `⚠️ Out of sync - last update ${lastSync} ${timezone}`;
+        syncElement.className = `sync-status ${isSynced ? 'synced' : 'out-of-sync'}`;
       }
     }
 
-    fetchSyncStatus();
+    function setCurrentPhase(phaseId) {
+      currentPhase = phaseId;
+      renderDashboard();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      renderDashboard();
+    }
+
+    function toggleTaskExpansion(taskId) {
+      if (expandedTasks.has(taskId)) {
+        expandedTasks.delete(taskId);
+      } else {
+        expandedTasks.add(taskId);
+      }
+      renderTaskList();
+    }
+
+    function selectTask(taskId) {
+      selectedTask = allTasks.find(t => t.id === taskId);
+      renderDetailPanel();
+    }
+
+    function selectSubtask(subtaskId) {
+      selectedTask = allSubtasks.find(s => s.id === subtaskId);
+      renderDetailPanel();
+    }
+
+    function renderDashboard() {
+      renderHeader();
+      renderTaskList();
+      renderDetailPanel();
+    }
+
+    function renderHeader() {
+      const currentPhaseData = phases.find(p => p.id === currentPhase);
+      const phaseTasks = allTasks.filter(t => t.phase_id === currentPhase);
+      const completedTasks = phaseTasks.filter(t => t.status === 'done').length;
+      const progress = phaseTasks.length > 0 ? Math.round((completedTasks / phaseTasks.length) * 100) : 0;
+
+      document.getElementById('current-phase').textContent = `Phase ${currentPhase}: ${currentPhaseData.name}`;
+      document.getElementById('progress-percent').textContent = `${progress}% Complete`;
+      document.getElementById('progress-fill').style.width = `${progress}%`;
+
+      // Render phase tabs
+      const tabsContainer = document.getElementById('phase-tabs');
+      tabsContainer.innerHTML = phases.map(phase => `
+        <button class="phase-tab ${phase.id === currentPhase ? 'active' : ''}" data-phase-id="${phase.id}">
+          ${phase.name}
+        </button>
+      `).join('');
+    }
+
+    function renderTaskList() {
+      const container = document.getElementById('task-list');
+      const phaseTasks = getFilteredTasks();
+
+      if (phaseTasks.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <div>No tasks found for this phase</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = phaseTasks.map(task => renderTask(task)).join('');
+    }
+
+    function getFilteredTasks() {
+      // Filter by phase_id instead of looking for 'phase-X' in gate_id
+      let tasks = allTasks.filter(t => t.phase_id === currentPhase);
+
+      if (viewMode === 'current') {
+        tasks = tasks.filter(t => t.status === 'in-progress' || 
+          (t.status === 'pending' && tasks.some(pt => pt.status === 'done' && pt.id < t.id)));
+      } else if (viewMode === 'completed') {
+        tasks = tasks.filter(t => t.status === 'done');
+      }
+
+      return tasks;
+    }
+
+    function renderTask(task) {
+      const isExpanded = expandedTasks.has(task.id);
+      const taskSubtasks = allSubtasks.filter(s => s.task_id === task.id && !s.parent_subtask_id);
+      const hasSubtasks = taskSubtasks.length > 0;
+      const statusClass = `status-${task.status === 'done' ? 'complete' : task.status === 'in-progress' ? 'in-progress' : 'pending'}`;
+
+      let html = `
+        <div class="task-item ${statusClass}" data-task-id="${task.id}">
+          <div class="task-row">
+            <div class="expand-icon ${isExpanded ? 'expanded' : ''} ${!hasSubtasks ? 'hidden' : ''}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+            <div class="status-icon">
+              <span class="${getStatusIcon(task.status)}"></span>
+            </div>
+            <div class="task-content">
+              <div class="task-name">${task.description}</div>
+              <div class="task-meta">
+                <div class="task-meta-item">Level A</div>
+                ${task.dependencies ? `<div class="task-meta-item"><span class="icon-link"></span> Dependencies</div>` : ''}
+              </div>
+            </div>
+          </div>
+          ${isExpanded && hasSubtasks ? `
+            <div class="subtask-container">
+              ${taskSubtasks.map(subtask => renderSubtask(subtask, task)).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      return html;
+    }
+
+    function renderSubtask(subtask, parentTask, level = 1) {
+      const childSubtasks = allSubtasks.filter(s => s.parent_subtask_id === subtask.id);
+      const hasChildren = childSubtasks.length > 0;
+      const isExpanded = expandedTasks.has(subtask.id);
+
+      // Smart visibility logic
+      if (viewMode === 'current' && parentTask.status === 'done') return '';
+      if (viewMode === 'current' && level > 1 && subtask.status === 'done') return '';
+
+      let html = `
+        <div class="subtask-item" data-subtask-id="${subtask.id}" style="margin-left: ${(level - 1) * 24}px">
+          <div class="expand-icon ${isExpanded ? 'expanded' : ''} ${!hasChildren ? 'hidden' : ''}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+          <div class="status-icon">
+            <span class="${getStatusIcon(subtask.status)}"></span>
+          </div>
+          <div class="subtask-name">${subtask.description}</div>
+        </div>
+      `;
+
+      if (isExpanded && hasChildren) {
+        html += childSubtasks.map(child => renderSubtask(child, parentTask, level + 1)).join('');
+      }
+
+      return html;
+    }
+
+    function renderDetailPanel() {
+      const detailContainer = document.getElementById('task-details');
+      
+      if (!selectedTask) {
+        detailContainer.innerHTML = '<div style="color: #666; text-align: center;">Select a task to view details</div>';
+        return;
+      }
+
+      detailContainer.innerHTML = `
+        <div class="detail-section">
+          <h4 style="margin-bottom: 8px;">${selectedTask.description || selectedTask.name}</h4>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="${getStatusIcon(selectedTask.status)}"></span>
+            <span style="text-transform: capitalize;">${selectedTask.status}</span>
+          </div>
+        </div>
+        
+        ${selectedTask.start_date ? `
+          <div class="detail-section">
+            <div class="detail-label">Timeline</div>
+            <div class="detail-value">${selectedTask.start_date} - ${selectedTask.end_date || 'TBD'}</div>
+          </div>
+        ` : ''}
+        
+        ${selectedTask.dependencies ? `
+          <div class="detail-section">
+            <div class="detail-label">Dependencies</div>
+            <div class="detail-value">${selectedTask.dependencies}</div>
+          </div>
+        ` : ''}
+      `;
+
+      // Update status summary
+      updateStatusSummary();
+    }
+
+    function updateStatusSummary() {
+      const phaseTasks = allTasks.filter(t => t.phase_id === currentPhase);
+      const pending = phaseTasks.filter(t => t.status === 'pending').length;
+      const inProgress = phaseTasks.filter(t => t.status === 'in-progress').length;
+      const complete = phaseTasks.filter(t => t.status === 'done').length;
+
+      document.getElementById('pending-count').textContent = pending;
+      document.getElementById('in-progress-count').textContent = inProgress;
+      document.getElementById('complete-count').textContent = complete;
+    }
+
+    function getStatusIcon(status) {
+      switch (status) {
+        case 'done':
+        case 'complete':
+          return 'icon-check';
+        case 'in-progress':
+          return 'icon-clock';
+        case 'not-started':
+        case 'pending':
+        default:
+          return 'icon-circle';
+      }
+    }
+
+    // Start the app
+    init();
+
+    // Set up real-time subscriptions
+    supabase
+      .channel('tasks-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
+        fetchAllData().then(renderDashboard);
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'subtasks' }, () => {
+        fetchAllData().then(renderDashboard);
+      })
+      .subscribe();
   </script>
 </head>
 <body>
-  <p><strong>Phase 1 – Governance Approval:</strong> <span id="governance-state">Loading...</span></p>
-  <div id="viewer-info" style="margin: 10px 0; font-family: sans-serif;">Loading viewer info...</div>
-  <div id="rls-status" style="margin: 10px 0; font-style: italic; font-family: sans-serif;">Checking RLS access...</div>
-  <div id="sync-status" style="margin: 10px 0; font-weight: bold; font-family: sans-serif;">Checking sync status...</div>
-  <div id="phase-tracker" style="margin: 20px 0; font-family: sans-serif;">
-    <h3>📘 Project Phase Tracker</h3>
-    <ul>
-      <li>🟢 Phase 1 – Governance Approval</li>
-      <li>🟡 Phase 2 – Build & Configure</li>
-      <li>🔒 Phase 3 – Deployment</li>
-    </ul>
+  <div class="dashboard">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <h1 class="project-title">GENESIS Dashboard</h1>
+        <div class="phase-info">
+          <div class="current-phase" id="current-phase">Phase 2: Build & Configure</div>
+          <div class="progress-badge" id="progress-percent">0% Complete</div>
+        </div>
+      </div>
+      
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      
+      <div class="phase-tabs" id="phase-tabs">
+        <!-- Phase tabs will be rendered here -->
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Task Panel -->
+      <div class="task-panel">
+        <div class="task-header">
+          <h2 class="task-title">Tasks & Gates</h2>
+          <div class="view-toggles">
+            <button class="view-toggle active" data-mode="current">Current Work</button>
+            <button class="view-toggle" data-mode="all">All Tasks</button>
+            <button class="view-toggle" data-mode="completed">Completed</button>
+          </div>
+        </div>
+        <div class="task-list" id="task-list">
+          <div class="loading">Loading tasks...</div>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="detail-panel">
+        <!-- Task Details -->
+        <div class="detail-card">
+          <h3 class="detail-title">Task Details</h3>
+          <div id="task-details">
+            <div style="color: #666; text-align: center;">Select a task to view details</div>
+          </div>
+        </div>
+
+        <!-- Real Status Summary -->
+        <div class="detail-card">
+          <h3 class="detail-title">Real Status</h3>
+          <div class="status-summary">
+            <div class="status-row">
+              <span>Pending Tasks:</span>
+              <span class="status-count" id="pending-count">0</span>
+            </div>
+            <div class="status-row">
+              <span>In Progress:</span>
+              <span class="status-count" id="in-progress-count">0</span>
+            </div>
+            <div class="status-row">
+              <span>Complete:</span>
+              <span class="status-count" id="complete-count">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Task Button -->
+    <button class="add-task-btn" title="Add New Task">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Sync Status -->
+    <div class="sync-status" id="sync-status">Checking sync status...</div>
   </div>
-  <h3>Phase 1 History</h3>
-  <ul id="governance-history"></ul>
-  <div id="status" style="font-family: sans-serif; margin: 20px;"></div>
-  <h3>Current Gate Plan Approval</h3>
-  <table id="gates-table" border="1" style="margin-bottom: 20px;"></table>
-  <h3>Current Tasks Execution</h3>
-  <table id="tasks-table" border="1"></table>
-  <h3>Recent Audit Log Events</h3>
-  <p><a href="https://jtjtoyfpzdoddsvwygth.supabase.co/project/audit_logs" target="_blank">🔍 View Full Log</a></p>
-  <table id="audit-log-table" border="1"></table>
 </body>
 </html>
