@@ -200,11 +200,15 @@
     }
 
     fetchGates();
-    fetchTasks();
+    fetchTasks().then(() => {
+      fetchSubtasks();
+    });
+    fetchAuditLogs();
+    fetchSyncStatus();
     async function fetchSubtasks() {
       const { data: subtasks, error } = await supabase
         .from('subtasks')
-        .select('id, task_id, description, status');
+        .select('id, task_id, description, status, parent_subtask_id');
 
       if (error) {
         console.error('Error fetching subtasks:', error);
@@ -216,23 +220,46 @@
 
       const taskRows = taskTable.getElementsByTagName('tr');
 
+      // Index subtasks by task_id and by parent_subtask_id
+      const subtasksByTask = new Map();
+      const subtasksByParent = new Map();
+
+      for (const st of subtasks) {
+        if (!subtasksByTask.has(st.task_id)) {
+          subtasksByTask.set(st.task_id, []);
+        }
+        subtasksByTask.get(st.task_id).push(st);
+
+        if (!st.parent_subtask_id) continue;
+        if (!subtasksByParent.has(st.parent_subtask_id)) {
+          subtasksByParent.set(st.parent_subtask_id, []);
+        }
+        subtasksByParent.get(st.parent_subtask_id).push(st);
+      }
+
+      function renderSubtaskTree(subtask, level = 1) {
+        const icon = subtask.status === 'done' ? '✅' :
+                     subtask.status === 'in-progress' ? '🟡' : '❌';
+        const indent = '&nbsp;'.repeat(level * 4);
+        let html = `<div>${indent}${icon} ${subtask.description}</div>`;
+        const children = subtasksByParent.get(subtask.id) || [];
+        for (const child of children) {
+          html += renderSubtaskTree(child, level + 1);
+        }
+        return html;
+      }
+
       for (let i = 1; i < taskRows.length; i++) {
         const taskId = taskRows[i].children[0].textContent;
-        const childSubtasks = subtasks.filter(st => st.task_id === taskId);
-        if (childSubtasks.length > 0) {
-          const subtaskHTML = childSubtasks.map(st => {
-            const icon = st.status === 'done' ? '✅' :
-                         st.status === 'in-progress' ? '🟡' : '❌';
-            return `<div style="padding-left: 20px;">${icon} ${st.description}</div>`;
-          }).join('');
+        const directSubtasks = subtasksByTask.get(taskId) || [];
+        if (directSubtasks.length > 0) {
+          const subtaskHTML = directSubtasks.map(st => renderSubtaskTree(st)).join('');
           const subtaskRow = document.createElement('tr');
           subtaskRow.innerHTML = `<td colspan="4">${subtaskHTML}</td>`;
           taskRows[i].after(subtaskRow);
         }
       }
     }
-
-    fetchSubtasks();
 
     async function fetchSyncStatus() {
       const { data, error } = await supabase
