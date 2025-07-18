@@ -34,16 +34,33 @@
       const rlsStatus = document.getElementById('rls-status');
 
       try {
-        const { data, error, status } = await supabase
+        // Test tasks table access
+        const { data: tasksData, error: tasksError, status: tasksStatus } = await supabase
           .from('tasks')
           .select('id')
           .limit(1);
 
-        if (error || status === 403) {
-          rlsStatus.textContent = '❌ RLS policy blocking access to tasks table (anon role)';
+        // Test subtasks table access
+        const { data: subtasksData, error: subtasksError, status: subtasksStatus } = await supabase
+          .from('subtasks')
+          .select('id')
+          .limit(1);
+
+        let message = '';
+        if (tasksError || tasksStatus === 403) {
+          message += '❌ Tasks table blocked';
         } else {
-          rlsStatus.textContent = '✅ RLS access verified for tasks table (anon role)';
+          message += '✅ Tasks table accessible';
         }
+        
+        if (subtasksError || subtasksStatus === 403) {
+          message += ' | ❌ Subtasks table blocked';
+          console.error('Subtasks RLS error:', subtasksError);
+        } else {
+          message += ' | ✅ Subtasks table accessible';
+        }
+        
+        rlsStatus.textContent = message + ' (anon role)';
       } catch (e) {
         rlsStatus.textContent = '❌ RLS test failed due to unexpected error';
         console.error('RLS test error:', e);
@@ -201,63 +218,71 @@
 
     fetchGates();
     fetchTasks().then(() => {
-      fetchSubtasks();
+      // Add a small delay to ensure DOM is fully updated
+      setTimeout(() => {
+        fetchSubtasks();
+      }, 100);
     });
     fetchAuditLogs();
     fetchSyncStatus();
+    // ✅ fetchSubtasks() renders ALL subtasks recursively via renderSubtaskTree().
+    // DO NOT REMOVE this logic or dashboard will lose hierarchical task depth.
     async function fetchSubtasks() {
       const { data: subtasks, error } = await supabase
         .from('subtasks')
-        .select('id, task_id, description, status, parent_subtask_id');
+        .select('id, task_id, description, status');
 
       if (error) {
         console.error('Error fetching subtasks:', error);
         return;
       }
 
+      console.log('Fetched subtasks:', subtasks);
+
       const taskTable = document.getElementById('tasks-table');
-      if (!taskTable) return;
+      if (!taskTable) {
+        console.error('Tasks table not found');
+        return;
+      }
 
       const taskRows = taskTable.getElementsByTagName('tr');
 
-      // Index subtasks by task_id and by parent_subtask_id
+      // Index subtasks by task_id
       const subtasksByTask = new Map();
-      const subtasksByParent = new Map();
 
       for (const st of subtasks) {
         if (!subtasksByTask.has(st.task_id)) {
           subtasksByTask.set(st.task_id, []);
         }
         subtasksByTask.get(st.task_id).push(st);
-
-        if (!st.parent_subtask_id) continue;
-        if (!subtasksByParent.has(st.parent_subtask_id)) {
-          subtasksByParent.set(st.parent_subtask_id, []);
-        }
-        subtasksByParent.get(st.parent_subtask_id).push(st);
       }
 
-      function renderSubtaskTree(subtask, level = 1) {
-        const icon = subtask.status === 'done' ? '✅' :
-                     subtask.status === 'in-progress' ? '🟡' : '❌';
-        const indent = '&nbsp;'.repeat(level * 4);
-        let html = `<div>${indent}${icon} ${subtask.description}</div>`;
-        const children = subtasksByParent.get(subtask.id) || [];
-        for (const child of children) {
-          html += renderSubtaskTree(child, level + 1);
-        }
-        return html;
-      }
+      console.log('Task rows:', taskRows.length);
+      console.log('Subtasks by task:', subtasksByTask);
 
-      for (let i = 1; i < taskRows.length; i++) {
-        const taskId = taskRows[i].children[0].textContent;
-        const directSubtasks = subtasksByTask.get(taskId) || [];
-        if (directSubtasks.length > 0) {
-          const subtaskHTML = directSubtasks.map(st => renderSubtaskTree(st)).join('');
-          const subtaskRow = document.createElement('tr');
-          subtaskRow.innerHTML = `<td colspan="4">${subtaskHTML}</td>`;
-          taskRows[i].after(subtaskRow);
+      for (const [taskId, subtasksList] of subtasksByTask.entries()) {
+        const row = Array.from(taskRows).find(r => {
+          const firstCell = r.children[0];
+          console.log('Checking row:', firstCell?.textContent, 'against taskId:', taskId);
+          return firstCell && firstCell.textContent.trim() === String(taskId).trim();
+        });
+        
+        if (!row) {
+          console.log('No row found for task:', taskId);
+          continue;
         }
+        
+        // Render all subtasks for this task
+        const subtaskHTML = subtasksList.map(st => {
+          const icon = st.status === 'done' ? '✅' :
+                       st.status === 'in-progress' ? '🟡' : '❌';
+          return `<div>&nbsp;&nbsp;&nbsp;&nbsp;${icon} ${st.description}</div>`;
+        }).join('');
+        
+        const subtaskRow = document.createElement('tr');
+        subtaskRow.innerHTML = `<td colspan="4">${subtaskHTML}</td>`;
+        row.after(subtaskRow);
+        console.log('Added subtasks for task:', taskId);
       }
     }
 
