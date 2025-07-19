@@ -1,13 +1,13 @@
-# 🏛️ Project Genesis - Plan of Action & Milestones (POAM) v1.1
+# 🏛️ Project Genesis - Plan of Action & Milestones (POAM) v1.2
 
 **Document Type:** POAM  
 **Project:** Genesis (A.1.1)  
 **Authority:** Brian Rogers  
-**Version:** v1.1  
+**Version:** v1.2  
 **Status:** In Development  
 **Created:** 2025-07-19  
 **Updated:** 2025-07-19  
-**Governance Anchor:** Genesis_Command.md §7.0  
+**Governance Anchor:** Genesis_Command.md §7.0, §9.17  
 **SSoT Reference:** /genesis/Genesis_Command.md
 
 ---
@@ -17,6 +17,7 @@
 - **Gate Linkage:** All tasks must trace to specific gates in Supabase
 - **Validation Requirement:** Every subtask must end with "Test" and "Validate" steps
 - **Template Status:** This POAM will become a reusable template upon project completion
+- **Lifecycle Transition:** At Gate 4, operational governance transfers to Genesis_LifecycleManagement.md
 
 ---
 
@@ -401,53 +402,118 @@
 
 ---
 
-#### **Task 4.2: Catalyst Framework Finalization**
-**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §7.1
+#### **Task 4.2: Catalyst Framework Finalization & Lifecycle Activation**
+**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §7.1, §9.17
 
 **Level B Subtasks:**
 - ⏸️ **Framework Documentation Completion**
+  - Finalize all framework documentation
+  - Validate documentation completeness
+  - Prepare user onboarding materials
+- ⏸️ **Lifecycle Plan Extraction & Approval**
+  - Extract Genesis_LifecycleManagement.md from POAM
+  - Obtain Brian Rogers approval for lifecycle plan
+  - Assign operational owner and support team
+- ⏸️ **Operational Transition Preparation**
+  - Deploy lifecycle dashboard
+  - Configure operational monitoring systems
+  - Establish operational procedures and contacts
 - ⏸️ **Release Preparation**
+  - Prepare Catalyst Framework v1.0 release package
+  - Validate framework independence from Genesis artifacts
+  - Create framework distribution documentation
 
 **Level C Subtasks:**
-- ⏸️ **Finalize Catalyst Framework Documentation**
-- ⏸️ **Prepare Release Package**
+- ⏸️ **Extract Genesis_LifecycleManagement.md from POAM**
+- ⏸️ **Submit Lifecycle Plan for Brian Rogers Approval**
+- ⏸️ **Assign and Train Operational Owner**
+- ⏸️ **Deploy and Test Operational Dashboard**
+- ⏸️ **Configure Real-time Monitoring Systems**
+- ⏸️ **Create Framework Release Package**
+- ⏸️ **Validate Framework Documentation Completeness**
 
 **Level D - Test & Validate:**
-- ⏸️ **Test Framework Completeness**
-- ⏸️ **Validate Release Readiness**
+- ⏸️ **Test Lifecycle Plan Completeness and Operational Readiness**
+- ⏸️ **Validate Framework Release Package**
 
 ---
 
-#### **Task 4.3: Genesis Project Archival**
-**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §7.1
+#### **Task 4.3: Genesis-to-Lifecycle Transition & Project Archival**
+**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §9.17
 
 **Level B Subtasks:**
-- ⏸️ **Project Closure Activities**
-- ⏸️ **Lessons Learned Integration**
+- ⏸️ **Operational Transition Execution**
+  - Activate Genesis_LifecycleManagement.md as operational SSoT
+  - Transfer governance from POAM to lifecycle management
+  - Execute operational readiness validation
+- ⏸️ **POAM & Build Artifact Archival**
+  - Archive Genesis_POAM.md with read-only status
+  - Archive Genesis_Command.md with FINAL status
+  - Archive build dashboard and related tools
+- ⏸️ **Operational Authority Transfer**
+  - Transfer operational responsibility to designated owner
+  - Confirm stakeholder communication channels
+  - Execute final authority validation tests
 
 **Level C Subtasks:**
-- ⏸️ **Archive Genesis Project Files**
-- ⏸️ **Document Lessons Learned**
+- ⏸️ **Activate Operational Lifecycle Dashboard**
+- ⏸️ **Archive Genesis POAM Dashboard (Read-Only)**
+- ⏸️ **Mark Genesis_Command.md as FINAL**
+- ⏸️ **Transfer Supabase Task Ownership to Lifecycle Tables**
+- ⏸️ **Execute Operational Readiness Test Scenarios**
+- ⏸️ **Confirm Operational Owner Authority Transfer**
+- ⏸️ **Validate Emergency Procedures and Contacts**
 
 **Level D - Test & Validate:**
-- ⏸️ **Test Archival Process**
-- ⏸️ **Validate Project Closure**
+- ⏸️ **Test Complete Operational Transition**
+- ⏸️ **Validate Archive Process and Access Controls**
+
+---
+
+#### **Task 4.4: Post-Transition Validation & Project Closure**
+**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §9.17
+
+**Level B Subtasks:**
+- ⏸️ **Operational System Validation**
+  - Validate all operational systems functioning independently
+  - Confirm operational dashboard accuracy and real-time updates
+  - Test operational procedures and escalation paths
+- ⏸️ **Framework Independence Validation**
+  - Confirm Catalyst Framework operates without Genesis dependencies
+  - Validate framework can be used by independent projects
+  - Test framework cloning and instantiation procedures
+- ⏸️ **Project Closure & Lessons Learned**
+  - Document project completion and lessons learned
+  - Archive all project artifacts in /genesis/archive/
+  - Create project closure report and final sign-off
+
+**Level C Subtasks:**
+- ⏸️ **Execute End-to-End Operational Validation Test**
+- ⏸️ **Test Framework Independence with Mock Project**
+- ⏸️ **Validate Operational Dashboard Real-Time Data**
+- ⏸️ **Document Project Lessons Learned**
+- ⏸️ **Create Project Closure Report**
+- ⏸️ **Obtain Final Brian Rogers Sign-Off**
+
+**Level D - Test & Validate:**
+- ⏸️ **Test Complete System Independence**
+- ⏸️ **Validate Project Closure Completeness**
 
 ---
 
 ## 📈 **SUMMARY STATISTICS**
 
 - **Total Gates:** 4
-- **Total Tasks:** 10
-- **Total Level B Subtasks:** 25
-- **Total Level C Subtasks:** 45+
-- **Total Level D Test/Validate Items:** 30+
+- **Total Tasks:** 11
+- **Total Level B Subtasks:** 34
+- **Total Level C Subtasks:** 60+
+- **Total Level D Test/Validate Items:** 40+
 
 **Gate 1 (Complete):** 6 tasks, 18 subtasks ✅  
 **Gate 2 (In Progress):** 5 tasks, 15 subtasks 🟡  
 **Gate 3 (Pending):** 2 tasks, 6 subtasks ⏸️  
-**Gate 4 (Pending):** 3 tasks, 9 subtasks ⏸️  
+**Gate 4 (Pending):** 4 tasks, 21 subtasks ⏸️  
 
 ---
 
-**Document Status:** v1.1 - Comprehensive | **Approval Required By:** Brian Rogers
+**Document Status:** v1.2 - Lifecycle Integration | **Approval Required By:** Brian Rogers

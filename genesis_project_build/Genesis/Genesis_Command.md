@@ -5,8 +5,9 @@ You can copy and paste the content below directly into your Genesis_Command.md f
 Markdown
 # 🏛️ Genesis_Command.md — Single Source of Truth (SSoT) for Project Genesis
 
-**Version:** 1.1
+**Version:** 1.2
 **Status:** Active
+**Updated:** 2025-07-19
 **Project Code:** GENESIS-V1
 **Project Owner:** Brian Rogers
 **Authority:** Sole Approval by Brian Rogers
@@ -61,7 +62,20 @@ graph TD
         I[Reusable Product v2]
     end
     H --> I
-1.3 Strategic Rationale
+
+#### 1.2.1 Operational Lifecycle Integration
+Upon completion of Gate 4, Project Genesis transitions from build phase to operational lifecycle management:
+
+| Phase | Code | Description | Governance Document |
+|-------|------|-------------|-------------------|
+| Genesis Build | A.1.1 | Temporary project to create Catalyst v1.0 | Genesis_Command.md + Genesis_POAM.md |
+| **Catalyst Operations** | **B.1.1-OPS** | **Operational lifecycle management** | **Genesis_LifecycleManagement.md** |
+| Future Projects | C.1.1 | Projects using Catalyst Framework | Project-specific governance |
+| Genesis v2 | A.1.2 | Next generation framework development | New Genesis_Command.md |
+
+The operational phase (B.1.1-OPS) is governed by the extracted lifecycle management plan and operates independently from the archived Genesis build artifacts.
+
+### 1.3 Strategic Rationale
 
 This bifurcation creates:
 
@@ -105,11 +119,13 @@ Audit Clarity: Complete traceability of decisions and deliverables.
 │   │   ├── TP.md
 │   │   ├── CR.md
 │   │   └── OnboardingChecklist.md
-│   └── /├── /Metadata/         # SupabaseSchema.sql, GateChecklist.md
-│   ├── SupabaseSchema.sql
-│   ├── SupabaseDashboardSchema.sql
-│   ├── GateChecklist.md
-│   └── Integration_Specifications.md
+│   ├── /Metadata/         # SupabaseSchema.sql, GateChecklist.md
+│   │   ├── SupabaseSchema.sql
+│   │   ├── SupabaseDashboardSchema.sql
+│   │   ├── GateChecklist.md
+│   │   └── Integration_Specifications.md
+│   └── /LifecyclePlans/   # Operational lifecycle management (post-Gate 4)
+│       └── Genesis_LifecycleManagement.md
 ├── /scripts/              # Enforcement logic
 │   ├── inject_git_log.sh
 │   ├── validate_separation.sh
@@ -471,6 +487,28 @@ Supabase (gates table)
 
 GateChecklist.md 
 
+### 3.8 Lifecycle Management Governance
+
+#### 3.8.1 Lifecycle Plan Authority
+The Genesis_LifecycleManagement.md document becomes the authoritative governance source for operational phase (B.1.1-OPS) upon Gate 4 completion. This document:
+- Is extracted from the Genesis_POAM.md during Gate 4 transition
+- Requires Brian Rogers approval before activation
+- Operates independently from archived Genesis build documents
+- Maintains reference to Genesis_Command.md for historical context
+
+#### 3.8.2 Operational Change Control
+Post-GoLive changes to the Catalyst Framework must follow operational change management:
+- All changes require Change Request via ChangeRequest.md template
+- Operational Owner performs impact assessment
+- Brian Rogers retains final approval authority for all operational changes
+- Changes tracked in operational dashboard, not build POAM
+
+#### 3.8.3 Lifecycle-to-Build Separation
+Strict separation maintained between:
+- **Build Artifacts:** /genesis/ directory (archived post-Gate 4)
+- **Operational Artifacts:** /catalyst/LifecyclePlans/ directory (active post-Gate 4)
+- **Dashboard Governance:** Separate dashboards for build vs. operational phases
+
 4. Automation, Validation & Enforcement
 4.1 Automated Controls
 
@@ -673,6 +711,12 @@ Owner: Brian with AI support.
 Release & Archive ⏸️ PENDING
 
 Final validation of all deliverables.
+
+**Extract and approve Genesis_LifecycleManagement.md**
+
+**Activate operational lifecycle dashboard**
+
+**Transfer operational authority to designated owner**
 
 Archive Project Genesis build folder.
 
@@ -983,6 +1027,30 @@ Some implementation tasks involve multiple distinct execution steps (e.g., front
 
 This rule ensures accurate representation of partial implementation and enforces execution-level traceability within governance reviews.
 
+### 9.17 Lifecycle Plan Extraction Protocol
+
+At Gate 4, the following lifecycle transition procedures are mandatory:
+
+#### 9.17.1 Pre-Activation Requirements
+- [ ] Genesis_LifecycleManagement.md extracted from POAM and approved by Brian Rogers
+- [ ] Operational Owner assigned and trained
+- [ ] Lifecycle dashboard deployed and tested
+- [ ] All monitoring systems operational
+- [ ] Emergency procedures validated
+
+#### 9.17.2 Transition Execution
+- [ ] Archive Genesis_POAM.md and build dashboard (read-only status)
+- [ ] Activate Genesis_LifecycleManagement.md as operational SSoT
+- [ ] Deploy operational dashboard linked to lifecycle plan
+- [ ] Transfer Supabase governance from genesis_* tables to lifecycle_* tables
+- [ ] Execute operational readiness test scenarios
+
+#### 9.17.3 Validation Criteria
+- [ ] Operational dashboard displays real-time lifecycle status
+- [ ] All operational procedures tested successfully
+- [ ] Stakeholder communication channels established
+- [ ] Brian Rogers confirms operational transition complete
+
 ---
 
 ## Phase 2.5 Execution Plan - Integrated Recommendations
@@ -1061,4 +1129,4 @@ This Genesis_Command.md serves as the complete and authoritative record for Proj
 
 
 
-Document Status: Active | Approval Required By: Brian Rogers | Last Updated: 2025-07-14
+Document Status: Active | Approval Required By: Brian Rogers | Last Updated: 2025-07-19
