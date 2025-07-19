@@ -341,6 +341,112 @@
       font-weight: 600;
     }
 
+    /* Lifecycle Readiness Styles */
+    .lifecycle-card {
+      border-left: 4px solid #2196f3;
+    }
+
+    .lifecycle-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lifecycle-phase {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .phase-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .phase-completion {
+      color: #666;
+      font-size: 12px;
+    }
+
+    .phase-bar {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .phase-fill {
+      height: 100%;
+      background: #2196f3;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .transition-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+
+    .checklist-icon {
+      font-size: 12px;
+      width: 16px;
+      text-align: center;
+    }
+
+    .transition-status {
+      margin-top: 8px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .indicator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff9800;
+    }
+
+    .status-indicator.pending .indicator-dot {
+      background: #ff9800;
+    }
+
+    .status-indicator.ready .indicator-dot {
+      background: #4caf50;
+    }
+
+    .status-indicator.transitioning .indicator-dot {
+      background: #2196f3;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
     /* Add Task Button */
     .add-task-btn {
       position: fixed;
@@ -436,7 +542,8 @@
     let phases = [
       { id: 1, name: 'Governance Approval', status: 'complete' },
       { id: 2, name: 'Build & Configure', status: 'current' },
-      { id: 3, name: 'Deployment', status: 'pending' }
+      { id: 3, name: 'Deployment', status: 'pending' },
+      { id: 4, name: 'Release', status: 'pending' }
     ];
 
     // Initialize dashboard
@@ -571,6 +678,7 @@
       renderHeader();
       renderTaskList();
       renderDetailPanel();
+      updateLifecycleReadiness();
     }
 
     function renderHeader() {
@@ -750,6 +858,87 @@
       }
     }
 
+    // Lifecycle management functions
+    function updateLifecycleReadiness() {
+      // Check if we're in phase 4 (Gate 4) to show lifecycle card
+      const lifecycleCard = document.getElementById('lifecycle-card');
+      const isPhase4 = currentPhase === 4;
+      
+      if (!isPhase4) {
+        lifecycleCard.style.display = 'none';
+        return;
+      }
+      
+      lifecycleCard.style.display = 'block';
+      
+      // Get Gate 4 tasks
+      const gate4Tasks = allTasks.filter(t => t.phase_id === 4);
+      const completedGate4 = gate4Tasks.filter(t => t.status === 'done').length;
+      const totalGate4 = gate4Tasks.length;
+      const gate4Percentage = totalGate4 > 0 ? Math.round((completedGate4 / totalGate4) * 100) : 0;
+      
+      // Update Gate 4 progress
+      document.getElementById('gate4-completion').textContent = `${completedGate4}/${totalGate4} tasks`;
+      document.getElementById('gate4-fill').style.width = `${gate4Percentage}%`;
+      
+      // Update lifecycle checklist based on specific task completion
+      updateLifecycleChecklist(gate4Tasks);
+      
+      // Update transition status
+      updateTransitionStatus(gate4Percentage, completedGate4, totalGate4);
+    }
+
+    function updateLifecycleChecklist(gate4Tasks) {
+      // Task 4.2: Catalyst Framework Finalization & Lifecycle Activation
+      const lifecycleTask = gate4Tasks.find(t => t.description && t.description.includes('Lifecycle Activation'));
+      const lifecycleCompleted = lifecycleTask && lifecycleTask.status === 'done';
+      
+      // Get subtasks for more granular checking
+      const lifecycleSubtasks = allSubtasks.filter(s => s.task_id === lifecycleTask?.id);
+      const lifecyclePlanExtracted = lifecycleSubtasks.find(s => s.description?.includes('Lifecycle Plan Extraction'));
+      const operationalOwner = lifecycleSubtasks.find(s => s.description?.includes('Operational Owner'));
+      const lifecycleDashboard = lifecycleSubtasks.find(s => s.description?.includes('Operational Dashboard') || s.description?.includes('Deploy and Test'));
+      const monitoringSystems = lifecycleSubtasks.find(s => s.description?.includes('Monitoring Systems'));
+      
+      // Update checklist items
+      updateChecklistItem('lifecycle-extracted', lifecyclePlanExtracted?.status === 'done');
+      updateChecklistItem('operational-owner', operationalOwner?.status === 'done');
+      updateChecklistItem('lifecycle-dashboard', lifecycleDashboard?.status === 'done');
+      updateChecklistItem('monitoring-systems', monitoringSystems?.status === 'done');
+    }
+
+    function updateChecklistItem(itemId, isCompleted) {
+      const item = document.getElementById(itemId);
+      if (!item) return;
+      
+      const icon = item.querySelector('.checklist-icon');
+      if (isCompleted) {
+        icon.textContent = '✅';
+        icon.style.color = '#4caf50';
+      } else {
+        icon.textContent = '⏸️';
+        icon.style.color = '#ff9800';
+      }
+    }
+
+    function updateTransitionStatus(gate4Percentage, completed, total) {
+      const statusElement = document.getElementById('transition-status');
+      const indicator = statusElement.querySelector('.status-indicator');
+      const dot = indicator.querySelector('.indicator-dot');
+      const text = indicator.querySelector('span:last-child');
+      
+      if (gate4Percentage === 100) {
+        indicator.className = 'status-indicator ready';
+        text.textContent = 'Ready for Operational Transition';
+      } else if (completed > 0) {
+        indicator.className = 'status-indicator transitioning';
+        text.textContent = `Gate 4 Progress: ${completed}/${total} Complete`;
+      } else {
+        indicator.className = 'status-indicator pending';
+        text.textContent = 'Build Phase Active';
+      }
+    }
+
     // Start the app
     init();
 
@@ -830,6 +1019,49 @@
             <div class="status-row">
               <span>Complete:</span>
               <span class="status-count" id="complete-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifecycle Readiness -->
+        <div class="detail-card lifecycle-card" id="lifecycle-card" style="display: none;">
+          <h3 class="detail-title">🔄 Lifecycle Transition Readiness</h3>
+          <div class="lifecycle-progress">
+            <div class="lifecycle-phase">
+              <div class="phase-status">
+                <span class="phase-label">Gate 4 Progress</span>
+                <span class="phase-completion" id="gate4-completion">0/4 tasks</span>
+              </div>
+              <div class="phase-bar">
+                <div class="phase-fill" id="gate4-fill"></div>
+              </div>
+            </div>
+            
+            <div class="transition-checklist">
+              <h4 style="margin: 16px 0 8px 0; font-size: 14px; color: #666;">Pre-Activation Requirements</h4>
+              <div class="checklist-item" id="lifecycle-extracted">
+                <span class="checklist-icon">⏸️</span>
+                <span>Lifecycle Plan Extracted & Approved</span>
+              </div>
+              <div class="checklist-item" id="operational-owner">
+                <span class="checklist-icon">⏸️</span>
+                <span>Operational Owner Assigned</span>
+              </div>
+              <div class="checklist-item" id="lifecycle-dashboard">
+                <span class="checklist-icon">⏸️</span>
+                <span>Lifecycle Dashboard Deployed</span>
+              </div>
+              <div class="checklist-item" id="monitoring-systems">
+                <span class="checklist-icon">⏸️</span>
+                <span>Monitoring Systems Operational</span>
+              </div>
+            </div>
+
+            <div class="transition-status" id="transition-status">
+              <div class="status-indicator pending">
+                <span class="indicator-dot"></span>
+                <span>Build Phase Active</span>
+              </div>
             </div>
           </div>
         </div>
