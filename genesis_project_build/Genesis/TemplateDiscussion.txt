@@ -1,0 +1,400 @@
+**Brian:  we need to start creating templates.  what are the templates we need, what is in the template, and how do we integrate them with the SSoT?  Is there another SSoT template we should be creating in addition?   This is a discussion.  
+
+**ChatGPT:
+
+Based on your current Genesis_POAM.md and Genesis_Command.md, the following templates are mandated, traceable, and governed. We will start by generating template skeletons for each, beginning with the top-priority core templates required at Gate 1 and 2.
+
+⸻
+
+🔧 Priority Template List (from §5.2 and §3.4 of Genesis_Command.md)
+
+✅ Core Templates (Gate 1 & 2 — REQUIRED NOW)
+	1.	PRD.md – Product Requirements Document
+	2.	PAD.md – Project Architecture Document
+	3.	FS.md – Functional Specification
+
+⏸️ Secondary Templates (Gate 2.2+)
+	4.	TS.md – Technical Specification
+	5.	UG.md – User Guide
+	6.	ADR.md – Architecture Decision Record
+	7.	PDP.md – Project Deployment Plan
+	8.	TP.md – Test Plan
+	9.	CR.md – Change Request
+	10.	OnboardingChecklist.md – Team Ramp-Up Tracker
+	11.	Dashboard.md – Runtime dashboard governance
+	12.	ProjectControl.md – Required for every C.1.1 project fork
+
+All templates reside in /catalyst/Templates/, must follow structure rules in Genesis_Command.md §3.4 and §5.2, and include:
+	•	✅ YAML Front Matter (machine-readable)
+	•	✅ Agent Handoff Block (enforced)
+	•	✅ Traceability to Genesis_Command.md
+	•	✅ Version Lock and Gate Status
+	•	✅ Prohibited from referencing Genesis artifacts
+
+⸻
+
+🧱 Suggested Template Structure (per Genesis_Command.md §5.2)
+
+Every template begins with:
+
+---
+ssot: /genesis/Genesis_Command.md
+template_version: 1.0.0
+approval_required_by: Brian Rogers
+gate_status: draft
+last_updated: 2025-07-20
+---
+
+Every template ends with:
+
+# AGENT HANDOFF BLOCK (DO NOT MODIFY MANUALLY)
+agent_id: [Agent Name]
+timestamp: [2025-07-20T00:00:00Z]
+session_id: [Git SHA or Manual ID]
+status: [IN_PROGRESS | COMPLETE | BLOCKED | NEEDS_APPROVAL]
+summary: [What was accomplished]
+next_action: [What needs to happen next]
+next_agent: [Assigned agent name]
+blockers: [None or description]
+
+
+⸻
+
+📁 Next Step
+
+Would you like me to:
+	1.	Begin drafting the PRD.md, PAD.md, and FS.md templates based on the above governance?
+	2.	Bundle all template scaffolds into a /catalyst/Templates/ patch?
+	3.	Only show one as a baseline model?
+
+Let me know how many you want to start with.
+
+**dGemini:
+
+You're absolutely on the right track! Starting with templates is a critical step, and a dedicated governance template is indeed a vital component. It's clear from the 
+
+Genesis_Command.md and Genesis_POAM.md that a robust template system is a core requirement for Project Genesis and the Catalyst Framework. 
+
+
+Let's break down the templates needed, discuss the governance template, and look for gaps and best practices based on the provided documents.
+
+Templates: What's Needed and Why?
+
+The 
+
+Genesis_Command.md and TemplateDiscussion.txt already outline a comprehensive list of templates required for the Catalyst Framework, categorized by priority:
+
+Core Templates (Required Now for Gate 1 & 2):
+
+PRD.md (Product Requirements Document): Essential for defining the "what" of the product.
+
+PAD.md (Project Architecture Document): Crucial for outlining the high-level design and structure of the project.
+
+FS.md (Functional Specification): Details the "how" of the product's functionality. 
+
+Secondary Templates (for Gate 2.2+):
+4.  TS.md (Technical Specification)
+5.  UG.md (User Guide)
+6.  ADR.md (Architecture Decision Record)
+7.  PDP.md (Project Deployment Plan)
+8.  TP.md (Test Plan)
+9.  CR.md (Change Request)
+10. OnboardingChecklist.md (Team Ramp-Up Tracker)
+11. Dashboard.md (Runtime Dashboard Governance)
+12. 
+
+ProjectControl.md (Required for every C.1.1 project fork) 
+
+These templates are critical for:
+
+Standardization: Ensuring all documentation follows a consistent structure and includes necessary information.
+
+Efficiency: Streamlining the creation of new project artifacts.
+
+Traceability: Linking all project decisions and outputs back to the Single Source of Truth (Genesis_Command.md).
+
+Agent Enablement: Facilitating autonomous collaboration and validation by AI agents through structured YAML front matter and Handoff Blocks. 
+
+Anti-Conflation: Preventing the mixing of project-specific information with reusable product artifacts.
+
+The Governance Template: A Crucial Addition
+
+You specifically mentioned the need for a "governance template." While Genesis_Command.md itself is the primary governance document for Project Genesis, the idea of a governance template likely refers to:
+
+ProjectControl.md: This is explicitly listed as a template "Required for every C.1.1 project fork". This document will be the project-specific governance for 
+
+future projects that clone the Catalyst Framework. It includes a mandatory "Project Declaration" section to enforce the separation of project from product. This acts as a template for project-level governance, ensuring future projects inheriting the Catalyst framework adhere to governance principles without conflating with the product itself.
+
+ChangeRequest.md: This template, located in /catalyst/Templates/, is fundamental to the change management protocol outlined in Genesis_Command.md. It ensures all changes follow a defined process, including documenting rationale, impact, and dependencies. This is a key operational governance template.
+
+Genesis_LifecycleManagement.md: While not a general template for new projects, this document is extracted from the Genesis_POAM.md at Gate 4 and becomes the authoritative governance source for the operational phase of Catalyst (B.1.1-OPS). It's a specific governance document for the ongoing management of the Catalyst Framework post-release.
+
+My assessment: You absolutely need a governance template in the form of ProjectControl.md to ensure that every future project built on Catalyst has its own clear governance structure, separate from the core framework. The ChangeRequest.md is also a critical governance template for managing modifications.
+
+Gaps and Best Practices Analysis
+
+Let's look for gaps and best practices, drawing from the provided documents:
+
+Best Practices Identified:
+
+Single Source of Truth (SSoT): Genesis_Command.md is unequivocally defined as the SSoT, which is a foundational best practice for clarity and control.
+
+Strict Authority and Approval: Brian Rogers' sole approval authority for Genesis_Command.md and subsequent propagation of changes is a clear best practice for maintaining control and preventing drift.
+
+Separation of Concerns (Project vs. Product): The explicit bifurcation of temporary build efforts (Project Genesis) from the reusable product (Catalyst Framework) is a crucial best practice to prevent "artifact contamination" and ensure future-proofing. The 
+
+/genesis/ and /catalyst/ directory structure reinforces this. 
+
+Lifecycle Model: The A.1.1 → B.1.1 → C.1.1 → A.1.2 lifecycle model provides a clear roadmap for creation, use, and evolution, promoting predictability.
+
+Gate-Based Approval System: Tying project progress to specific gates with required artifacts and explicit sign-offs ensures quality and control at critical junctures. 
+
+Template Governance: The detailed rules for templates (YAML front matter, Agent Handoff Block, traceability, version locking) are excellent for standardization and automation. 
+
+Automated Enforcement and Validation: The planned pre-commit hooks and validation scripts (validate_structure.sh, check_conflation.sh, validate_yaml_headers.sh, validate_separation.sh) are strong best practices for proactive quality assurance and governance enforcement. 
+
+Auditability: The audit_logs table in Supabase and the requirement for dashboard audit trails are excellent for maintaining a transparent history of changes. 
+
+Delegation Framework: Brian's ability to delegate operational tasks while retaining approval authority is a practical best practice for scalability without loss of control. 
+
+Emergency Protocols: Having defined "Failure Response" actions and an "Emergency Separation Protocol" is crucial for managing unexpected issues and maintaining system integrity. 
+
+Clear Roles for AI Agents: Defining AI agents as "Advisory Only" with no independent authority prevents unintended modifications, which is a critical control. 
+
+Potential Gaps/Areas for Further Consideration:
+
+Template Content Depth: While the structure of the templates is well-defined (YAML, Handoff Block), the documents don't specify the mandatory sections or content within each template (e.g., what must be in a PRD beyond its general purpose). This will be crucial for the AI team creating the templates.
+
+Recommendation: For each core template (PRD, PAD, FS), define a set of mandatory headings/sections that must be present, even if empty initially. This ensures semantic completeness, not just structural.
+
+User Roles and Permissions (beyond Brian): While RLS is enabled in Supabase, the 
+
+Genesis_Command.md primarily focuses on Brian's authority. Future projects (C.1.1) will have their own independent governance. How will user roles and permissions for non-Brian individuals or teams be managed within the Catalyst Framework (B.1.1-OPS) and for future C.1.1 projects?
+
+Recommendation: Develop a more detailed roles and permissions matrix for the operational phase of Catalyst and a guiding principle for how C.1.1 projects should define their own access controls, perhaps within the ProjectControl.md template.
+
+Conflict Resolution for AI Agents: While AI agents are advisory, what's the formal process when an AI agent's recommendation conflicts with Brian's intuition or another human's input?
+
+Recommendation: Add a short section to the Change Request Protocol that specifically addresses conflict resolution when AI agent input is involved, perhaps requiring a documented rationale for overriding an AI's recommendation.
+
+Template Update Process for Catalyst (B.1.1-OPS): Genesis_Command.md governs changes to templates during the Genesis build phase (A.1.1). However, once Catalyst is operational (B.1.1-OPS), how are changes to the core templates in 
+
+/catalyst/Templates/ managed? Will it still require a "new Genesis project" (A.1.2) for minor template updates, or is there a lighter process under Genesis_LifecycleManagement.md?
+
+Recommendation: Clarify the process for updating core templates post-Gate 4. The current model suggests a full A.1.2 for any "Framework Evolution," which might be too heavy for small template refinements. Perhaps Genesis_LifecycleManagement.md could include a specific "Template Maintenance" protocol.
+
+External Dependencies Management: The Genesis_Command.md is very self-referential. What about external dependencies for the Catalyst Framework itself (e.g., third-party libraries, services)? How are their versions, licenses, and security managed and tracked within this governance model?
+
+Recommendation: Consider adding a template (or a section within PAD.md or TS.md) for explicitly listing and governing external dependencies of the Catalyst Framework.
+
+"No Undocumented Work" Enforcement: The principle of "No Undocumented Work" is stated. How will this be 
+
+enforced beyond "logged and resolved via Change Request"? Are there automated checks for unlinked commits, or tasks without corresponding entries?
+
+Recommendation: Explore automated ways to detect work not linked to a task or a change request, perhaps by analyzing Git commit messages against Supabase task IDs.
+
+Training and Onboarding for Future Users (C.1.1): While OnboardingChecklist.md exists, the process for training future project teams to adhere to the rigorous governance of Catalyst (especially the anti-conflation rules) is vital.
+
+Recommendation: Consider a "Framework Adoption Guide" or dedicated training modules that emphasize the core governance principles, especially the project/product separation.
+
+Next Steps (Aligning with ChatGPT's Proposal)
+
+Based on this analysis and the 
+
+TemplateDiscussion.txt, the immediate next step is clear:
+
+Begin drafting the core template skeletons: PRD.md, PAD.md, and FS.md.
+
+Ensure these skeletons strictly adhere to the defined structure: YAML Front Matter, Agent Handoff Block, traceability to 
+
+Genesis_Command.md, version lock, gate status, and no Genesis artifact references. 
+
+Include the mandatory Project Declaration in ProjectControl.md as soon as it's drafted.
+
+This foundational work on templates will be critical for progressing through Gate 2 of the Genesis_POAM.md.
+
+**Perplexity:
+
+# Template Creation: Gap Analysis, Best Practices, Recommendations
+
+## Core Requirements
+
+- **All project and product templates are governed from a Single Source of Truth (SSoT)—Genesis_Command.md**
+- Templates must:
+  - **Reside in `/catalyst/Templates/`**
+  - Include **machine-readable YAML front matter**
+  - Contain an **Agent Handoff Block** at the end
+  - Be version-locked and include gate status
+  - Trace directly to Genesis_Command.md; never reference archived or build-phase Genesis artifacts[2]
+- Core templates for current gates: **PRD.md, PAD.md, FS.md**  
+- Secondary templates (to be prepared next): TS.md, UG.md, ADR.md, PDP.md, TP.md, CR.md, OnboardingChecklist.md, Dashboard.md, ProjectControl.md[1][2][3]
+
+## Best Practices Identified
+
+- **Clear separation of concerns** between project ("Genesis") and product ("Catalyst Framework")
+- Use of **YAML front matter** and the **Agent Handoff Block** in all templates for traceability and machine-readability
+- **Strict approval authority** (solely Brian Rogers or delegated, logged approvals)
+- **Gate-based artifact validation**: Progression locked behind explicit criteria
+- **Automated validation scripts** to enforce structure, prevent project/product conflation, validate YAML and directory placement
+- **Enforced "No Undocumented Work"**: All changes require a Change Request, tracked through CR.md
+- **Mandatory Project Declaration** in every ProjectControl.md ensures project/product separation for all future forks
+- **Comprehensive lifecycle model** (A.1.1 → B.1.1 → C.1.1 → A.1.2) providing upgrade, operational, and archival clarity
+- **Auditability**: All actions and approvals are tracked and queryable via dashboard and Supabase tables[2][3]
+
+## Gap Analysis
+
+| Area                          | Current Practice                                     | Gaps Identified                                                     |
+|-------------------------------|-----------------------------------------------------|---------------------------------------------------------------------|
+| Template Content              | Structure (YAML, Handoff) mandated                  | Specific headings/section content per template not yet specified    |
+| Roles & Permissions           | Sole authority, "advisory" AI agents                | No detailed permission model for C.1.1 projects or future teams     |
+| Change Management             | All changes via CR.md, central approval             | No conflict-resolution protocol when AI recommendations differ      |
+| Template Update Post-Gate 4   | Major updates require new Genesis project           | Unclear if minor updates need full A.1.2 or can use lighter ops     |
+| External Dependency Tracking  | Implied in TS.md or PAD.md                          | No dedicated section or template for dependency/license management  |
+| Automation Coverage           | Pre-commit scripts cover structure/conflation       | Detecting "undocumented work" not fully automated (e.g., commit linkage) |
+| Training & Onboarding         | OnboardingChecklist.md exists                       | No dedicated "Framework Adoption Guide" for governance onboarding   |
+
+## Recommendations
+
+### Template Content Standards
+
+- **Define mandatory sections** for each template (PRD, PAD, FS, etc.)—not just file structure but required semantic content.
+  - Example (for PRD.md): Introduction, Objectives, Use Cases, Constraints, Acceptance Criteria, Risks, Traceability Matrix
+- Require a visible "empty/placeholder" section for any required heading not initially filled, prompting completion before approval[1][2].
+
+### Permissions & Roles
+
+- **Establish a roles/permissions matrix** for Catalyst operational phase (B.1.1-OPS) and outline rules/templates for C.1.1 projects to define their own ("ProjectControl.md" per-fork)[1][2].
+- Suggest minimum permissions for common roles: Owner, Reviewer, Contributor, Observer.
+
+### Change & Conflict Management
+
+- **Document a conflict resolution protocol** in the Change Request template: If agent/human recommendations diverge, require explicit rationale for chosen path.
+
+### Template Update Lifecycle
+
+- **Clarify process for minor template refinements post-Gate 4** in Genesis_LifecycleManagement.md. Define thresholds for requiring a full Genesis project versus operational change.
+- Suggest a Template Maintenance section with approved light-touch update procedures.
+
+### Dependency & Risk Tracking
+
+- **Add a required section for external dependencies** (versions, licenses, security) in PAD.md, TS.md, or as its own Dependencies.md template. Reference in gate criteria[2].
+
+### Automation Enhancements
+
+- **Expand scripts to flag undocumented work:**  
+  - Crosscheck Git commits against task IDs or change requests—flag any unmatched work for review[2].
+- Require commit messages and CRs to reference Supabase task/change IDs.
+
+### Training and Governance Onboarding
+
+- **Develop a "Framework Adoption Guide"** and/or onboarding modules for new users and teams. Place in `/catalyst/Documents/` and link from OnboardingChecklist.md.
+
+### Monitoring and Audit Trails
+
+- **Enhance dashboards** to reflect audit trail visibility, gate/task status, and real-time validation outcomes per Genesis_Command.md §9.14[2].
+
+## Next Steps
+
+1. **Draft PRD.md, PAD.md, FS.md with all mandatory sections and compliance to governance/traceability rules.**
+2. **Add missing protocol documentation and enhance training/orientation materials.**
+3. **Iterate validation/automation scripts to enforce new standards as above.**
+4. **Review and refine ProjectControl.md and CR.md to close all governance/control gaps before Gate 2.**
+
+All recommendations directly align with established Genesis governance and will ensure that the template suite is robust, future-proof, and scalable as both a product and an operational standard[1][2][3].
+
+Sources
+[1] TemplateDiscussion.txt https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/69ab6a70-4e2d-4145-a6d5-e2b56c02cfb8/TemplateDiscussion.txt
+[2] Genesis_Command.md https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/f52a2db2-34c3-4565-ab07-8410a4e30a32/Genesis_Command.md
+[3] Genesis_POAM.md https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/70812197/3cf6fbaf-f427-4319-9454-1b72ac9e0732/Genesis_POAM.md
+
+**dClaude:
+
+Based on my analysis of your documents, I'll address your template creation strategy and identify gaps/best practices.
+
+## Strategic Approach: Sequential vs. Batch Creation
+
+**Recommendation: Create templates sequentially in priority order**
+
+Here's why this is optimal for your governance model:
+
+### Sequential Benefits
+- **Gate validation alignment**: Your Gate 1 requires PRD, PAD, and project initialization. Creating these first allows immediate validation
+- **Dependency management**: Later templates (TS, UG) often reference earlier ones (PRD, FS), so sequential creation prevents circular dependencies
+- **Quality assurance**: Each template can be validated against Genesis_Command.md requirements before moving to the next
+- **Learning iteration**: Early templates become the baseline for refining your YAML front matter and Agent Handoff Block standards
+
+### Recommended Creation Order
+
+**Phase 1 (Gate 1 Critical):**
+1. ProjectControl.md (mandatory project declaration)
+2. PRD.md (Product Requirements Document)
+3. PAD.md (Project Architecture Document)
+
+**Phase 2 (Gate 2 Requirements):**
+4. FS.md (Functional Specification)
+5. TS.md (Technical Specification)
+6. TP.md (Test Plan)
+
+**Phase 3 (Gate 3 Documentation):**
+7. UG.md (User Guide)
+8. PDP.md (Project Deployment Plan)
+9. CR.md (Change Request)
+
+**Phase 4 (Operational & Support):**
+10. ADR.md (Architecture Decision Record)
+11. OnboardingChecklist.md
+12. Dashboard.md
+
+## Gap Analysis & Best Practices
+
+### Current Strengths
+✅ **Strong governance framework**: Genesis_Command.md as SSoT
+✅ **Clear authority structure**: Brian Rogers sole approval
+✅ **Anti-conflation controls**: Project/product separation enforced
+✅ **Template structure mandated**: YAML front matter + Agent Handoff Block
+✅ **Gate-based validation**: No progression without explicit approval
+
+### Critical Gaps Identified
+
+**1. Template Content Standards Missing**
+- **Gap**: You have structural requirements (YAML, handoff blocks) but no semantic content requirements
+- **Risk**: Templates could be structurally compliant but semantically empty
+- **Recommendation**: Define mandatory sections for each template type
+
+**2. Operational Phase Template Governance Unclear**
+- **Gap**: Genesis_Command.md governs build phase, but template updates in B.1.1-OPS phase lack clear process
+- **Risk**: Template drift or ungoverned changes post-Gate 4
+- **Recommendation**: Define lightweight template maintenance protocol in Genesis_LifecycleManagement.md
+
+**3. External Dependency Tracking**
+- **Gap**: No systematic approach to tracking third-party dependencies, versions, licenses
+- **Risk**: Security vulnerabilities, license compliance issues
+- **Recommendation**: Add dependency sections to PAD.md and TS.md templates
+
+**4. Conflict Resolution for AI Agent Input**
+- **Gap**: No documented process when AI recommendations conflict with human judgment
+- **Risk**: Inconsistent decision-making, unclear audit trails
+- **Recommendation**: Add conflict resolution protocol to CR.md template
+
+### Best Practices to Implement
+
+**Template-Level Best Practices:**
+- **Mandatory Project Declaration**: Every ProjectControl.md must include the anti-conflation declaration from Genesis_Command.md §6.1
+- **Traceability Requirements**: Each template must reference specific Genesis_Command.md sections
+- **Version Locking**: Templates must include version validation against approved schema
+- **Machine-Readable Metadata**: YAML front matter enables automated validation
+
+**Process-Level Best Practices:**
+- **No Template Creation Without Approval**: Each new template requires Brian Rogers sign-off before development
+- **Validation Before Propagation**: Templates must pass structural and semantic validation before use
+- **Archive Protection**: Templates cannot reference Genesis build artifacts after Gate 4
+
+## Recommended Next Action
+
+**Start with ProjectControl.md** because:
+1. It contains the mandatory project declaration that prevents future conflation
+2. Every C.1.1 project will need this template
+3. It establishes the governance pattern for all other templates
+4. It's required for Gate 1 completion
+
+Would you like me to begin drafting the ProjectControl.md template with full YAML front matter, mandatory sections, and Agent Handoff Block, following all Genesis_Command.md requirements?

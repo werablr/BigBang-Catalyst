@@ -858,6 +858,23 @@
       }
     }
 
+    // Template discussion toggle function
+    function toggleTemplateDiscussion() {
+      const content = document.getElementById('template-discussion-content');
+      const toggle = document.getElementById('template-toggle');
+      
+      if (content.style.display === 'none') {
+        content.style.display = 'block';
+        toggle.textContent = '▲';
+      } else {
+        content.style.display = 'none';
+        toggle.textContent = '▼';
+      }
+    }
+
+    // Make function globally accessible
+    window.toggleTemplateDiscussion = toggleTemplateDiscussion;
+
     // Lifecycle management functions
     function updateLifecycleReadiness() {
       // Check if we're in phase 4 (Gate 4) to show lifecycle card
@@ -1019,6 +1036,94 @@
             <div class="status-row">
               <span>Complete:</span>
               <span class="status-count" id="complete-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Strategy Discussion -->
+        <div class="detail-card" id="template-discussion-card">
+          <h3 class="detail-title" style="cursor: pointer;" onclick="toggleTemplateDiscussion()">
+            📋 Template Strategy Discussion 
+            <span id="template-toggle" style="float: right; font-size: 14px;">▼</span>
+          </h3>
+          <div id="template-discussion-content" style="display: none; max-height: 400px; overflow-y: auto;">
+            <div style="padding: 16px 0;">
+              <h4 style="color: #1976d2; margin-bottom: 12px;">🔧 Priority Template List</h4>
+              <div style="margin-bottom: 16px;">
+                <strong style="color: #4caf50;">✅ Core Templates (Gate 1 & 2 — REQUIRED NOW)</strong>
+                <ul style="margin: 8px 0 8px 20px;">
+                  <li>PRD.md – Product Requirements Document</li>
+                  <li>PAD.md – Project Architecture Document</li>
+                  <li>FS.md – Functional Specification</li>
+                </ul>
+              </div>
+              
+              <div style="margin-bottom: 16px;">
+                <strong style="color: #ff9800;">⏸️ Secondary Templates (Gate 2.2+)</strong>
+                <ul style="margin: 8px 0 8px 20px;">
+                  <li>TS.md – Technical Specification</li>
+                  <li>UG.md – User Guide</li>
+                  <li>ADR.md – Architecture Decision Record</li>
+                  <li>PDP.md – Project Deployment Plan</li>
+                  <li>TP.md – Test Plan</li>
+                  <li>CR.md – Change Request</li>
+                  <li>OnboardingChecklist.md – Team Ramp-Up Tracker</li>
+                  <li>Dashboard.md – Runtime dashboard governance</li>
+                  <li>ProjectControl.md – Required for every C.1.1 project fork</li>
+                </ul>
+              </div>
+
+              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">🧱 Template Structure Requirements</h4>
+              <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+                <p style="margin-bottom: 8px;"><strong>Every template must include:</strong></p>
+                <ul style="margin-left: 20px;">
+                  <li>✅ YAML Front Matter (machine-readable)</li>
+                  <li>✅ Agent Handoff Block (enforced)</li>
+                  <li>✅ Traceability to Genesis_Command.md</li>
+                  <li>✅ Version Lock and Gate Status</li>
+                  <li>✅ Prohibited from referencing Genesis artifacts</li>
+                </ul>
+              </div>
+
+              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">🎯 Strategic Recommendations</h4>
+              <div style="margin-bottom: 16px;">
+                <h5 style="color: #666; margin-bottom: 8px;">Sequential Creation Order:</h5>
+                <ol style="margin-left: 20px;">
+                  <li><strong>Phase 1 (Gate 1):</strong> ProjectControl.md, PRD.md, PAD.md</li>
+                  <li><strong>Phase 2 (Gate 2):</strong> FS.md, TS.md, TP.md</li>
+                  <li><strong>Phase 3 (Gate 3):</strong> UG.md, PDP.md, CR.md</li>
+                  <li><strong>Phase 4 (Operational):</strong> ADR.md, OnboardingChecklist.md, Dashboard.md</li>
+                </ol>
+              </div>
+
+              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">⚠️ Critical Gaps Identified</h4>
+              <div style="background: #fff3e0; padding: 12px; border-radius: 4px; border-left: 4px solid #ff9800;">
+                <ul style="margin-left: 20px;">
+                  <li><strong>Template Content Standards:</strong> Need mandatory sections for each template type</li>
+                  <li><strong>Operational Template Governance:</strong> Post-Gate 4 template update process unclear</li>
+                  <li><strong>External Dependency Tracking:</strong> No systematic approach for third-party dependencies</li>
+                  <li><strong>AI Conflict Resolution:</strong> No process when AI recommendations conflict</li>
+                </ul>
+              </div>
+
+              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">📋 Next Action</h4>
+              <div style="background: #e8f5e9; padding: 12px; border-radius: 4px; border-left: 4px solid #4caf50;">
+                <p><strong>Start with ProjectControl.md</strong> because:</p>
+                <ul style="margin: 8px 0 0 20px;">
+                  <li>Contains mandatory project declaration preventing future conflation</li>
+                  <li>Required for every C.1.1 project</li>
+                  <li>Establishes governance pattern for all other templates</li>
+                  <li>Required for Gate 1 completion</li>
+                </ul>
+              </div>
+
+              <div style="margin-top: 16px; padding: 12px; background: #f0f0f0; border-radius: 4px;">
+                <small style="color: #666;">
+                  <strong>Source:</strong> Multi-AI collaborative discussion (ChatGPT, Gemini, Perplexity, Claude)<br>
+                  <strong>Location:</strong> /genesis_project_build/Genesis/TemplateDiscussion.txt<br>
+                  <strong>Governance:</strong> All recommendations align with Genesis_Command.md authority structure
+                </small>
+              </div>
             </div>
           </div>
         </div>
