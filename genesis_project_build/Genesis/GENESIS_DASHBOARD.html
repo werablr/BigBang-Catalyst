@@ -517,6 +517,65 @@
       display: none;
     }
 
+    /* Dashboard Table Styles */
+    .dashboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .dashboard-table th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .dashboard-table td {
+      font-size: 13px;
+    }
+
+    .dashboard-table .status {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .dashboard-table .status-in-progress {
+      background: #fff3e0;
+      color: #f57c00;
+    }
+
+    .dashboard-table .status-complete {
+      background: #e8f5e9;
+      color: #388e3c;
+    }
+
+    .dashboard-table .status-not-started {
+      background: #f5f5f5;
+      color: #757575;
+    }
+
+    .dashboard-table h2 {
+      margin: 32px 0 16px 0;
+      color: #333;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
     /* Icons */
     .icon-chevron::before { content: '›'; }
     .icon-check::before { content: '✓'; color: #4caf50; }
@@ -541,8 +600,8 @@
     let allSubtasks = [];
     let phases = [
       { id: 1, name: 'Governance Approval', status: 'complete' },
-      { id: 2, name: 'Build & Configure', status: 'current' },
-      { id: 3, name: 'Deployment', status: 'pending' },
+      { id: 2, name: 'Infrastructure', status: 'current' },
+      { id: 3, name: 'Build & Configure', status: 'pending' },
       { id: 4, name: 'Release', status: 'pending' }
     ];
 
@@ -973,13 +1032,80 @@
 </head>
 <body>
   <div class="dashboard">
-    <!-- Header -->
+    <!-- Dashboard Table: POAM Task Breakdown -->
+    <table class="dashboard-table">
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Template</th>
+          <th>Task</th>
+          <th>Status</th>
+          <th>Gate</th>
+          <th>Blockers</th>
+          <th>Owner</th>
+          <th>Last Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Phase 3.1 - Dashboard.md -->
+        <tr><td>3.1</td><td>Dashboard.md</td><td>Define Template Structure</td><td class="status status-in-progress">In Progress</td><td>Draft</td><td>None</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
+        <tr><td>3.1</td><td>Dashboard.md</td><td>Populate with Governance Logic</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.1</td><td>Dashboard.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+
+        <!-- Phase 3.2 - ProjectControl.md -->
+        <tr><td>3.2</td><td>ProjectControl.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.2</td><td>ProjectControl.md</td><td>Populate with C.1.1 Governance</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.2</td><td>ProjectControl.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+
+        <!-- Phase 3.3 - PRD.md -->
+        <tr><td>3.3</td><td>PRD.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.3</td><td>PRD.md</td><td>Populate PRD Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.3</td><td>PRD.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+
+        <!-- Phase 3.4 to 3.12 templates (abbreviated) -->
+        <tr><td>3.4</td><td>PAD.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.4</td><td>PAD.md</td><td>Populate Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.4</td><td>PAD.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+
+        <tr><td>3.5</td><td>FS.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.5</td><td>FS.md</td><td>Populate Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>3.5</td><td>FS.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
+
+        <!-- Repeat similar tr blocks for TS.md (3.6) through OnboardingChecklist.md (3.12) -->
+      </tbody>
+    </table>
+
+    <h2>Phase 2: Infrastructure Tasks</h2>
+    <table class="dashboard-table">
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Task</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Owner</th>
+          <th>Last Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2.1</td><td>Create <code>template_tasks</code> table</td><td>SQL</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
+        <tr><td>2.2</td><td>Insert POAM seed data into <code>template_tasks</code></td><td>SQL</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
+        <tr><td>2.3</td><td>Update Genesis Dashboard HTML</td><td>Frontend</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
+        <tr><td>2.4</td><td>Create <code>infra_tasks</code> table in Supabase</td><td>SQL</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>2.5</td><td>Insert seed records into <code>infra_tasks</code></td><td>SQL</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>2.6</td><td>Display infra tasks in dashboard</td><td>Frontend</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>2.7</td><td>Add infra task governance to SSoT</td><td>Governance</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
+        <tr><td>2.8</td><td>Add infra activity log entries</td><td>Logging</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Interactive Dashboard Structure -->
     <div class="header">
       <div class="header-top">
-        <h1 class="project-title">GENESIS Dashboard</h1>
+        <h1 class="project-title">GENESIS Project Dashboard</h1>
         <div class="phase-info">
-          <div class="current-phase" id="current-phase">Phase 2: Build & Configure</div>
-          <div class="progress-badge" id="progress-percent">0% Complete</div>
+          <span class="current-phase" id="current-phase">Phase 2: Build & Configure</span>
+          <span class="progress-badge" id="progress-percent">0% Complete</span>
         </div>
       </div>
       
@@ -990,19 +1116,17 @@
       </div>
       
       <div class="phase-tabs" id="phase-tabs">
-        <!-- Phase tabs will be rendered here -->
+        <!-- Phase tabs will be generated by JavaScript -->
       </div>
     </div>
 
-    <!-- Main Content -->
     <div class="main-content">
-      <!-- Task Panel -->
       <div class="task-panel">
         <div class="task-header">
-          <h2 class="task-title">Tasks & Gates</h2>
+          <h2 class="task-title">Project Tasks</h2>
           <div class="view-toggles">
-            <button class="view-toggle active" data-mode="current">Current Work</button>
-            <button class="view-toggle" data-mode="all">All Tasks</button>
+            <button class="view-toggle active" data-mode="all">All</button>
+            <button class="view-toggle" data-mode="current">Current</button>
             <button class="view-toggle" data-mode="completed">Completed</button>
           </div>
         </div>
@@ -1011,9 +1135,7 @@
         </div>
       </div>
 
-      <!-- Detail Panel -->
       <div class="detail-panel">
-        <!-- Task Details -->
         <div class="detail-card">
           <h3 class="detail-title">Task Details</h3>
           <div id="task-details">
@@ -1021,121 +1143,31 @@
           </div>
         </div>
 
-        <!-- Real Status Summary -->
         <div class="detail-card">
-          <h3 class="detail-title">Real Status</h3>
+          <h3 class="detail-title">Status Summary</h3>
           <div class="status-summary">
             <div class="status-row">
-              <span>Pending Tasks:</span>
+              <span>Pending</span>
               <span class="status-count" id="pending-count">0</span>
             </div>
             <div class="status-row">
-              <span>In Progress:</span>
+              <span>In Progress</span>
               <span class="status-count" id="in-progress-count">0</span>
             </div>
             <div class="status-row">
-              <span>Complete:</span>
+              <span>Complete</span>
               <span class="status-count" id="complete-count">0</span>
             </div>
           </div>
         </div>
 
-        <!-- Template Strategy Discussion -->
-        <div class="detail-card" id="template-discussion-card">
-          <h3 class="detail-title" style="cursor: pointer;" onclick="toggleTemplateDiscussion()">
-            📋 Template Strategy Discussion 
-            <span id="template-toggle" style="float: right; font-size: 14px;">▼</span>
-          </h3>
-          <div id="template-discussion-content" style="display: none; max-height: 400px; overflow-y: auto;">
-            <div style="padding: 16px 0;">
-              <h4 style="color: #1976d2; margin-bottom: 12px;">🔧 Priority Template List</h4>
-              <div style="margin-bottom: 16px;">
-                <strong style="color: #4caf50;">✅ Core Templates (Gate 1 & 2 — REQUIRED NOW)</strong>
-                <ul style="margin: 8px 0 8px 20px;">
-                  <li>PRD.md – Product Requirements Document</li>
-                  <li>PAD.md – Project Architecture Document</li>
-                  <li>FS.md – Functional Specification</li>
-                </ul>
-              </div>
-              
-              <div style="margin-bottom: 16px;">
-                <strong style="color: #ff9800;">⏸️ Secondary Templates (Gate 2.2+)</strong>
-                <ul style="margin: 8px 0 8px 20px;">
-                  <li>TS.md – Technical Specification</li>
-                  <li>UG.md – User Guide</li>
-                  <li>ADR.md – Architecture Decision Record</li>
-                  <li>PDP.md – Project Deployment Plan</li>
-                  <li>TP.md – Test Plan</li>
-                  <li>CR.md – Change Request</li>
-                  <li>OnboardingChecklist.md – Team Ramp-Up Tracker</li>
-                  <li>Dashboard.md – Runtime dashboard governance</li>
-                  <li>ProjectControl.md – Required for every C.1.1 project fork</li>
-                </ul>
-              </div>
-
-              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">🧱 Template Structure Requirements</h4>
-              <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
-                <p style="margin-bottom: 8px;"><strong>Every template must include:</strong></p>
-                <ul style="margin-left: 20px;">
-                  <li>✅ YAML Front Matter (machine-readable)</li>
-                  <li>✅ Agent Handoff Block (enforced)</li>
-                  <li>✅ Traceability to Genesis_Command.md</li>
-                  <li>✅ Version Lock and Gate Status</li>
-                  <li>✅ Prohibited from referencing Genesis artifacts</li>
-                </ul>
-              </div>
-
-              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">🎯 Strategic Recommendations</h4>
-              <div style="margin-bottom: 16px;">
-                <h5 style="color: #666; margin-bottom: 8px;">Sequential Creation Order:</h5>
-                <ol style="margin-left: 20px;">
-                  <li><strong>Phase 1 (Gate 1):</strong> ProjectControl.md, PRD.md, PAD.md</li>
-                  <li><strong>Phase 2 (Gate 2):</strong> FS.md, TS.md, TP.md</li>
-                  <li><strong>Phase 3 (Gate 3):</strong> UG.md, PDP.md, CR.md</li>
-                  <li><strong>Phase 4 (Operational):</strong> ADR.md, OnboardingChecklist.md, Dashboard.md</li>
-                </ol>
-              </div>
-
-              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">⚠️ Critical Gaps Identified</h4>
-              <div style="background: #fff3e0; padding: 12px; border-radius: 4px; border-left: 4px solid #ff9800;">
-                <ul style="margin-left: 20px;">
-                  <li><strong>Template Content Standards:</strong> Need mandatory sections for each template type</li>
-                  <li><strong>Operational Template Governance:</strong> Post-Gate 4 template update process unclear</li>
-                  <li><strong>External Dependency Tracking:</strong> No systematic approach for third-party dependencies</li>
-                  <li><strong>AI Conflict Resolution:</strong> No process when AI recommendations conflict</li>
-                </ul>
-              </div>
-
-              <h4 style="color: #1976d2; margin: 16px 0 12px 0;">📋 Next Action</h4>
-              <div style="background: #e8f5e9; padding: 12px; border-radius: 4px; border-left: 4px solid #4caf50;">
-                <p><strong>Start with ProjectControl.md</strong> because:</p>
-                <ul style="margin: 8px 0 0 20px;">
-                  <li>Contains mandatory project declaration preventing future conflation</li>
-                  <li>Required for every C.1.1 project</li>
-                  <li>Establishes governance pattern for all other templates</li>
-                  <li>Required for Gate 1 completion</li>
-                </ul>
-              </div>
-
-              <div style="margin-top: 16px; padding: 12px; background: #f0f0f0; border-radius: 4px;">
-                <small style="color: #666;">
-                  <strong>Source:</strong> Multi-AI collaborative discussion (ChatGPT, Gemini, Perplexity, Claude)<br>
-                  <strong>Location:</strong> /genesis_project_build/Genesis/TemplateDiscussion.txt<br>
-                  <strong>Governance:</strong> All recommendations align with Genesis_Command.md authority structure
-                </small>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Lifecycle Readiness -->
         <div class="detail-card lifecycle-card" id="lifecycle-card" style="display: none;">
-          <h3 class="detail-title">🔄 Lifecycle Transition Readiness</h3>
+          <h3 class="detail-title">Lifecycle Readiness</h3>
           <div class="lifecycle-progress">
             <div class="lifecycle-phase">
               <div class="phase-status">
-                <span class="phase-label">Gate 4 Progress</span>
-                <span class="phase-completion" id="gate4-completion">0/4 tasks</span>
+                <span class="phase-label">Gate 4 Completion</span>
+                <span class="phase-completion" id="gate4-completion">0/0 tasks</span>
               </div>
               <div class="phase-bar">
                 <div class="phase-fill" id="gate4-fill"></div>
@@ -1143,10 +1175,9 @@
             </div>
             
             <div class="transition-checklist">
-              <h4 style="margin: 16px 0 8px 0; font-size: 14px; color: #666;">Pre-Activation Requirements</h4>
               <div class="checklist-item" id="lifecycle-extracted">
                 <span class="checklist-icon">⏸️</span>
-                <span>Lifecycle Plan Extracted & Approved</span>
+                <span>Lifecycle Plan Extracted</span>
               </div>
               <div class="checklist-item" id="operational-owner">
                 <span class="checklist-icon">⏸️</span>
@@ -1154,14 +1185,14 @@
               </div>
               <div class="checklist-item" id="lifecycle-dashboard">
                 <span class="checklist-icon">⏸️</span>
-                <span>Lifecycle Dashboard Deployed</span>
+                <span>Operational Dashboard Deployed</span>
               </div>
               <div class="checklist-item" id="monitoring-systems">
                 <span class="checklist-icon">⏸️</span>
-                <span>Monitoring Systems Operational</span>
+                <span>Monitoring Systems Active</span>
               </div>
             </div>
-
+            
             <div class="transition-status" id="transition-status">
               <div class="status-indicator pending">
                 <span class="indicator-dot"></span>
@@ -1173,16 +1204,9 @@
       </div>
     </div>
 
-    <!-- Add Task Button -->
-    <button class="add-task-btn" title="Add New Task">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-      </svg>
-    </button>
-
-    <!-- Sync Status -->
-    <div class="sync-status" id="sync-status">Checking sync status...</div>
+    <div class="sync-status" id="sync-status">
+      ⚠️ Connecting to database...
+    </div>
   </div>
 </body>
 </html>

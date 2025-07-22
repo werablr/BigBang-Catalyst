@@ -837,6 +837,21 @@
 
 ---
 
+## Phase 3: Infrastructure Enablement
+
+| Phase | Task                                       | Category   | Status       | Owner         | Last Updated |
+|-------|--------------------------------------------|------------|--------------|----------------|--------------|
+| 3.1   | Create `template_tasks` table              | SQL        | Complete     | Brian Rogers   | 2025-07-20   |
+| 3.2   | Insert POAM seed data into `template_tasks`| SQL        | Complete     | Brian Rogers   | 2025-07-20   |
+| 3.3   | Update Genesis Dashboard HTML              | Frontend   | Complete     | Brian Rogers   | 2025-07-20   |
+| 3.4   | Create `infra_tasks` table in Supabase     | SQL        | Not Started  | Brian Rogers   | –            |
+| 3.5   | Insert seed records into `infra_tasks`     | SQL        | Not Started  | Brian Rogers   | –            |
+| 3.6   | Display infra tasks in dashboard           | Frontend   | Not Started  | Brian Rogers   | –            |
+| 3.7   | Add infra task governance to SSoT          | Governance | Not Started  | Brian Rogers   | –            |
+| 3.8   | Add infra activity log entries             | Logging    | Not Started  | Brian Rogers   | –            |
+
+---
+
 ## 🚨 **CRITICAL SUCCESS FACTORS**
 
 ### **Template Quality Gates**
@@ -880,3 +895,93 @@
   - Enhanced validation and quality assurance
   - Comprehensive operational transition procedures
   - Detailed success criteria and metrics
+# Genesis Project: Plan of Action and Milestones (POAM)
+**Last Updated:** 2025-07-20  
+**SSoT Reference:** [/genesis/Genesis_Command.md]  
+**Scope:** Full template and dashboard build lifecycle for Catalyst phase alignment.  
+**Owner:** Brian Rogers  
+**Governance Enforced:** ✅  
+---
+
+## Phase 2.1 — Build Genesis Dashboard Template (Top Priority)
+
+### Task 2.1.1 – Define `Dashboard.md` Template Structure
+- **Artifact:** Dashboard.md
+- **Exit Criteria:** YAML front matter, agent block, mandatory sections declared
+- **Gates:** Draft ready
+- **Blockers:** None
+
+### Task 2.1.2 – Populate `Dashboard.md` with Governance Logic
+- **Artifact:** Dashboard.md
+- **Exit Criteria:** Traceability to Genesis_Command.md §7.1 and §4.2, all visual tracking logic described
+- **Gates:** Ready for initial validation
+- **Blockers:** None
+
+### Task 2.1.3 – Validate `Dashboard.md` Template
+- **Artifact:** Dashboard.md
+- **Exit Criteria:** Passes YAML and structure validation, handoff block functional
+- **Gates:** Approval required
+- **Blockers:** None
+
+---
+
+## Phase 2.2 — Establish Project Control Template
+
+### Task 2.2.1 – Define `ProjectControl.md` Template Structure
+- **Artifact:** ProjectControl.md
+- **Exit Criteria:** YAML front matter, traceability logic embedded
+
+### Task 2.2.2 – Populate `ProjectControl.md` with C.1.1 Governance
+- **Artifact:** ProjectControl.md
+- **Exit Criteria:** Gate structure, roles, declarations included
+
+### Task 2.2.3 – Validate `ProjectControl.md`
+- **Artifact:** ProjectControl.md
+- **Exit Criteria:** Validation tools passed, agent block functional
+
+---
+
+## Phase 2.3 — Create PRD Template
+
+### Task 2.3.1 – Define `PRD.md` Template Structure
+### Task 2.3.2 – Populate PRD Content
+### Task 2.3.3 – Validate PRD Template
+
+---
+
+## Phase 2.4 to 2.12 — Remaining Templates (One Phase Per Template)
+Each of the following templates follows the same subtask structure:
+- **Define Template Structure**
+- **Populate Content**
+- **Validate Template**
+
+| Phase | Template               |
+|-------|------------------------|
+| 2.4   | PAD.md                 |
+| 2.5   | FS.md                  |
+| 2.6   | TS.md                  |
+| 2.7   | TP.md                  |
+| 2.8   | UG.md                  |
+| 2.9   | ADR.md                 |
+| 2.10  | CR.md                  |
+| 2.11  | PDP.md                 |
+| 2.12  | OnboardingChecklist.md |
+
+---
+
+## Validation Rules
+
+All template tasks require:
+- YAML front matter with `ssot`, `template_version`, `approval_required_by`, `gate_status`, and `last_updated`
+- Mandatory Agent Handoff Block
+- Genesis_Command.md traceability
+- No reference to Genesis artifacts if under Catalyst
+- Validation tools passed (`validate_yaml_headers.sh`, etc.)
+- GitHub commit log injected
+
+---
+
+## Notes
+- No phase can proceed until `Dashboard.md` and `ProjectControl.md` are completed and validated.
+- Tasks are atomic and must be independently trackable in dashboard UI.
+- Ownership, blockers, gate status, and artifact file names must be visible in dashboard.

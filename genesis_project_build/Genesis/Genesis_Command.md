@@ -509,6 +509,21 @@ Strict separation maintained between:
 - **Operational Artifacts:** /catalyst/LifecyclePlans/ directory (active post-Gate 4)
 - **Dashboard Governance:** Separate dashboards for build vs. operational phases
 
+### 3.9 Infrastructure Tracking
+
+All infrastructure tasks that support Genesis execution — such as dashboard HTML updates, Supabase schema creation, and task orchestration systems — shall be explicitly tracked under Phase 3 of the POAM.
+
+These tasks are stored in the `infra_tasks` table in Supabase and visualized in the Genesis Dashboard alongside core POAM tasks.
+
+All infrastructure changes must be:
+
+1. Scoped and defined with a clear phase and owner  
+2. Represented in the Genesis Dashboard under Phase 3  
+3. Logged in the Genesis Project Log upon execution  
+4. Aligned with governance described in this Genesis_Command.md file
+
+This ensures infrastructure buildout is first-class and governed like any other deliverable.
+
 4. Automation, Validation & Enforcement
 4.1 Automated Controls
 
