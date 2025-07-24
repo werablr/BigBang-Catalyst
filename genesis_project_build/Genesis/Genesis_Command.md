@@ -511,16 +511,29 @@ Strict separation maintained between:
 
 ### 3.9 Infrastructure Tracking
 
-All infrastructure tasks that support Genesis execution — such as dashboard HTML updates, Supabase schema creation, and task orchestration systems — shall be explicitly tracked under Phase 3 of the POAM.
+All infrastructure tasks that support Genesis execution — such as dashboard HTML updates, Supabase schema creation, and task orchestration systems — shall be explicitly tracked under Gate 2 of the POAM (phases 2.1-2.8).
 
-These tasks are stored in the `infra_tasks` table in Supabase and visualized in the Genesis Dashboard alongside core POAM tasks.
+**Phase 2 Infrastructure Tasks:**
+- 2.1: Template Engineering & Creation Framework
+- 2.2: Enhanced Infrastructure & Automation  
+- 2.3: Enhanced Dashboard Creation & Governance Integration
+- 2.4: Comprehensive Lifecycle Management Plan
+- 2.6: Add Infra Task Governance to SSoT
+- 2.7: Add Infra Activity Log Entries
+- 2.8: Confirm Infra Task Visibility in Dashboard
 
+These tasks are stored in the `infra_tasks` table in Supabase and visualized in the Genesis Dashboard under Gate 2 alongside core POAM tasks.
+
+**Gate Linkage Rules:**
 All infrastructure changes must be:
 
-1. Scoped and defined with a clear phase and owner  
-2. Represented in the Genesis Dashboard under Phase 3  
-3. Logged in the Genesis Project Log upon execution  
-4. Aligned with governance described in this Genesis_Command.md file
+1. Assigned phase_id: 2 and gate: "Gate 2"
+2. Include source reference to this section (Genesis_Command.md §3.9)
+3. Scoped and defined with a clear phase and owner  
+4. Represented in the Genesis Dashboard under Gate 2
+5. Logged in the Genesis Project Log upon execution  
+6. End with Test and Validate subtasks per governance requirements
+7. Aligned with governance described in this Genesis_Command.md file
 
 This ensures infrastructure buildout is first-class and governed like any other deliverable.
 

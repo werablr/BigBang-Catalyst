@@ -1106,4 +1106,117 @@ Test Results: ChatGPT Did NOT Follow Instructions
   phases 2.1-2.8 and include proper governance scope as claimed by ChatGPT.
 
 
+**Code Claude:
+
+Now I can see the problem clearly. Let me fix Genesis_Command.md §3.9:
+
+⏺ Update Todos
+  ⎿  ☒ Read Genesis_Command.md §3.9 to understand current content
+     ☐ Update Genesis_Command.md §3.9 to reference phases 2.1-2.8
+     ☐ Add proper gate linkage rules to §3.9
+     ☐ Verify Genesis_POAM.md source references are accurate
+
+⏺ Update(genesis_project_build/Genesis/Genesis_Command.md)
+  ⎿  Updated genesis_project_build/Genesis/Genesis_Command.md with 19 addition
+      and 6 removals
+       511 
+       512    ### 3.9 Infrastructure Tracking
+       513 
+       514 -  All infrastructure tasks that support Genesis execution — such 
+     as dashboard HTML updates, Supabase schema creation, and task
+     orchestration systems — shall be explicitly tracked under Phase 3 of the 
+     POAM.
+           -  dashboard HTML updates, Supabase schema creation, and task 
+     orches
+           - tration systems — shall be explicitly tracked under Phase 3 of 
+     the
+           -  POAM.
+       514 +  All infrastructure tasks that support Genesis execution — such 
+     as dashboard HTML updates, Supabase schema creation, and task
+     orchestration systems — shall be explicitly tracked under Gate 2 of the 
+     POAM (phases 2.1-2.8).
+           +  dashboard HTML updates, Supabase schema creation, and task 
+     orches
+           + tration systems — shall be explicitly tracked under Gate 2 of the 
+           + POAM (phases 2.1-2.8).
+       515 
+       516 -  These tasks are stored in the `infra_tasks` table in Supabase 
+     and visualized in the Genesis Dashboard alongside core POAM tasks.
+           -  visualized in the Genesis Dashboard alongside core POAM tasks.
+       516 +  **Phase 2 Infrastructure Tasks:**
+       517 +  - 2.1: Template Engineering & Creation Framework
+       518 +  - 2.2: Enhanced Infrastructure & Automation  
+       519 +  - 2.3: Enhanced Dashboard Creation & Governance Integration
+       520 +  - 2.4: Comprehensive Lifecycle Management Plan
+       521 +  - 2.6: Add Infra Task Governance to SSoT
+       522 +  - 2.7: Add Infra Activity Log Entries
+       523 +  - 2.8: Confirm Infra Task Visibility in Dashboard
+       524 
+       525 +  These tasks are stored in the `infra_tasks` table in Supabase 
+     and
+           +  visualized in the Genesis Dashboard under Gate 2 alongside core 
+     P
+           + OAM tasks.
+       526 +  
+       527 +  **Gate Linkage Rules:**
+       528    All infrastructure changes must be:
+       529 
+       530 -  1. Scoped and defined with a clear phase and owner  
+       531 -  2. Represented in the Genesis Dashboard under Phase 3  
+       532 -  3. Logged in the Genesis Project Log upon execution  
+       533 -  4. Aligned with governance described in this Genesis_Command.md 
+     file
+           - ile
+       530 +  1. Assigned phase_id: 2 and gate: "Gate 2"
+       531 +  2. Include source reference to this section (Genesis_Command.md 
+     §3.9)
+           + 3.9)
+       532 +  3. Scoped and defined with a clear phase and owner  
+       533 +  4. Represented in the Genesis Dashboard under Gate 2
+       534 +  5. Logged in the Genesis Project Log upon execution  
+       535 +  6. End with Test and Validate subtasks per governance 
+     requirement
+           + s
+       536 +  7. Aligned with governance described in this Genesis_Command.md 
+     f
+           + ile
+       537 
+       538    This ensures infrastructure buildout is first-class and governed
+             like any other deliverable.
+       539 
+
+⏺ Update Todos
+  ⎿  ☒ Read Genesis_Command.md §3.9 to understand current content
+     ☒ Update Genesis_Command.md §3.9 to reference phases 2.1-2.8
+     ☒ Add proper gate linkage rules to §3.9
+     ☐ Verify Genesis_POAM.md source references are accurate
+
+⏺ Bash(grep -n "Genesis_Command.md §3.9"
+      "/Users/brianrogers/Documents/Projects/Project_Builder_Template/genesis_
+      project_build/Genesis/Genesis_POAM.md")
+  ⎿  546:**source:** Genesis_Command.md §3.9
+     564:**source:** Genesis_Command.md §3.9
+     582:**source:** Genesis_Command.md §3.9
+
+⏺ Update Todos
+  ⎿  ☒ Read Genesis_Command.md §3.9 to understand current content
+     ☒ Update Genesis_Command.md §3.9 to reference phases 2.1-2.8
+     ☒ Add proper gate linkage rules to §3.9
+     ☒ Verify Genesis_POAM.md source references are accurate
+
+⏺ FIXED:
+
+  ✅ Genesis_Command.md §3.9 now properly:
+  - References phases 2.1-2.8 (not Phase 3)
+  - Lists all infrastructure tasks
+  - Contains gate linkage rules with phase_id: 2, gate: "Gate 2"
+  - Specifies source reference requirements
+  - Includes Test and Validate requirements
+
+  ✅ Genesis_POAM.md source references are accurate - all point to the
+  now-updated §3.9
+
+  The validation should now pass. Ready for you to test with another AI or
+  proceed to Phase 3.1-3.12.
+ 
 
