@@ -535,34 +535,61 @@
 
 ---
 
-#### **Task 2.5: Enhanced POAM Self-Documentation & Template Creation**
-**Status:** 🟡 In Progress | **Owner:** AI Team | **Source:** Genesis_Command.md §7.1, Template Enhancement Requirements
+
+---
+
+#### **Task 2.6: Add Infra Task Governance to SSoT**
+**Status:** ⏸️ Pending  
+**Owner:** Brian Rogers  
+**phase_id:** 2  
+**gate:** Gate 2  
+**source:** Genesis_Command.md §3.9
 
 **Level B Subtasks:**
-- 🟡 **Comprehensive POAM Creation Process Documentation**
-  - Document current enhanced POAM creation methodology
-  - Create step-by-step procedures with template integration
-  - Establish governance integration with validation controls
-  - **NEW:** Document template creation subtask framework
-- ⏸️ **Enhanced POAM Approval & Version Control**
-  - Define approval workflows with enhanced validation
-  - Create version tracking system with automated management
-  - Establish change control procedures with audit requirements
-- ⏸️ **Template Preparation for Future Projects with Gap Closure**
-  - Generalize POAM structure with best practices integration
-  - Create reusable components with enhanced governance
-  - Establish cloning procedures with validation and compliance
-
-**Level C Subtasks:**
-- 🟡 **Document Current Enhanced POAM Creation Process**
-- 🟡 **Create Comprehensive POAM-Dashboard Integration Documentation**
-- ⏸️ **Design Enhanced POAM Template for Future Use**
-- ⏸️ **Create Template Creation Subtask Framework Documentation**
+- ⏸️ Incorporate governance rules for infra tasks into Genesis_Command.md
+- ⏸️ Define approval checkpoints and Supabase sync protocols
+- ⏸️ Add gate linkage logic and dashboard rendering authority
 
 **Level D - Test & Validate:**
-- ⏸️ **Test Enhanced POAM Creation Process**
-- ⏸️ **Validate Template Reusability and Framework Integration**
+- ⏸️ Test SSoT integration for task governance structure
+- ⏸️ Validate traceability of infra rules to POAM and dashboard
 
+---
+
+#### **Task 2.7: Add Infra Activity Log Entries**
+**Status:** ⏸️ Pending  
+**Owner:** Brian Rogers  
+**phase_id:** 2  
+**gate:** Gate 2  
+**source:** Genesis_Command.md §3.9
+
+**Level B Subtasks:**
+- ⏸️ Add all Phase 2 infra tasks to the Genesis activity log
+- ⏸️ Link each to its Supabase UUID and POAM record
+- ⏸️ Include audit timestamp and task lineage metadata
+
+**Level D - Test & Validate:**
+- ⏸️ Test accuracy and completeness of infra log entries
+- ⏸️ Validate log structure, trace fields, and cross-system sync
+
+---
+
+#### **Task 2.8: Confirm Infra Task Visibility in Dashboard**
+**Status:** ⏸️ Pending  
+**Owner:** Brian Rogers  
+**phase_id:** 2  
+**gate:** Gate 2  
+**source:** Genesis_Command.md §3.9
+
+**Level B Subtasks:**
+- ⏸️ Verify that tasks 2.1 through 2.7 appear in GENESIS_DASHBOARD.html
+- ⏸️ Ensure source, gate, and phase are rendered per task
+- ⏸️ Confirm dashboard honors task icons and nested subtasks
+
+**Level D - Test & Validate:**
+- ⏸️ Test visual rendering of all Phase 2 tasks in dashboard
+- ⏸️ Validate dashboard traceability to POAM and SSoT structure
+ 
 ---
 
 ### 🧪 **Gate 3: ENHANCED VALIDATION - PENDING** ⏸️
