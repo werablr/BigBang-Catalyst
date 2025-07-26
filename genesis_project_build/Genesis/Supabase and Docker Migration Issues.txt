@@ -1,0 +1,2247 @@
+/Users/brianrogers % psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f cloud_full.sql
+
+Password for user postgres: 
+SET
+SET
+SET
+SET
+SET
+ set_config 
+------------
+ 
+(1 row)
+
+SET
+SET
+SET
+SET
+CREATE SCHEMA
+COMMENT
+psql:cloud_full.sql:37: ERROR:  schema "auth" already exists
+psql:cloud_full.sql:44: ERROR:  schema "extensions" already exists
+psql:cloud_full.sql:51: ERROR:  schema "graphql" already exists
+psql:cloud_full.sql:58: ERROR:  schema "graphql_public" already exists
+CREATE SCHEMA
+COMMENT
+psql:cloud_full.sql:79: ERROR:  schema "pgbouncer" already exists
+psql:cloud_full.sql:86: ERROR:  schema "realtime" already exists
+psql:cloud_full.sql:93: ERROR:  schema "storage" already exists
+CREATE SCHEMA
+CREATE SCHEMA
+COMMENT
+psql:cloud_full.sql:121: ERROR:  schema "vault" already exists
+CREATE EXTENSION
+COMMENT
+CREATE EXTENSION
+COMMENT
+CREATE EXTENSION
+COMMENT
+CREATE EXTENSION
+COMMENT
+CREATE EXTENSION
+COMMENT
+psql:cloud_full.sql:202: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:212: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:222: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:233: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:247: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:260: ERROR:  type "action" already exists
+psql:cloud_full.sql:275: ERROR:  type "equality_op" already exists
+psql:cloud_full.sql:286: ERROR:  type "user_defined_filter" already exists
+psql:cloud_full.sql:300: ERROR:  type "wal_column" already exists
+psql:cloud_full.sql:312: ERROR:  type "wal_rls" already exists
+psql:cloud_full.sql:327: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:334: ERROR:  must be owner of function auth.email
+psql:cloud_full.sql:349: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:364: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:371: ERROR:  must be owner of function auth.role
+psql:cloud_full.sql:386: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:393: ERROR:  must be owner of function auth.uid
+psql:cloud_full.sql:430: ERROR:  function "grant_pg_cron_access" already exists with same argument types
+psql:cloud_full.sql:437: ERROR:  must be owner of function extensions.grant_pg_cron_access
+psql:cloud_full.sql:495: ERROR:  function "grant_pg_graphql_access" already exists with same argument types
+psql:cloud_full.sql:502: ERROR:  must be owner of function extensions.grant_pg_graphql_access
+psql:cloud_full.sql:553: ERROR:  function "grant_pg_net_access" already exists with same argument types
+psql:cloud_full.sql:560: ERROR:  must be owner of function extensions.grant_pg_net_access
+psql:cloud_full.sql:593: ERROR:  function "pgrst_ddl_watch" already exists with same argument types
+psql:cloud_full.sql:624: ERROR:  function "pgrst_drop_watch" already exists with same argument types
+psql:cloud_full.sql:681: ERROR:  function "set_graphql_placeholder" already exists with same argument types
+psql:cloud_full.sql:688: ERROR:  must be owner of function extensions.set_graphql_placeholder
+psql:cloud_full.sql:711: ERROR:  permission denied for schema pgbouncer
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+COMMENT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+psql:cloud_full.sql:2033: ERROR:  function "apply_rls" already exists with same argument types
+psql:cloud_full.sql:2062: ERROR:  function "broadcast_changes" already exists with same argument types
+psql:cloud_full.sql:2095: ERROR:  function "build_prepared_statement_sql" already exists with same argument types
+psql:cloud_full.sql:2111: ERROR:  function "cast" already exists with same argument types
+psql:cloud_full.sql:2150: ERROR:  function "check_equality_op" already exists with same argument types
+psql:cloud_full.sql:2186: ERROR:  function "is_visible_through_filters" already exists with same argument types
+psql:cloud_full.sql:2252: ERROR:  permission denied to set parameter "log_min_messages"
+psql:cloud_full.sql:2290: ERROR:  function "quote_wal2json" already exists with same argument types
+psql:cloud_full.sql:2314: ERROR:  function "send" already exists with same argument types
+psql:cloud_full.sql:2388: ERROR:  function "subscription_check_filters" already exists with same argument types
+psql:cloud_full.sql:2397: ERROR:  function "to_regrole" already exists with same argument types
+psql:cloud_full.sql:2408: ERROR:  function "topic" already exists with same argument types
+psql:cloud_full.sql:2425: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2444: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2460: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2476: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2492: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2538: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2582: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2595: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2664: ERROR:  permission denied for schema storage
+psql:cloud_full.sql:2678: ERROR:  permission denied for schema storage
+SET
+SET
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+COMMENT
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+COMMENT
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+COMMENT
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+psql:cloud_full.sql:3238: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.audit_log_entries (
+                     ^
+psql:cloud_full.sql:3245: ERROR:  must be owner of table audit_log_entries
+psql:cloud_full.sql:3265: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.flow_state (
+                     ^
+psql:cloud_full.sql:3272: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:3289: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.identities (
+                     ^
+psql:cloud_full.sql:3296: ERROR:  must be owner of table identities
+psql:cloud_full.sql:3303: ERROR:  must be owner of relation identities
+psql:cloud_full.sql:3316: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.instances (
+                     ^
+psql:cloud_full.sql:3323: ERROR:  must be owner of table instances
+psql:cloud_full.sql:3336: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_amr_claims (
+                     ^
+psql:cloud_full.sql:3343: ERROR:  must be owner of table mfa_amr_claims
+psql:cloud_full.sql:3358: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_challenges (
+                     ^
+psql:cloud_full.sql:3365: ERROR:  must be owner of table mfa_challenges
+psql:cloud_full.sql:3385: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.mfa_factors (
+                     ^
+psql:cloud_full.sql:3392: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:3408: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.one_time_tokens (
+                     ^
+psql:cloud_full.sql:3425: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.refresh_tokens (
+                     ^
+psql:cloud_full.sql:3432: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:3444: ERROR:  permission denied for schema auth
+psql:cloud_full.sql:3451: ERROR:  must be owner of sequence refresh_tokens_id_seq
+psql:cloud_full.sql:3471: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.saml_providers (
+                     ^
+psql:cloud_full.sql:3478: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:3495: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.saml_relay_states (
+                     ^
+psql:cloud_full.sql:3502: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:3511: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.schema_migrations (
+                     ^
+psql:cloud_full.sql:3518: ERROR:  must be owner of table schema_migrations
+psql:cloud_full.sql:3537: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sessions (
+                     ^
+psql:cloud_full.sql:3544: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:3551: ERROR:  must be owner of relation sessions
+psql:cloud_full.sql:3565: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sso_domains (
+                     ^
+psql:cloud_full.sql:3572: ERROR:  must be owner of table sso_domains
+psql:cloud_full.sql:3585: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.sso_providers (
+                     ^
+psql:cloud_full.sql:3592: ERROR:  must be owner of table sso_providers
+psql:cloud_full.sql:3599: ERROR:  must be owner of relation sso_providers
+psql:cloud_full.sql:3643: ERROR:  permission denied for schema auth
+LINE 1: CREATE TABLE auth.users (
+                     ^
+psql:cloud_full.sql:3650: ERROR:  must be owner of table users
+psql:cloud_full.sql:3657: ERROR:  must be owner of relation users
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+CREATE TABLE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+CREATE VIEW
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE VIEW
+CREATE TABLE
+COMMENT
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+ALTER TABLE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE VIEW
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE SEQUENCE
+ALTER SEQUENCE
+CREATE VIEW
+CREATE TABLE
+psql:cloud_full.sql:5325: ERROR:  relation "messages" already exists
+psql:cloud_full.sql:5335: ERROR:  relation "schema_migrations" already exists
+psql:cloud_full.sql:5350: ERROR:  relation "subscription" already exists
+psql:cloud_full.sql:5364: ERROR:  must be owner of table subscription
+psql:cloud_full.sql:5382: ERROR:  permission denied for schema storage
+LINE 1: CREATE TABLE storage.buckets (
+                     ^
+psql:cloud_full.sql:5389: ERROR:  must be owner of relation buckets
+psql:cloud_full.sql:5401: ERROR:  permission denied for schema storage
+LINE 1: CREATE TABLE storage.migrations (
+                     ^
+psql:cloud_full.sql:5421: ERROR:  permission denied for schema storage
+LINE 1: CREATE TABLE storage.objects (
+                     ^
+psql:cloud_full.sql:5428: ERROR:  must be owner of relation objects
+psql:cloud_full.sql:5445: ERROR:  permission denied for schema storage
+LINE 1: CREATE TABLE storage.s3_multipart_uploads (
+                     ^
+psql:cloud_full.sql:5463: ERROR:  permission denied for schema storage
+LINE 1: CREATE TABLE storage.s3_multipart_uploads_parts (
+                     ^
+CREATE TABLE
+CREATE TABLE
+CREATE SEQUENCE
+ALTER SEQUENCE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:5613: ERROR:  must be owner of table refresh_tokens
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COPY 16
+COPY 5
+COPY 0
+COPY 306
+COPY 0
+COPY 0
+COPY 4
+COPY 1
+COPY 16
+COPY 0
+COPY 3
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+psql:cloud_full.sql:6374: ERROR:  permission denied for table schema_migrations
+psql:cloud_full.sql:6436: error: invalid command \.
+psql:cloud_full.sql:6443: ERROR:  syntax error at or near "20171026211738"
+LINE 1: 20171026211738
+        ^
+psql:cloud_full.sql:6444: error: invalid command \.
+COPY 0
+COPY 0
+COPY 0
+COPY 0
+COPY 7
+COPY 34
+COPY 8
+COPY 25
+COPY 0
+COPY 0
+COPY 4
+COPY 2
+COPY 16
+COPY 0
+COPY 10
+COPY 0
+COPY 1
+COPY 10
+COPY 10
+COPY 0
+COPY 0
+COPY 10
+COPY 0
+COPY 0
+COPY 4
+COPY 16
+COPY 4
+COPY 1
+COPY 7
+COPY 0
+COPY 39
+COPY 0
+COPY 0
+COPY 14
+COPY 15
+COPY 6
+COPY 1
+psql:cloud_full.sql:7055: ERROR:  duplicate key value violates unique constraint "schema_migrations_pkey"
+DETAIL:  Key (version)=(20211116024918) already exists.
+CONTEXT:  COPY schema_migrations, line 1
+COPY 0
+COPY 0
+psql:cloud_full.sql:7078: ERROR:  permission denied for table migrations
+psql:cloud_full.sql:7105: error: invalid command \.
+psql:cloud_full.sql:7112: ERROR:  syntax error at or near "0"
+LINE 1: 0 create-migrations-table e18db593bcde2aca2a408c4d1100f6abba...
+        ^
+psql:cloud_full.sql:7113: error: invalid command \.
+COPY 0
+COPY 0
+COPY 78
+COPY 1
+psql:cloud_full.sql:7231: ERROR:  permission denied for table secrets
+psql:cloud_full.sql:7232: error: invalid command \.
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+    306
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      4
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      2
+(1 row)
+
+ setval 
+--------
+     34
+(1 row)
+
+ setval 
+--------
+      8
+(1 row)
+
+ setval 
+--------
+     30
+(1 row)
+
+ setval 
+--------
+      7
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+      2
+(1 row)
+
+ setval 
+--------
+     16
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     21
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     10
+(1 row)
+
+ setval 
+--------
+     10
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     10
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     27
+(1 row)
+
+ setval 
+--------
+     16
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+    147
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+     21
+(1 row)
+
+ setval 
+--------
+     15
+(1 row)
+
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ setval 
+--------
+      1
+(1 row)
+
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:7691: ERROR:  must be owner of table mfa_amr_claims
+psql:cloud_full.sql:7699: ERROR:  must be owner of table audit_log_entries
+psql:cloud_full.sql:7707: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:7715: ERROR:  must be owner of table identities
+psql:cloud_full.sql:7723: ERROR:  must be owner of table identities
+psql:cloud_full.sql:7731: ERROR:  must be owner of table instances
+psql:cloud_full.sql:7739: ERROR:  must be owner of table mfa_amr_claims
+psql:cloud_full.sql:7747: ERROR:  must be owner of table mfa_challenges
+psql:cloud_full.sql:7755: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:7763: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:7771: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:7779: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:7787: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:7795: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:7803: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:7811: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:7819: ERROR:  must be owner of table schema_migrations
+psql:cloud_full.sql:7827: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:7835: ERROR:  must be owner of table sso_domains
+psql:cloud_full.sql:7843: ERROR:  must be owner of table sso_providers
+psql:cloud_full.sql:7851: ERROR:  must be owner of table users
+psql:cloud_full.sql:7859: ERROR:  must be owner of table users
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:8251: ERROR:  multiple primary keys for table "messages" are not allowed
+psql:cloud_full.sql:8259: ERROR:  must be owner of table subscription
+psql:cloud_full.sql:8267: ERROR:  must be owner of table schema_migrations
+psql:cloud_full.sql:8275: ERROR:  must be owner of table buckets
+psql:cloud_full.sql:8283: ERROR:  must be owner of table migrations
+psql:cloud_full.sql:8291: ERROR:  must be owner of table migrations
+psql:cloud_full.sql:8299: ERROR:  must be owner of table objects
+psql:cloud_full.sql:8307: ERROR:  must be owner of table s3_multipart_uploads_parts
+psql:cloud_full.sql:8315: ERROR:  must be owner of table s3_multipart_uploads
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+psql:cloud_full.sql:8402: ERROR:  must be owner of table audit_log_entries
+psql:cloud_full.sql:8409: ERROR:  must be owner of table users
+psql:cloud_full.sql:8416: ERROR:  must be owner of table users
+psql:cloud_full.sql:8423: ERROR:  must be owner of table users
+psql:cloud_full.sql:8430: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:8437: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:8444: ERROR:  must be owner of table identities
+psql:cloud_full.sql:8451: ERROR:  must be owner of index identities_email_idx
+psql:cloud_full.sql:8458: ERROR:  must be owner of table identities
+psql:cloud_full.sql:8465: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:8472: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:8479: ERROR:  must be owner of table mfa_challenges
+psql:cloud_full.sql:8486: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:8493: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:8500: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:8507: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:8514: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:8521: ERROR:  must be owner of table users
+psql:cloud_full.sql:8528: ERROR:  must be owner of table users
+psql:cloud_full.sql:8535: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:8542: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:8549: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:8556: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:8563: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:8570: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:8577: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:8584: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:8591: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:8598: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:8605: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:8612: ERROR:  must be owner of table sso_domains
+psql:cloud_full.sql:8619: ERROR:  must be owner of table sso_domains
+psql:cloud_full.sql:8626: ERROR:  must be owner of table sso_providers
+psql:cloud_full.sql:8633: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:8640: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:8647: ERROR:  must be owner of table users
+psql:cloud_full.sql:8654: ERROR:  must be owner of index users_email_partial_key
+psql:cloud_full.sql:8661: ERROR:  must be owner of table users
+psql:cloud_full.sql:8668: ERROR:  must be owner of table users
+psql:cloud_full.sql:8675: ERROR:  must be owner of table users
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+psql:cloud_full.sql:9018: ERROR:  must be owner of table subscription
+psql:cloud_full.sql:9025: ERROR:  must be owner of table subscription
+psql:cloud_full.sql:9032: ERROR:  must be owner of table buckets
+psql:cloud_full.sql:9039: ERROR:  must be owner of table objects
+psql:cloud_full.sql:9046: ERROR:  must be owner of table s3_multipart_uploads
+psql:cloud_full.sql:9053: ERROR:  must be owner of table objects
+psql:cloud_full.sql:9060: ERROR:  must be owner of table objects
+CREATE INDEX
+CREATE INDEX
+CREATE TRIGGER
+CREATE TRIGGER
+psql:cloud_full.sql:9095: ERROR:  trigger "tr_check_filters" for relation "subscription" already exists
+psql:cloud_full.sql:9102: ERROR:  trigger "update_objects_updated_at" for relation "objects" already exists
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:9182: ERROR:  must be owner of table identities
+psql:cloud_full.sql:9190: ERROR:  must be owner of table mfa_amr_claims
+psql:cloud_full.sql:9198: ERROR:  must be owner of table mfa_challenges
+psql:cloud_full.sql:9206: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:9214: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:9222: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:9230: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:9238: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:9246: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:9254: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:9262: ERROR:  must be owner of table sso_domains
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:9566: ERROR:  must be owner of table objects
+psql:cloud_full.sql:9574: ERROR:  must be owner of table s3_multipart_uploads
+psql:cloud_full.sql:9582: ERROR:  must be owner of table s3_multipart_uploads_parts
+psql:cloud_full.sql:9590: ERROR:  must be owner of table s3_multipart_uploads_parts
+psql:cloud_full.sql:9597: ERROR:  must be owner of table audit_log_entries
+psql:cloud_full.sql:9603: ERROR:  must be owner of table flow_state
+psql:cloud_full.sql:9609: ERROR:  must be owner of table identities
+psql:cloud_full.sql:9615: ERROR:  must be owner of table instances
+psql:cloud_full.sql:9621: ERROR:  must be owner of table mfa_amr_claims
+psql:cloud_full.sql:9627: ERROR:  must be owner of table mfa_challenges
+psql:cloud_full.sql:9633: ERROR:  must be owner of table mfa_factors
+psql:cloud_full.sql:9639: ERROR:  must be owner of table one_time_tokens
+psql:cloud_full.sql:9645: ERROR:  must be owner of table refresh_tokens
+psql:cloud_full.sql:9651: ERROR:  must be owner of table saml_providers
+psql:cloud_full.sql:9657: ERROR:  must be owner of table saml_relay_states
+psql:cloud_full.sql:9663: ERROR:  must be owner of table schema_migrations
+psql:cloud_full.sql:9669: ERROR:  must be owner of table sessions
+psql:cloud_full.sql:9675: ERROR:  must be owner of table sso_domains
+psql:cloud_full.sql:9681: ERROR:  must be owner of table sso_providers
+psql:cloud_full.sql:9687: ERROR:  must be owner of table users
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+psql:cloud_full.sql:10195: ERROR:  must be owner of table buckets
+psql:cloud_full.sql:10201: ERROR:  must be owner of table migrations
+psql:cloud_full.sql:10207: ERROR:  must be owner of table objects
+psql:cloud_full.sql:10213: ERROR:  must be owner of table s3_multipart_uploads
+psql:cloud_full.sql:10219: ERROR:  must be owner of table s3_multipart_uploads_parts
+psql:cloud_full.sql:10225: ERROR:  publication "supabase_realtime" already exists
+psql:cloud_full.sql:10232: WARNING:  no privileges were granted for "auth"
+GRANT
+psql:cloud_full.sql:10233: WARNING:  no privileges were granted for "auth"
+GRANT
+psql:cloud_full.sql:10234: WARNING:  no privileges were granted for "auth"
+GRANT
+psql:cloud_full.sql:10235: WARNING:  no privileges were granted for "auth"
+GRANT
+psql:cloud_full.sql:10236: WARNING:  no privileges were granted for "auth"
+GRANT
+psql:cloud_full.sql:10237: WARNING:  no privileges were granted for "auth"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:10264: WARNING:  no privileges were granted for "realtime"
+GRANT
+psql:cloud_full.sql:10265: WARNING:  no privileges were granted for "realtime"
+GRANT
+psql:cloud_full.sql:10266: WARNING:  no privileges were granted for "realtime"
+GRANT
+psql:cloud_full.sql:10267: WARNING:  no privileges were granted for "realtime"
+GRANT
+psql:cloud_full.sql:10268: WARNING:  no privileges were granted for "realtime"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:10287: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:10295: WARNING:  no privileges were granted for "email"
+GRANT
+psql:cloud_full.sql:10302: WARNING:  no privileges were granted for "jwt"
+GRANT
+psql:cloud_full.sql:10303: WARNING:  no privileges were granted for "jwt"
+GRANT
+psql:cloud_full.sql:10310: WARNING:  no privileges were granted for "role"
+GRANT
+psql:cloud_full.sql:10317: WARNING:  no privileges were granted for "uid"
+GRANT
+REVOKE
+psql:cloud_full.sql:10325: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10334: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10343: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10352: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10361: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10370: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10379: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10388: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10397: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10406: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10415: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10424: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10433: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10442: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:10450: WARNING:  no privileges could be revoked for "grant_pg_cron_access"
+REVOKE
+psql:cloud_full.sql:10451: WARNING:  no privileges were granted for "grant_pg_cron_access"
+GRANT
+psql:cloud_full.sql:10452: WARNING:  no privileges were granted for "grant_pg_cron_access"
+GRANT
+psql:cloud_full.sql:10459: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:10466: WARNING:  no privileges could be revoked for "grant_pg_net_access"
+REVOKE
+psql:cloud_full.sql:10467: WARNING:  no privileges were granted for "grant_pg_net_access"
+GRANT
+psql:cloud_full.sql:10468: WARNING:  no privileges were granted for "grant_pg_net_access"
+GRANT
+REVOKE
+psql:cloud_full.sql:10476: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10485: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10494: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10503: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:10511: ERROR:  function extensions.pg_stat_statements_reset(oid, oid, bigint) does not exist
+psql:cloud_full.sql:10512: ERROR:  function extensions.pg_stat_statements_reset(oid, oid, bigint) does not exist
+psql:cloud_full.sql:10513: ERROR:  function extensions.pg_stat_statements_reset(oid, oid, bigint) does not exist
+REVOKE
+psql:cloud_full.sql:10521: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10530: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10539: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10548: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10557: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10566: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10575: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10584: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10593: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10602: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10611: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10620: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10629: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10638: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10647: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10656: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10665: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10674: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10683: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10692: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:10700: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:10707: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:10714: ERROR:  grant options cannot be granted back to your own grantor
+REVOKE
+psql:cloud_full.sql:10722: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10731: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10740: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10749: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10758: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10767: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10776: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10785: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10794: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:10803: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:10811: WARNING:  no privileges were granted for "graphql"
+GRANT
+psql:cloud_full.sql:10812: WARNING:  no privileges were granted for "graphql"
+GRANT
+psql:cloud_full.sql:10813: WARNING:  no privileges were granted for "graphql"
+GRANT
+psql:cloud_full.sql:10814: WARNING:  no privileges were granted for "graphql"
+GRANT
+psql:cloud_full.sql:10821: WARNING:  no privileges could be revoked for "get_auth"
+REVOKE
+psql:cloud_full.sql:10822: WARNING:  no privileges were granted for "get_auth"
+GRANT
+psql:cloud_full.sql:10823: WARNING:  no privileges were granted for "get_auth"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:11028: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11029: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11030: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11031: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11032: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11033: WARNING:  no privileges were granted for "apply_rls"
+GRANT
+psql:cloud_full.sql:11040: WARNING:  no privileges were granted for "broadcast_changes"
+GRANT
+psql:cloud_full.sql:11041: WARNING:  no privileges were granted for "broadcast_changes"
+GRANT
+psql:cloud_full.sql:11048: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11049: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11050: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11051: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11052: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11053: WARNING:  no privileges were granted for "build_prepared_statement_sql"
+GRANT
+psql:cloud_full.sql:11060: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11061: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11062: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11063: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11064: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11065: WARNING:  no privileges were granted for "cast"
+GRANT
+psql:cloud_full.sql:11072: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11073: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11074: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11075: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11076: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11077: WARNING:  no privileges were granted for "check_equality_op"
+GRANT
+psql:cloud_full.sql:11084: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11085: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11086: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11087: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11088: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11089: WARNING:  no privileges were granted for "is_visible_through_filters"
+GRANT
+psql:cloud_full.sql:11096: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11097: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11098: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11099: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11100: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11101: WARNING:  no privileges were granted for "list_changes"
+GRANT
+psql:cloud_full.sql:11108: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11109: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11110: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11111: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11112: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11113: WARNING:  no privileges were granted for "quote_wal2json"
+GRANT
+psql:cloud_full.sql:11120: WARNING:  no privileges were granted for "send"
+GRANT
+psql:cloud_full.sql:11121: WARNING:  no privileges were granted for "send"
+GRANT
+psql:cloud_full.sql:11128: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11129: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11130: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11131: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11132: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11133: WARNING:  no privileges were granted for "subscription_check_filters"
+GRANT
+psql:cloud_full.sql:11140: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+psql:cloud_full.sql:11141: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+psql:cloud_full.sql:11142: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+psql:cloud_full.sql:11143: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+psql:cloud_full.sql:11144: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+psql:cloud_full.sql:11145: WARNING:  no privileges were granted for "to_regrole"
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:11160: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11168: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11176: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:11374: WARNING:  no privileges were granted for "audit_log_entries"
+GRANT
+psql:cloud_full.sql:11375: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:11382: WARNING:  no privileges were granted for "flow_state"
+GRANT
+psql:cloud_full.sql:11383: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11391: WARNING:  no privileges were granted for "identities"
+GRANT
+psql:cloud_full.sql:11392: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+GRANT
+psql:cloud_full.sql:11401: WARNING:  no privileges were granted for "instances"
+GRANT
+psql:cloud_full.sql:11402: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:11409: WARNING:  no privileges were granted for "mfa_amr_claims"
+GRANT
+psql:cloud_full.sql:11410: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11418: WARNING:  no privileges were granted for "mfa_challenges"
+GRANT
+psql:cloud_full.sql:11419: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11427: WARNING:  no privileges were granted for "mfa_factors"
+GRANT
+psql:cloud_full.sql:11428: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11436: WARNING:  no privileges were granted for "one_time_tokens"
+GRANT
+psql:cloud_full.sql:11437: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+GRANT
+psql:cloud_full.sql:11446: WARNING:  no privileges were granted for "refresh_tokens"
+GRANT
+psql:cloud_full.sql:11447: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:11454: WARNING:  no privileges were granted for "refresh_tokens_id_seq"
+GRANT
+psql:cloud_full.sql:11455: WARNING:  no privileges were granted for "refresh_tokens_id_seq"
+GRANT
+psql:cloud_full.sql:11462: WARNING:  no privileges were granted for "saml_providers"
+GRANT
+psql:cloud_full.sql:11463: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11471: WARNING:  no privileges were granted for "saml_relay_states"
+GRANT
+psql:cloud_full.sql:11472: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11480: ERROR:  grant options cannot be granted back to your own grantor
+psql:cloud_full.sql:11487: WARNING:  no privileges were granted for "sessions"
+GRANT
+psql:cloud_full.sql:11488: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11496: WARNING:  no privileges were granted for "sso_domains"
+GRANT
+psql:cloud_full.sql:11497: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:11505: WARNING:  no privileges were granted for "sso_providers"
+GRANT
+psql:cloud_full.sql:11506: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+GRANT
+psql:cloud_full.sql:11515: WARNING:  no privileges were granted for "users"
+GRANT
+psql:cloud_full.sql:11516: ERROR:  grant options cannot be granted back to your own grantor
+REVOKE
+psql:cloud_full.sql:11524: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+REVOKE
+psql:cloud_full.sql:11533: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:12209: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12210: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12211: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12212: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12213: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12214: WARNING:  no privileges were granted for "schema_migrations"
+GRANT
+psql:cloud_full.sql:12221: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12222: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12223: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12224: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12225: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12226: WARNING:  no privileges were granted for "subscription"
+GRANT
+psql:cloud_full.sql:12233: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+psql:cloud_full.sql:12234: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+psql:cloud_full.sql:12235: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+psql:cloud_full.sql:12236: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+psql:cloud_full.sql:12237: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+psql:cloud_full.sql:12238: WARNING:  no privileges were granted for "subscription_id_seq"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:12265: WARNING:  no privileges were granted for "s3_multipart_uploads"
+GRANT
+psql:cloud_full.sql:12266: WARNING:  no privileges were granted for "s3_multipart_uploads"
+GRANT
+psql:cloud_full.sql:12267: WARNING:  no privileges were granted for "s3_multipart_uploads"
+GRANT
+psql:cloud_full.sql:12274: WARNING:  no privileges were granted for "s3_multipart_uploads_parts"
+GRANT
+psql:cloud_full.sql:12275: WARNING:  no privileges were granted for "s3_multipart_uploads_parts"
+GRANT
+psql:cloud_full.sql:12276: WARNING:  no privileges were granted for "s3_multipart_uploads_parts"
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+psql:cloud_full.sql:12301: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:12309: ERROR:  grant options cannot be granted back to your own grantor
+GRANT
+psql:cloud_full.sql:12317: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12318: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12325: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12326: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12333: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12334: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12341: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12348: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12355: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12362: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12363: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12364: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12365: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12372: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12373: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12374: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12375: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12382: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12383: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12384: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12385: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12392: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12393: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12394: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12395: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12402: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12403: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12404: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12405: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12412: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12413: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12414: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12415: ERROR:  permission denied to change default privileges
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+psql:cloud_full.sql:12432: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12433: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12434: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12435: ERROR:  permission denied to change default privileges
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+psql:cloud_full.sql:12452: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12453: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12454: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12455: ERROR:  permission denied to change default privileges
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+psql:cloud_full.sql:12472: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12473: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12474: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12475: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12482: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12483: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12490: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12491: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12498: ERROR:  permission denied to change default privileges
+psql:cloud_full.sql:12499: ERROR:  permission denied to change default privileges
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+psql:cloud_full.sql:12538: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.set_graphql_placeholder" is owned by a superuser
+psql:cloud_full.sql:12547: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.grant_pg_cron_access" is owned by a superuser
+psql:cloud_full.sql:12556: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.grant_pg_graphql_access" is owned by a superuser
+psql:cloud_full.sql:12565: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.grant_pg_net_access" is owned by a superuser
+psql:cloud_full.sql:12573: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.pgrst_ddl_watch" is owned by a superuser
+psql:cloud_full.sql:12581: ERROR:  Non-superuser owned event trigger must execute a non-superuser owned function
+DETAIL:  The current user "postgres" is not a superuser and the function "extensions.pgrst_drop_watch" is owned by a superuser
+/Users/brianrogers % 
+
+**Brian:  this is a trainwreck.
+
+**ChatGPT:
+You’re absolutely right—this kind of error-laden migration will cause serious problems when developing locally and then pushing changes back to the Supabase cloud. You’re hitting a few major classes of issues here that need to be cleaned up before any sustainable workflow can be established. Here’s a breakdown and my recommendation for a bulletproof setup.
+
+⸻
+
+🔍 What Went Wrong
+
+1. Schema Already Exists
+	•	Example:
+
+ERROR:  schema "auth" already exists
+
+This means your SQL dump includes CREATE SCHEMA statements for schemas that already exist in your local Supabase (Dockerized Postgres) environment.
+
+2. Permission Errors
+	•	Example:
+
+ERROR:  permission denied for schema auth
+ERROR:  must be owner of table users
+
+These errors stem from a mismatch in roles and ownership between your cloud instance and your local Docker instance.
+
+3. Duplicate Functions, Tables, Triggers
+	•	Example:
+
+function "apply_rls" already exists with same argument types
+relation "messages" already exists
+trigger "tr_check_filters" already exists
+
+These indicate your local environment already has partially overlapping definitions—possibly because the Supabase local docker init process pre-loads some default schemas.
+
+4. Non-Superuser Restrictions
+	•	Example:
+
+Non-superuser owned event trigger must execute a non-superuser owned function
+
+Dockerized Supabase doesn’t run Postgres as superuser, unlike cloud which does more behind the scenes.
+
+⸻
+
+🔥 Why This Is Dangerous for Development
+	1.	You won’t be able to trust your local dev environment as a replica of cloud if ownership and permissions are mismatched.
+	2.	You’ll accumulate corrupted migrations if you try to use tools like supabase migration new or dump/restore repeatedly.
+	3.	Without rollback guarantees or isolation, testing destructive or complex migrations becomes risky.
+
+⸻
+
+✅ Recommendations: Clean and Rock-Solid Setup
+
+🔄 1. Reset Local Environment
+	•	Stop the Docker containers:
+
+supabase stop
+
+
+	•	Remove volumes:
+
+docker volume rm supabase_db_data
+
+
+	•	Restart clean:
+
+supabase start
+
+
+
+📦 2. Don’t Use Full Cloud SQL Dumps
+
+Instead, use:
+
+supabase db dump --schema-only
+
+Then manually apply data and role-dependent items (like grants and triggers) in controlled, staged segments.
+
+🧱 3. Use Migrations-First Workflow
+	•	Create schema changes with:
+
+supabase migration new <description>
+
+
+	•	Apply with:
+
+supabase db reset
+supabase db push
+
+
+
+This ensures you version every change and can rollback cleanly.
+
+🔐 4. Sync Auth and Supabase-Specific Extensions Carefully
+	•	These are initialized during supabase start. You should not try to redefine them.
+	•	Instead: selectively dump data from cloud:
+
+pg_dump -t my_custom_table -a -Fc > my_data.dump
+
+and restore it with:
+
+pg_restore -U postgres -d postgres -p 54322 -h 127.0.0.1 my_data.dump
+
+
+
+⸻
+
+💡 Summary
+
+You’re trying to merge two stateful systems (cloud + local) with overlapping but misaligned ownership, permissions, and bootstrap logic. The correct way forward is:
+	•	Reset local
+	•	Use migrations to control schema changes
+	•	Isolate cloud-only logic (e.g. auth tables, Supabase functions)
+	•	Never directly restore full SQL dumps to local
+	•	Automate validation in a CI-like test cycle for future changes
+
+⸻
+
+Would you like a clean skeleton for a migration-safe local+cloud sync workflow using supabase CLI + Git + automated checks?
+
+**dGemini
+ChatGPT's analysis correctly identifies the core issues in the Supabase and Docker migration: "schema already exists" errors, permission problems (e.g., "permission denied for schema auth," "must be owner of table users"), duplicate functions/tables/triggers, and non-superuser restrictions in the Docker environment. It also accurately points out the dangers of these issues for development, such as an untrustworthy local environment, corrupted migrations, and risky testing.
+
+
+The recommendations provided by ChatGPT are generally sound for establishing a more robust workflow:
+
+Resetting the local environment: This is a crucial first step to clear out any conflicting states.
+
+Avoiding full cloud SQL dumps for schema: The suggestion to use supabase db dump --schema-only and then manually apply data and role-dependent items is appropriate for schema synchronization.
+
+Adopting a migrations-first workflow: Using supabase migration new and supabase db push is the recommended way to manage schema changes in Supabase.
+
+Careful synchronization of auth and Supabase-specific extensions: Acknowledging that these are initialized by supabase start and should not be redefined, with a suggestion for selective data dumps, is also good advice.
+
+However, there are a few gaps and areas where the recommendations could be expanded or clarified to prevent future "nightmares":
+
+Gaps in ChatGPT's Response and Further Recommendations:
+
+Clarification on "Manual Application" of Data and Role-Dependent Items:
+
+Gap: While ChatGPT suggests manually applying data and role-dependent items after a schema-only dump, it doesn't provide concrete steps or best practices for how to do this safely and efficiently, especially for roles and grants. The current output shows a large number of 
+
+permission denied errors related to grants and ownership. 
+
+
+
+
+
+Recommendation:
+
+Separate Data Dumps: Clearly distinguish between schema migrations and data migrations. For data, instead of a full dump, focus on specific tables needed for local development (e.g., lookup tables, initial configuration data).
+
+Role and Grant Management: Emphasize that roles and grants are often environment-specific. Instead of dumping and restoring these, define them within the Supabase migration scripts themselves, perhaps conditionally, or manage them via a separate, controlled script. The postgres user in Docker has different permissions than the supabase_admin role might have on the cloud. The errors 
+
+must be owner of table and permission denied to change default privileges are strong indicators of this. These should ideally be handled by the 
+
+
+
+
+
+supabase db push command when working with migrations, which understands the supabase_admin role's context.
+
+Using pg_dump for Data: While pg_dump -t my_custom_table -a -Fc is mentioned for data, it's crucial to specify the appropriate roles (-U flag) for the dump and restore if not using the default postgres user, especially since the errors point to permission denied issues.
+
+Handling Supabase Internal Schemas (auth, storage, realtime, extensions, graphql, pgbouncer, vault):
+
+Gap: ChatGPT correctly states not to redefine these and that supabase start initializes them. However, the initial error log shows multiple 
+
+ERROR: schema "auth" already exists and similar for other Supabase schemas.  This means the 
+
+cloud_full.sql dump included these schemas.
+
+Recommendation: Explicitly advise users to filter out Supabase's internal schemas when creating the initial cloud_full.sql dump from the cloud. This is often the root cause of the "schema already exists" errors. pg_dump has options like --exclude-schema or --schema that can be used for this. For example, to dump only your custom schemas:
+
+Bash
+pg_dump -h <cloud_host> -p 5432 -U postgres -d <db_name> --schema=public --schema=your_custom_schema_1 --schema=your_custom_schema_2 > cloud_custom_schema.sql
+This would prevent the local environment from trying to create schemas that supabase start already provides.
+
+Role Ownership of Functions and Objects:
+
+Gap: Many errors are must be owner of function auth.email or must be owner of table audit_log_entries.  This suggests that the dump includes 
+
+
+
+
+
+ALTER OWNER TO statements or similar, or that the postgres user in Docker doesn't have the same ownership as the user who created these objects in the cloud.
+
+Recommendation:
+
+Role Consistency: Emphasize that when dumping from the cloud, the owner of the objects (tables, functions, etc.) should ideally be a role that exists and has appropriate permissions in the local Docker environment. Often, supabase_admin or authenticated are the roles used within Supabase for user-defined objects. If the dump contains OWNER TO clauses for roles that don't exist or aren't appropriately privileged in the local Docker setup, these errors will occur.
+
+Filter out ALTER OWNER: For initial imports, it might be necessary to manually edit the SQL dump to remove ALTER OWNER TO statements for Supabase-managed objects, allowing them to be owned by the default postgres user in the Docker environment or the supabase_admin role that supabase CLI sets up.
+
+Handling Existing Data During supabase db push:
+
+Gap: The recommendation for supabase db reset followed by supabase db push is correct for applying new migrations. However, 
+
+supabase db reset wipes the database. If there's data in user-defined tables that needs to be preserved locally (for testing, etc.), this workflow requires re-importing that data every time.
+
+Recommendation:
+
+Seed Data: Suggest using "seed" files or separate data import scripts for non-production data that needs to be present in the local development environment. These can be run after supabase db push.
+
+Selective db push: Clarify that supabase db push is primarily for schema. For data, pg_dump and pg_restore (as mentioned for selective data dumps) are still the tools for moving actual row data.
+
+Event Triggers and Superuser Functions:
+
+Gap: The "Non-superuser owned event trigger must execute a non-superuser owned function" error is a critical one. ChatGPT correctly identifies that Dockerized Supabase doesn't run Postgres as a superuser.
+
+
+Recommendation: This implies that certain functions and triggers (like extensions.set_graphql_placeholder, extensions.grant_pg_cron_access, etc.) that are created by Supabase's internal superuser in the cloud cannot be directly replicated or owned by a non-superuser in the local environment. The solution isn't just to not redefine them, but to understand that your SQL dump should not be trying to create or alter these specific core Supabase functions/triggers. If they appear in cloud_full.sql, they must be omitted or handled differently. The supabase CLI handles the setup of these internal components.
+
+Addressing invalid command \. and syntax error:
+
+Gap: The errors invalid command \. and syntax error at or near "20171026211738"  suggest issues with the format of the SQL dump itself, likely due to binary data or commands that 
+
+
+psql is misinterpreting. This often happens if the dump was not created as a plain SQL dump or if specific COPY commands were malformed.
+
+Recommendation: Double-check the pg_dump command used to generate cloud_full.sql. Ensure it's a plain text SQL dump (-Fp or no format specified) for direct psql execution. If it includes binary data or specific COPY commands not meant for plain SQL, it will fail.
+
+In summary, ChatGPT provides a solid foundational diagnosis and general solutions. The key to making the setup "bulletproof" is to add more specific guidance on how to filter the cloud dump to exclude Supabase's internal components and manage user/role permissions, as these are the primary sources of the errors seen.
+
+**Brian:
+I want to start over fresh.  I dont want to patch this migration.  Help me erase all the supabase electrons and start over with a safer, iterative approach.

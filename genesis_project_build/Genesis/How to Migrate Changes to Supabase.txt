@@ -1,0 +1,44 @@
+Scenario 2: You're making changes directly in Supabase Studio (Local Dashboard)
+
+This is often easier for quick table or column additions/modifications.
+
+Ensure Local Supabase Services are Running:
+
+Bash
+sudo supabase start
+(You should already have them running from previous steps.)
+
+Open Local Supabase Studio:
+Go to http://localhost:54323 in your browser.
+
+Make your schema changes in the Studio:
+
+Go to the "Table Editor" (grid icon).
+
+You can create a new table, add a new column to an existing table, set up Row Level Security (RLS) policies, etc., directly through the Studio's UI.
+
+For example, click "New table" and create a posts table with id and title.
+
+Capture the Changes into a Migration File using supabase db diff:
+This is the "capture" part. After you've made changes in the Studio, but before you push them to cloud, you want to record them locally as a migration file.
+
+Bash
+supabase db diff -f capture_dashboard_changes
+This command compares your local running database to the current state of your local migration files (the supabase/migrations directory).
+
+It then generates a new SQL migration file (e.g., 20250725_capture_dashboard_changes.sql) in supabase/migrations/ that contains the SQL statements necessary to replicate the changes you just made in Studio.
+
+Review this generated file! Make sure it reflects what you intended. Sometimes it generates more than expected, or a slightly different SQL than you'd write manually.
+
+Apply All Migrations to Your Local Database:
+Even though the changes are already "applied" in the running database (because you made them there), it's good practice to run db reset to ensure your local database fully aligns with your migration history.
+
+Bash
+supabase db reset
+Summary of "Capturing":
+
+When writing SQL first: You write the SQL, then use supabase migration new to get the file, and paste your SQL into it.
+
+When using Studio UI: You make changes in Studio, then use supabase db diff to automatically generate the SQL migration file.
+
+Both methods result in a new, timestamped SQL file in your supabase/migrations directory, which represents a new version of your database schema. These files are then used by supabase db reset (for local development) and supabase db push (to apply to cloud).
