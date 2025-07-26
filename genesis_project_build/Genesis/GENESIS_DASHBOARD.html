@@ -1,589 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>GENESIS Dashboard</title>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GENESIS Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bs-primary: #0d6efd;
+      --bs-success: #198754;
+      --bs-warning: #ffc107;
+      --bs-danger: #dc3545;
+      --bs-secondary: #6c757d;
     }
-
+    
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: #f5f5f5;
-      color: #333;
-      line-height: 1.6;
+      background-color: var(--bs-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-
-    .dashboard {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    /* Header Section */
-    .header {
-      background: white;
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      color: #1a1a1a;
-    }
-
-    .phase-info {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .current-phase {
-      font-size: 16px;
-      color: #666;
-    }
-
-    .progress-badge {
-      background: #e3f2fd;
-      color: #1976d2;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    /* Progress Bar */
-    .progress-container {
-      margin-bottom: 20px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #e0e0e0;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: #1976d2;
-      transition: width 0.3s ease;
-    }
-
-    /* Phase Tabs */
-    .phase-tabs {
-      display: flex;
-      gap: 8px;
-    }
-
-    .phase-tab {
-      padding: 10px 20px;
-      border: none;
-      background: #f0f0f0;
-      color: #666;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
+    
+    .phase-badge {
+      font-size: 0.875rem;
       font-weight: 500;
-      transition: all 0.2s;
     }
-
-    .phase-tab:hover {
-      background: #e0e0e0;
-    }
-
-    .phase-tab.active {
-      background: #1976d2;
-      color: white;
-    }
-
-    /* Main Layout */
-    .main-content {
-      display: grid;
-      grid-template-columns: 1fr 400px;
-      gap: 24px;
-    }
-
-    /* Task Panel */
-    .task-panel {
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .task-header {
-      padding: 20px;
-      border-bottom: 1px solid #e0e0e0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .task-title {
-      font-size: 18px;
-      font-weight: 600;
-    }
-
-    .view-toggles {
-      display: flex;
-      gap: 8px;
-    }
-
-    .view-toggle {
-      padding: 6px 14px;
-      border: none;
-      background: transparent;
-      color: #666;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: all 0.2s;
-    }
-
-    .view-toggle:hover {
-      background: #f0f0f0;
-    }
-
-    .view-toggle.active {
-      background: #e3f2fd;
-      color: #1976d2;
-    }
-
-    /* Task List */
-    .task-list {
-      padding: 16px;
-    }
-
+    
     .task-item {
-      margin-bottom: 12px;
-      border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
-
+    
     .task-item:hover {
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background-color: var(--bs-light);
     }
-
-    .task-row {
-      padding: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    
+    .task-item.selected {
+      background-color: rgba(13, 110, 253, 0.1);
+      border-left: 4px solid var(--bs-primary);
     }
-
-    .expand-icon {
-      width: 20px;
-      height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: #666;
-    }
-
-    .expand-icon svg {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.2s;
-    }
-
-    .expand-icon.expanded svg {
-      transform: rotate(90deg);
-    }
-
+    
     .status-icon {
       width: 20px;
       height: 20px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .task-content {
-      flex: 1;
-    }
-
-    .task-name {
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .task-meta {
-      display: flex;
-      gap: 16px;
-      font-size: 13px;
-      color: #666;
-    }
-
-    .task-meta-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Subtask Container */
-    .subtask-container {
-      border-left: 2px solid #e0e0e0;
-      margin-left: 32px;
-      padding-left: 16px;
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-
-    .subtask-item {
-      padding: 8px 12px;
-      margin-bottom: 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .subtask-item:hover {
-      background: #f5f5f5;
-    }
-
-    .subtask-name {
-      font-size: 14px;
-    }
-
-    /* Status Colors */
-    .status-complete { background: #e8f5e9; border-color: #4caf50; }
-    .status-in-progress { background: #fff3e0; border-color: #ff9800; }
-    .status-pending { background: #f5f5f5; border-color: #9e9e9e; }
-
-    /* Detail Panel */
-    .detail-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .detail-card {
-      background: white;
-      border-radius: 8px;
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .detail-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .detail-section {
-      margin-bottom: 20px;
-    }
-
-    .detail-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .detail-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #666;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .detail-value {
-      font-size: 14px;
-    }
-
-    .document-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 0;
-      color: #1976d2;
-      cursor: pointer;
-    }
-
-    .document-item:hover {
-      text-decoration: underline;
-    }
-
-    /* Status Summary */
-    .status-summary {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-    }
-
-    .status-count {
-      font-weight: 600;
-    }
-
-    /* Lifecycle Readiness Styles */
-    .lifecycle-card {
-      border-left: 4px solid #2196f3;
-    }
-
-    .lifecycle-progress {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .lifecycle-phase {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .phase-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    .phase-label {
-      font-weight: 600;
-      color: #333;
-    }
-
-    .phase-completion {
-      color: #666;
-      font-size: 12px;
-    }
-
-    .phase-bar {
-      width: 100%;
-      height: 6px;
-      background: #e0e0e0;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .phase-fill {
-      height: 100%;
-      background: #2196f3;
-      transition: width 0.3s ease;
-      width: 0%;
-    }
-
-    .transition-checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 0;
-      font-size: 13px;
-    }
-
-    .checklist-icon {
-      font-size: 12px;
-      width: 16px;
-      text-align: center;
-    }
-
-    .transition-status {
-      margin-top: 8px;
-    }
-
-    .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .indicator-dot {
-      width: 8px;
-      height: 8px;
       border-radius: 50%;
-      background: #ff9800;
+      font-size: 0.75rem;
     }
-
-    .status-indicator.pending .indicator-dot {
-      background: #ff9800;
-    }
-
-    .status-indicator.ready .indicator-dot {
-      background: #4caf50;
-    }
-
-    .status-indicator.transitioning .indicator-dot {
-      background: #2196f3;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-
-    /* Add Task Button */
-    .add-task-btn {
+    
+    .sync-indicator {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #1976d2;
-      color: white;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      transition: all 0.2s;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1050;
     }
-
-    .add-task-btn:hover {
-      background: #1565c0;
-      transform: scale(1.05);
-    }
-
-    /* Loading State */
-    .loading {
-      text-align: center;
-      padding: 40px;
-      color: #666;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: #666;
-    }
-
-    .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 16px;
-      opacity: 0.3;
-    }
-
-    /* Sync Status */
-    .sync-status {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      background: white;
-      padding: 12px 20px;
-      border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      font-size: 13px;
-      color: #666;
-    }
-
-    .sync-status.synced {
-      border-left: 4px solid #4caf50;
-    }
-
-    .sync-status.out-of-sync {
-      border-left: 4px solid #ff9800;
-    }
-
-    /* Utility Classes */
-    .hidden {
-      display: none;
-    }
-
-    /* Dashboard Table Styles */
-    .dashboard-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 24px;
-      background: white;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .dashboard-table th,
-    .dashboard-table td {
-      padding: 12px 16px;
-      text-align: left;
-      border-bottom: 1px solid #e0e0e0;
-    }
-
-    .dashboard-table th {
-      background: #f8f9fa;
-      font-weight: 600;
-      color: #333;
-      font-size: 14px;
-    }
-
-    .dashboard-table td {
-      font-size: 13px;
-    }
-
-    .dashboard-table .status {
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 500;
-      text-transform: uppercase;
-    }
-
-    .dashboard-table .status-in-progress {
-      background: #fff3e0;
-      color: #f57c00;
-    }
-
-    .dashboard-table .status-complete {
-      background: #e8f5e9;
-      color: #388e3c;
-    }
-
-    .dashboard-table .status-not-started {
-      background: #f5f5f5;
-      color: #757575;
-    }
-
-    .dashboard-table h2 {
-      margin: 32px 0 16px 0;
-      color: #333;
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    /* Icons */
-    .icon-chevron::before { content: '›'; }
-    .icon-check::before { content: '✓'; color: #4caf50; }
-    .icon-clock::before { content: '⏱'; color: #ff9800; }
-    .icon-circle::before { content: '○'; color: #9e9e9e; }
-    .icon-doc::before { content: '📄'; }
-    .icon-link::before { content: '🔗'; }
   </style>
+</head>
+<body>
+  <div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h1 class="h3 mb-0">GENESIS Dashboard</h1>
+                <small class="opacity-75">Project Build & Configuration Tracker</small>
+              </div>
+              <span class="badge bg-success fs-6" id="current-phase">Phase 2: Infrastructure</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Progress Bar -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="small text-muted">Overall Progress</span>
+                <span class="small text-muted" id="progress-text">0% Complete</span>
+              </div>
+              <div class="progress" style="height: 8px;">
+                <div class="progress-bar" role="progressbar" id="progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <!-- Phase Tabs -->
+            <ul class="nav nav-pills nav-fill" id="phase-tabs">
+              <li class="nav-item">
+                <button class="nav-link" data-phase="1">
+                  <i class="bi bi-check-circle-fill text-success me-1"></i>
+                  Gate 1: Governance
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link active" data-phase="2">
+                  <i class="bi bi-arrow-right-circle-fill text-warning me-1"></i>
+                  Gate 2: Infrastructure
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-phase="3">
+                  <i class="bi bi-circle text-secondary me-1"></i>
+                  Gate 3: Build & Configure
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-phase="4">
+                  <i class="bi bi-circle text-secondary me-1"></i>
+                  Gate 4: Release
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+      <!-- Task List -->
+      <div class="col-lg-8 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <div class="d-flex justify-content-between align-items-center">
+              <h2 class="h5 mb-0">Project Tasks</h2>
+              <div class="btn-group btn-group-sm" role="group">
+                <input type="radio" class="btn-check" name="viewMode" id="view-all" value="all" checked>
+                <label class="btn btn-outline-primary" for="view-all">All</label>
+                
+                <input type="radio" class="btn-check" name="viewMode" id="view-current" value="current">
+                <label class="btn btn-outline-primary" for="view-current">Current</label>
+                
+                <input type="radio" class="btn-check" name="viewMode" id="view-completed" value="completed">
+                <label class="btn btn-outline-primary" for="view-completed">Completed</label>
+              </div>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div id="task-list" class="list-group list-group-flush">
+              <div class="list-group-item text-center text-muted py-4">
+                <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                Loading tasks...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Panel -->
+      <div class="col-lg-4">
+        <!-- Task Details -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header">
+            <h3 class="h6 mb-0">Task Details</h3>
+          </div>
+          <div class="card-body" id="task-details">
+            <div class="text-center text-muted py-4">
+              <i class="bi bi-info-circle fs-1 opacity-25"></i>
+              <p class="mb-0 mt-2">Select a task to view details</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Summary -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header">
+            <h3 class="h6 mb-0">Status Summary</h3>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted">
+                <i class="bi bi-circle text-secondary me-1"></i>
+                Pending
+              </span>
+              <span class="badge bg-secondary" id="pending-count">0</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted">
+                <i class="bi bi-arrow-right-circle text-warning me-1"></i>
+                In Progress
+              </span>
+              <span class="badge bg-warning" id="in-progress-count">0</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted">
+                <i class="bi bi-check-circle text-success me-1"></i>
+                Complete
+              </span>
+              <span class="badge bg-success" id="complete-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifecycle Readiness -->
+        <div class="card shadow-sm" id="lifecycle-card" style="display: none;">
+          <div class="card-header">
+            <h3 class="h6 mb-0">Lifecycle Readiness</h3>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="small text-muted">Gate 4 Completion</span>
+                <span class="small text-muted" id="gate4-completion">0/0 tasks</span>
+              </div>
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar bg-success" id="gate4-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <div class="small">
+              <div class="d-flex align-items-center mb-2" id="lifecycle-extracted">
+                <i class="bi bi-circle text-secondary me-2"></i>
+                <span>Lifecycle Plan Extracted</span>
+              </div>
+              <div class="d-flex align-items-center mb-2" id="operational-owner">
+                <i class="bi bi-circle text-secondary me-2"></i>
+                <span>Operational Owner Assigned</span>
+              </div>
+              <div class="d-flex align-items-center mb-2" id="lifecycle-dashboard">
+                <i class="bi bi-circle text-secondary me-2"></i>
+                <span>Operational Dashboard Deployed</span>
+              </div>
+              <div class="d-flex align-items-center" id="monitoring-systems">
+                <i class="bi bi-circle text-secondary me-2"></i>
+                <span>Monitoring Systems Active</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 p-2 bg-light rounded">
+              <div class="d-flex align-items-center" id="transition-status">
+                <div class="spinner-border spinner-border-sm text-warning me-2"></div>
+                <span class="small">Build Phase Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Status Indicator -->
+  <div class="sync-indicator">
+    <div class="toast align-items-center border-0" id="sync-toast" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="sync-status">
+          <div class="spinner-border spinner-border-sm me-2"></div>
+          Connecting to database...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
@@ -592,59 +260,74 @@
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Global state
-    let currentPhase = 2; // Default to Phase 2 as mentioned
+    let currentPhase = 2;
     let viewMode = 'current';
-    let expandedTasks = new Set();
     let selectedTask = null;
+    let expandedTasks = new Set();
     let allTasks = [];
     let allSubtasks = [];
-    let phases = [
-      { id: 1, name: 'Governance Approval', status: 'complete' },
-      { id: 2, name: 'Infrastructure', status: 'current' },
-      { id: 3, name: 'Build & Configure', status: 'pending' },
-      { id: 4, name: 'Release', status: 'pending' }
+    
+    const phases = [
+      { id: 1, name: 'Governance', gate: 'Gate 1', status: 'complete' },
+      { id: 2, name: 'Infrastructure', gate: 'Gate 2', status: 'current' },
+      { id: 3, name: 'Build & Configure', gate: 'Gate 3', status: 'pending' },
+      { id: 4, name: 'Release', gate: 'Gate 4', status: 'pending' }
     ];
+
+    // Status mappings
+    const statusConfig = {
+      'done': { icon: 'bi-check-circle-fill', class: 'text-success', label: 'Complete' },
+      'in-progress': { icon: 'bi-arrow-right-circle-fill', class: 'text-warning', label: 'In Progress' },
+      'pending': { icon: 'bi-circle', class: 'text-secondary', label: 'Pending' },
+      'blocked': { icon: 'bi-x-circle-fill', class: 'text-danger', label: 'Blocked' }
+    };
 
     // Initialize dashboard
     async function init() {
       setupEventListeners();
       await fetchAllData();
       renderDashboard();
+      showSyncToast();
     }
 
     function setupEventListeners() {
       // Phase tabs
-      document.addEventListener('click', (e) => {
-        if (e.target.classList.contains('phase-tab')) {
-          const phaseId = parseInt(e.target.dataset.phaseId);
+      document.querySelectorAll('[data-phase]').forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          const phaseId = parseInt(e.target.dataset.phase);
           setCurrentPhase(phaseId);
-        }
+        });
+      });
 
-        if (e.target.classList.contains('view-toggle')) {
-          setViewMode(e.target.dataset.mode);
-        }
+      // View mode toggles
+      document.querySelectorAll('input[name="viewMode"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          if (e.target.checked) {
+            setViewMode(e.target.value);
+          }
+        });
+      });
 
-        if (e.target.closest('.expand-icon')) {
-          const taskId = e.target.closest('.task-item').dataset.taskId;
+      // Task selection and expansion
+      document.addEventListener('click', (e) => {
+        // Handle expand/collapse button
+        if (e.target.closest('.expand-btn')) {
+          const taskId = e.target.closest('[data-task-id]').dataset.taskId;
           toggleTaskExpansion(taskId);
           e.stopPropagation();
+          return;
         }
 
-        if (e.target.closest('.task-row')) {
-          const taskId = e.target.closest('.task-item').dataset.taskId;
-          selectTask(taskId);
-        }
-
-        if (e.target.closest('.subtask-item')) {
-          const subtaskId = e.target.closest('.subtask-item').dataset.subtaskId;
-          selectSubtask(subtaskId);
+        // Handle task selection
+        const taskItem = e.target.closest('[data-task-id]');
+        if (taskItem) {
+          selectTask(taskItem.dataset.taskId);
         }
       });
     }
 
     async function fetchAllData() {
       try {
-        // Fetch tasks
         const { data: tasksData, error: tasksError } = await supabase
           .from('tasks')
           .select('*')
@@ -653,7 +336,6 @@
         if (tasksError) throw tasksError;
         allTasks = tasksData || [];
 
-        // Fetch subtasks
         const { data: subtasksData, error: subtasksError } = await supabase
           .from('subtasks')
           .select('*');
@@ -661,51 +343,130 @@
         if (subtasksError) throw subtasksError;
         allSubtasks = subtasksData || [];
 
-        // Fetch sync status
-        await fetchSyncStatus();
-
+        updateSyncStatus('success', 'Database connected successfully');
       } catch (error) {
         console.error('Error fetching data:', error);
+        updateSyncStatus('error', 'Database connection failed');
       }
     }
 
-    async function fetchSyncStatus() {
-      const { data, error } = await supabase
-        .from('dashboard_sync_status')
-        .select('last_synced_at, status')
-        .eq('project_code', 'GENESIS')
-        .single();
+    function renderDashboard() {
+      renderTasks();
+      renderStatusSummary();
+      updateProgress();
+    }
 
-      const syncElement = document.getElementById('sync-status');
-      if (error || !data) {
-        syncElement.textContent = '⚠️ Sync status unavailable';
-        syncElement.className = 'sync-status out-of-sync';
-      } else {
-        const lastSyncDate = new Date(data.last_synced_at);
-        const lastSync = lastSyncDate.toLocaleString('en-US', {
-          timeZone: 'America/New_York',
-          month: 'numeric',
-          day: 'numeric',
-          year: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        });
-        // Determine if EST or EDT based on the date
-        const isDST = lastSyncDate.getMonth() >= 2 && lastSyncDate.getMonth() <= 10;
-        const timezone = isDST ? 'EDT' : 'EST';
-        
-        const isSynced = data.status === 'in-sync';
-        syncElement.textContent = isSynced 
-          ? `✅ Synced at ${lastSync} ${timezone}`
-          : `⚠️ Out of sync - last update ${lastSync} ${timezone}`;
-        syncElement.className = `sync-status ${isSynced ? 'synced' : 'out-of-sync'}`;
+    function renderTasks() {
+      const taskList = document.getElementById('task-list');
+      const filteredTasks = getFilteredTasks();
+
+      if (filteredTasks.length === 0) {
+        taskList.innerHTML = `
+          <div class="list-group-item text-center text-muted py-4">
+            <i class="bi bi-inbox fs-1 opacity-25"></i>
+            <p class="mb-0 mt-2">No tasks found for current filter</p>
+          </div>
+        `;
+        return;
       }
+
+      taskList.innerHTML = filteredTasks.map(task => {
+        const status = statusConfig[task.status] || statusConfig['pending'];
+        const isSelected = selectedTask === task.id;
+        const isExpanded = expandedTasks.has(task.id);
+        const subtasks = allSubtasks.filter(st => st.id === task.id);
+        
+        return `
+          <div class="list-group-item task-item ${isSelected ? 'selected' : ''}" data-task-id="${task.id}">
+            <div class="d-flex align-items-center">
+              ${subtasks.length > 0 ? `
+                <button class="btn btn-sm btn-link expand-btn p-0 me-2" style="width: 20px;">
+                  <i class="bi ${isExpanded ? 'bi-chevron-down' : 'bi-chevron-right'} text-muted"></i>
+                </button>
+              ` : '<div style="width: 32px;"></div>'}
+              <div class="status-icon ${status.class} me-3">
+                <i class="${status.icon}"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="mb-1">${task.description}</h6>
+                    <small class="text-muted">
+                      Phase ${task.phase_id} • 
+                      ${subtasks.length} subtask(s)
+                    </small>
+                  </div>
+                  <span class="badge phase-badge bg-secondary">${status.label}</span>
+                </div>
+              </div>
+              <i class="bi bi-info-circle text-muted ms-2"></i>
+            </div>
+            
+            ${isExpanded && subtasks.length > 0 ? `
+              <div class="subtasks-container mt-3 ms-5">
+                ${subtasks.map(subtask => {
+                  const stStatus = statusConfig[subtask.status] || statusConfig['pending'];
+                  return `
+                    <div class="d-flex align-items-center py-2 border-bottom border-light">
+                      <div class="status-icon ${stStatus.class} me-3" style="width: 16px; height: 16px; font-size: 0.7rem;">
+                        <i class="${stStatus.icon}"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="small">${subtask.description}</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                          ${stStatus.label}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatusSummary() {
+      const counts = {
+        pending: allTasks.filter(t => t.status === 'pending').length,
+        'in-progress': allTasks.filter(t => t.status === 'in-progress').length,
+        done: allTasks.filter(t => t.status === 'done').length
+      };
+
+      document.getElementById('pending-count').textContent = counts.pending;
+      document.getElementById('in-progress-count').textContent = counts['in-progress'];
+      document.getElementById('complete-count').textContent = counts.done;
+    }
+
+    function getFilteredTasks() {
+      let filtered = allTasks;
+
+      // Filter by view mode
+      switch (viewMode) {
+        case 'current':
+          filtered = filtered.filter(task => task.phase_id === currentPhase);
+          break;
+        case 'completed':
+          filtered = filtered.filter(task => task.status === 'done');
+          break;
+        // 'all' shows everything
+      }
+
+      return filtered;
     }
 
     function setCurrentPhase(phaseId) {
       currentPhase = phaseId;
+      
+      // Update phase tabs
+      document.querySelectorAll('[data-phase]').forEach(tab => {
+        tab.classList.toggle('active', parseInt(tab.dataset.phase) === phaseId);
+      });
+
+      const phase = phases.find(p => p.id === phaseId);
+      document.getElementById('current-phase').textContent = `Phase ${phaseId}: ${phase.name}`;
+
       renderDashboard();
     }
 
@@ -720,493 +481,88 @@
       } else {
         expandedTasks.add(taskId);
       }
-      renderTaskList();
+      renderTasks();
     }
 
     function selectTask(taskId) {
-      selectedTask = allTasks.find(t => t.id === taskId);
-      renderDetailPanel();
-    }
+      selectedTask = taskId;
+      const task = allTasks.find(t => t.id === taskId);
+      
+      // Update selected styling
+      document.querySelectorAll('.task-item').forEach(item => {
+        item.classList.toggle('selected', item.dataset.taskId === taskId);
+      });
 
-    function selectSubtask(subtaskId) {
-      selectedTask = allSubtasks.find(s => s.id === subtaskId);
-      renderDetailPanel();
-    }
-
-    function renderDashboard() {
-      renderHeader();
-      renderTaskList();
-      renderDetailPanel();
-      updateLifecycleReadiness();
-    }
-
-    function renderHeader() {
-      const currentPhaseData = phases.find(p => p.id === currentPhase);
-      const phaseTasks = allTasks.filter(t => t.phase_id === currentPhase);
-      const completedTasks = phaseTasks.filter(t => t.status === 'done').length;
-      const progress = phaseTasks.length > 0 ? Math.round((completedTasks / phaseTasks.length) * 100) : 0;
-
-      document.getElementById('current-phase').textContent = `Phase ${currentPhase}: ${currentPhaseData.name}`;
-      document.getElementById('progress-percent').textContent = `${progress}% Complete`;
-      document.getElementById('progress-fill').style.width = `${progress}%`;
-
-      // Render phase tabs
-      const tabsContainer = document.getElementById('phase-tabs');
-      tabsContainer.innerHTML = phases.map(phase => `
-        <button class="phase-tab ${phase.id === currentPhase ? 'active' : ''}" data-phase-id="${phase.id}">
-          ${phase.name}
-        </button>
-      `).join('');
-    }
-
-    function renderTaskList() {
-      const container = document.getElementById('task-list');
-      const phaseTasks = getFilteredTasks();
-
-      if (phaseTasks.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-state-icon">📋</div>
-            <div>No tasks found for this phase</div>
+      // Render task details
+      if (task) {
+        const status = statusConfig[task.status] || statusConfig['pending'];
+        const subtasks = allSubtasks.filter(st => st.id === taskId);
+        
+        document.getElementById('task-details').innerHTML = `
+          <div class="mb-3">
+            <div class="d-flex align-items-center mb-2">
+              <i class="${status.icon} ${status.class} me-2"></i>
+              <h6 class="mb-0">${task.description}</h6>
+            </div>
+            <div class="small text-muted mb-2">
+              <strong>Phase:</strong> ${task.phase_id} • 
+              <strong>Status:</strong> ${status.label}
+            </div>
           </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = phaseTasks.map(task => renderTask(task)).join('');
-    }
-
-    function getFilteredTasks() {
-      // Filter by phase_id instead of looking for 'phase-X' in gate_id
-      let tasks = allTasks.filter(t => t.phase_id === currentPhase);
-
-      if (viewMode === 'current') {
-        tasks = tasks.filter(t => t.status === 'in-progress' || 
-          (t.status === 'pending' && tasks.some(pt => pt.status === 'done' && pt.id < t.id)));
-      } else if (viewMode === 'completed') {
-        tasks = tasks.filter(t => t.status === 'done');
-      }
-
-      return tasks;
-    }
-
-    function renderTask(task) {
-      const isExpanded = expandedTasks.has(task.id);
-      const taskSubtasks = allSubtasks.filter(s => s.task_id === task.id && !s.parent_subtask_id);
-      const hasSubtasks = taskSubtasks.length > 0;
-      const statusClass = `status-${task.status === 'done' ? 'complete' : task.status === 'in-progress' ? 'in-progress' : 'pending'}`;
-
-      let html = `
-        <div class="task-item ${statusClass}" data-task-id="${task.id}">
-          <div class="task-row">
-            <div class="expand-icon ${isExpanded ? 'expanded' : ''} ${!hasSubtasks ? 'hidden' : ''}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </div>
-            <div class="status-icon">
-              <span class="${getStatusIcon(task.status)}"></span>
-            </div>
-            <div class="task-content">
-              <div class="task-name">${task.description}</div>
-              <div class="task-meta">
-                <div class="task-meta-item">Level A</div>
-                ${task.dependencies ? `<div class="task-meta-item"><span class="icon-link"></span> Dependencies</div>` : ''}
+          
+          ${subtasks.length > 0 ? `
+            <div class="mb-3">
+              <h6 class="small text-muted mb-2">SUBTASKS (${subtasks.length})</h6>
+              <div class="list-group list-group-flush">
+                ${subtasks.map(st => {
+                  const stStatus = statusConfig[st.status] || statusConfig['pending'];
+                  return `
+                    <div class="list-group-item px-0 py-2 border-0">
+                      <div class="d-flex align-items-center">
+                        <i class="${stStatus.icon} ${stStatus.class} me-2 small"></i>
+                        <span class="small">${st.description}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
               </div>
-            </div>
-          </div>
-          ${isExpanded && hasSubtasks ? `
-            <div class="subtask-container">
-              ${taskSubtasks.map(subtask => renderSubtask(subtask, task)).join('')}
             </div>
           ` : ''}
-        </div>
+          
+          <div class="small text-muted">
+            <strong>Task ID:</strong> ${task.id}
+          </div>
+        `;
+      }
+    }
+
+    function updateProgress() {
+      const totalTasks = allTasks.length;
+      const completedTasks = allTasks.filter(t => t.status === 'done').length;
+      const progress = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+      document.getElementById('progress-bar').style.width = progress + '%';
+      document.getElementById('progress-text').textContent = `${progress}% Complete (${completedTasks}/${totalTasks} tasks)`;
+    }
+
+    function updateSyncStatus(type, message) {
+      const syncStatus = document.getElementById('sync-status');
+      const iconClass = type === 'success' ? 'bi-check-circle' : 'bi-exclamation-triangle';
+      const textClass = type === 'success' ? 'text-success' : 'text-danger';
+      
+      syncStatus.innerHTML = `
+        <i class="${iconClass} ${textClass} me-2"></i>
+        ${message}
       `;
-
-      return html;
     }
 
-    function renderSubtask(subtask, parentTask, level = 1) {
-      const childSubtasks = allSubtasks.filter(s => s.parent_subtask_id === subtask.id);
-      const hasChildren = childSubtasks.length > 0;
-      const isExpanded = expandedTasks.has(subtask.id);
-
-      // Smart visibility logic
-      if (viewMode === 'current' && parentTask.status === 'done') return '';
-      if (viewMode === 'current' && level > 1 && subtask.status === 'done') return '';
-
-      let html = `
-        <div class="subtask-item" data-subtask-id="${subtask.id}" style="margin-left: ${(level - 1) * 24}px">
-          <div class="expand-icon ${isExpanded ? 'expanded' : ''} ${!hasChildren ? 'hidden' : ''}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </div>
-          <div class="status-icon">
-            <span class="${getStatusIcon(subtask.status)}"></span>
-          </div>
-          <div class="subtask-name">${subtask.description}</div>
-        </div>
-      `;
-
-      if (isExpanded && hasChildren) {
-        html += childSubtasks.map(child => renderSubtask(child, parentTask, level + 1)).join('');
-      }
-
-      return html;
+    function showSyncToast() {
+      const toast = new bootstrap.Toast(document.getElementById('sync-toast'));
+      toast.show();
     }
 
-    function renderDetailPanel() {
-      const detailContainer = document.getElementById('task-details');
-      
-      if (!selectedTask) {
-        detailContainer.innerHTML = '<div style="color: #666; text-align: center;">Select a task to view details</div>';
-        return;
-      }
-
-      detailContainer.innerHTML = `
-        <div class="detail-section">
-          <h4 style="margin-bottom: 8px;">${selectedTask.description || selectedTask.name}</h4>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="${getStatusIcon(selectedTask.status)}"></span>
-            <span style="text-transform: capitalize;">${selectedTask.status}</span>
-          </div>
-        </div>
-        
-        ${selectedTask.start_date ? `
-          <div class="detail-section">
-            <div class="detail-label">Timeline</div>
-            <div class="detail-value">${selectedTask.start_date} - ${selectedTask.end_date || 'TBD'}</div>
-          </div>
-        ` : ''}
-        
-        ${selectedTask.dependencies ? `
-          <div class="detail-section">
-            <div class="detail-label">Dependencies</div>
-            <div class="detail-value">${selectedTask.dependencies}</div>
-          </div>
-        ` : ''}
-      `;
-
-      // Update status summary
-      updateStatusSummary();
-    }
-
-    function updateStatusSummary() {
-      const phaseTasks = allTasks.filter(t => t.phase_id === currentPhase);
-      const pending = phaseTasks.filter(t => t.status === 'pending').length;
-      const inProgress = phaseTasks.filter(t => t.status === 'in-progress').length;
-      const complete = phaseTasks.filter(t => t.status === 'done').length;
-
-      document.getElementById('pending-count').textContent = pending;
-      document.getElementById('in-progress-count').textContent = inProgress;
-      document.getElementById('complete-count').textContent = complete;
-    }
-
-    function getStatusIcon(status) {
-      switch (status) {
-        case 'done':
-        case 'complete':
-          return 'icon-check';
-        case 'in-progress':
-          return 'icon-clock';
-        case 'not-started':
-        case 'pending':
-        default:
-          return 'icon-circle';
-      }
-    }
-
-    // Template discussion toggle function
-    function toggleTemplateDiscussion() {
-      const content = document.getElementById('template-discussion-content');
-      const toggle = document.getElementById('template-toggle');
-      
-      if (content.style.display === 'none') {
-        content.style.display = 'block';
-        toggle.textContent = '▲';
-      } else {
-        content.style.display = 'none';
-        toggle.textContent = '▼';
-      }
-    }
-
-    // Make function globally accessible
-    window.toggleTemplateDiscussion = toggleTemplateDiscussion;
-
-    // Lifecycle management functions
-    function updateLifecycleReadiness() {
-      // Check if we're in phase 4 (Gate 4) to show lifecycle card
-      const lifecycleCard = document.getElementById('lifecycle-card');
-      const isPhase4 = currentPhase === 4;
-      
-      if (!isPhase4) {
-        lifecycleCard.style.display = 'none';
-        return;
-      }
-      
-      lifecycleCard.style.display = 'block';
-      
-      // Get Gate 4 tasks
-      const gate4Tasks = allTasks.filter(t => t.phase_id === 4);
-      const completedGate4 = gate4Tasks.filter(t => t.status === 'done').length;
-      const totalGate4 = gate4Tasks.length;
-      const gate4Percentage = totalGate4 > 0 ? Math.round((completedGate4 / totalGate4) * 100) : 0;
-      
-      // Update Gate 4 progress
-      document.getElementById('gate4-completion').textContent = `${completedGate4}/${totalGate4} tasks`;
-      document.getElementById('gate4-fill').style.width = `${gate4Percentage}%`;
-      
-      // Update lifecycle checklist based on specific task completion
-      updateLifecycleChecklist(gate4Tasks);
-      
-      // Update transition status
-      updateTransitionStatus(gate4Percentage, completedGate4, totalGate4);
-    }
-
-    function updateLifecycleChecklist(gate4Tasks) {
-      // Task 4.2: Catalyst Framework Finalization & Lifecycle Activation
-      const lifecycleTask = gate4Tasks.find(t => t.description && t.description.includes('Lifecycle Activation'));
-      const lifecycleCompleted = lifecycleTask && lifecycleTask.status === 'done';
-      
-      // Get subtasks for more granular checking
-      const lifecycleSubtasks = allSubtasks.filter(s => s.task_id === lifecycleTask?.id);
-      const lifecyclePlanExtracted = lifecycleSubtasks.find(s => s.description?.includes('Lifecycle Plan Extraction'));
-      const operationalOwner = lifecycleSubtasks.find(s => s.description?.includes('Operational Owner'));
-      const lifecycleDashboard = lifecycleSubtasks.find(s => s.description?.includes('Operational Dashboard') || s.description?.includes('Deploy and Test'));
-      const monitoringSystems = lifecycleSubtasks.find(s => s.description?.includes('Monitoring Systems'));
-      
-      // Update checklist items
-      updateChecklistItem('lifecycle-extracted', lifecyclePlanExtracted?.status === 'done');
-      updateChecklistItem('operational-owner', operationalOwner?.status === 'done');
-      updateChecklistItem('lifecycle-dashboard', lifecycleDashboard?.status === 'done');
-      updateChecklistItem('monitoring-systems', monitoringSystems?.status === 'done');
-    }
-
-    function updateChecklistItem(itemId, isCompleted) {
-      const item = document.getElementById(itemId);
-      if (!item) return;
-      
-      const icon = item.querySelector('.checklist-icon');
-      if (isCompleted) {
-        icon.textContent = '✅';
-        icon.style.color = '#4caf50';
-      } else {
-        icon.textContent = '⏸️';
-        icon.style.color = '#ff9800';
-      }
-    }
-
-    function updateTransitionStatus(gate4Percentage, completed, total) {
-      const statusElement = document.getElementById('transition-status');
-      const indicator = statusElement.querySelector('.status-indicator');
-      const dot = indicator.querySelector('.indicator-dot');
-      const text = indicator.querySelector('span:last-child');
-      
-      if (gate4Percentage === 100) {
-        indicator.className = 'status-indicator ready';
-        text.textContent = 'Ready for Operational Transition';
-      } else if (completed > 0) {
-        indicator.className = 'status-indicator transitioning';
-        text.textContent = `Gate 4 Progress: ${completed}/${total} Complete`;
-      } else {
-        indicator.className = 'status-indicator pending';
-        text.textContent = 'Build Phase Active';
-      }
-    }
-
-    // Start the app
-    init();
-
-    // Set up real-time subscriptions
-    supabase
-      .channel('tasks-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
-        fetchAllData().then(renderDashboard);
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'subtasks' }, () => {
-        fetchAllData().then(renderDashboard);
-      })
-      .subscribe();
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', init);
   </script>
-</head>
-<body>
-  <div class="dashboard">
-    <!-- Dashboard Table: POAM Task Breakdown -->
-    <table class="dashboard-table">
-      <thead>
-        <tr>
-          <th>Phase</th>
-          <th>Template</th>
-          <th>Task</th>
-          <th>Status</th>
-          <th>Gate</th>
-          <th>Blockers</th>
-          <th>Owner</th>
-          <th>Last Updated</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Phase 3.1 - Dashboard.md -->
-        <tr><td>3.1</td><td>Dashboard.md</td><td>Define Template Structure</td><td class="status status-in-progress">In Progress</td><td>Draft</td><td>None</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
-        <tr><td>3.1</td><td>Dashboard.md</td><td>Populate with Governance Logic</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.1</td><td>Dashboard.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-
-        <!-- Phase 3.2 - ProjectControl.md -->
-        <tr><td>3.2</td><td>ProjectControl.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.2</td><td>ProjectControl.md</td><td>Populate with C.1.1 Governance</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.2</td><td>ProjectControl.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-
-        <!-- Phase 3.3 - PRD.md -->
-        <tr><td>3.3</td><td>PRD.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.3</td><td>PRD.md</td><td>Populate PRD Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.3</td><td>PRD.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-
-        <!-- Phase 3.4 to 3.12 templates (abbreviated) -->
-        <tr><td>3.4</td><td>PAD.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.4</td><td>PAD.md</td><td>Populate Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.4</td><td>PAD.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-
-        <tr><td>3.5</td><td>FS.md</td><td>Define Template Structure</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.5</td><td>FS.md</td><td>Populate Content</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>3.5</td><td>FS.md</td><td>Validate Template</td><td class="status">Not Started</td><td>–</td><td>None</td><td>Brian Rogers</td><td>–</td></tr>
-
-        <!-- Repeat similar tr blocks for TS.md (3.6) through OnboardingChecklist.md (3.12) -->
-      </tbody>
-    </table>
-
-    <h2>Phase 2: Infrastructure Tasks</h2>
-    <table class="dashboard-table">
-      <thead>
-        <tr>
-          <th>Phase</th>
-          <th>Task</th>
-          <th>Category</th>
-          <th>Status</th>
-          <th>Owner</th>
-          <th>Last Updated</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>2.1</td><td>Create <code>template_tasks</code> table</td><td>SQL</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
-        <tr><td>2.2</td><td>Insert POAM seed data into <code>template_tasks</code></td><td>SQL</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
-        <tr><td>2.3</td><td>Update Genesis Dashboard HTML</td><td>Frontend</td><td>Complete</td><td>Brian Rogers</td><td>2025-07-20</td></tr>
-        <tr><td>2.4</td><td>Create <code>infra_tasks</code> table in Supabase</td><td>SQL</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>2.5</td><td>Insert seed records into <code>infra_tasks</code></td><td>SQL</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>2.6</td><td>Display infra tasks in dashboard</td><td>Frontend</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>2.7</td><td>Add infra task governance to SSoT</td><td>Governance</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
-        <tr><td>2.8</td><td>Add infra activity log entries</td><td>Logging</td><td>Not Started</td><td>Brian Rogers</td><td>–</td></tr>
-      </tbody>
-    </table>
-
-    <!-- Interactive Dashboard Structure -->
-    <div class="header">
-      <div class="header-top">
-        <h1 class="project-title">GENESIS Project Dashboard</h1>
-        <div class="phase-info">
-          <span class="current-phase" id="current-phase">Phase 2: Build & Configure</span>
-          <span class="progress-badge" id="progress-percent">0% Complete</span>
-        </div>
-      </div>
-      
-      <div class="progress-container">
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-      </div>
-      
-      <div class="phase-tabs" id="phase-tabs">
-        <!-- Phase tabs will be generated by JavaScript -->
-      </div>
-    </div>
-
-    <div class="main-content">
-      <div class="task-panel">
-        <div class="task-header">
-          <h2 class="task-title">Project Tasks</h2>
-          <div class="view-toggles">
-            <button class="view-toggle active" data-mode="all">All</button>
-            <button class="view-toggle" data-mode="current">Current</button>
-            <button class="view-toggle" data-mode="completed">Completed</button>
-          </div>
-        </div>
-        <div class="task-list" id="task-list">
-          <div class="loading">Loading tasks...</div>
-        </div>
-      </div>
-
-      <div class="detail-panel">
-        <div class="detail-card">
-          <h3 class="detail-title">Task Details</h3>
-          <div id="task-details">
-            <div style="color: #666; text-align: center;">Select a task to view details</div>
-          </div>
-        </div>
-
-        <div class="detail-card">
-          <h3 class="detail-title">Status Summary</h3>
-          <div class="status-summary">
-            <div class="status-row">
-              <span>Pending</span>
-              <span class="status-count" id="pending-count">0</span>
-            </div>
-            <div class="status-row">
-              <span>In Progress</span>
-              <span class="status-count" id="in-progress-count">0</span>
-            </div>
-            <div class="status-row">
-              <span>Complete</span>
-              <span class="status-count" id="complete-count">0</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="detail-card lifecycle-card" id="lifecycle-card" style="display: none;">
-          <h3 class="detail-title">Lifecycle Readiness</h3>
-          <div class="lifecycle-progress">
-            <div class="lifecycle-phase">
-              <div class="phase-status">
-                <span class="phase-label">Gate 4 Completion</span>
-                <span class="phase-completion" id="gate4-completion">0/0 tasks</span>
-              </div>
-              <div class="phase-bar">
-                <div class="phase-fill" id="gate4-fill"></div>
-              </div>
-            </div>
-            
-            <div class="transition-checklist">
-              <div class="checklist-item" id="lifecycle-extracted">
-                <span class="checklist-icon">⏸️</span>
-                <span>Lifecycle Plan Extracted</span>
-              </div>
-              <div class="checklist-item" id="operational-owner">
-                <span class="checklist-icon">⏸️</span>
-                <span>Operational Owner Assigned</span>
-              </div>
-              <div class="checklist-item" id="lifecycle-dashboard">
-                <span class="checklist-icon">⏸️</span>
-                <span>Operational Dashboard Deployed</span>
-              </div>
-              <div class="checklist-item" id="monitoring-systems">
-                <span class="checklist-icon">⏸️</span>
-                <span>Monitoring Systems Active</span>
-              </div>
-            </div>
-            
-            <div class="transition-status" id="transition-status">
-              <div class="status-indicator pending">
-                <span class="indicator-dot"></span>
-                <span>Build Phase Active</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sync-status" id="sync-status">
-      ⚠️ Connecting to database...
-    </div>
-  </div>
 </body>
 </html>
