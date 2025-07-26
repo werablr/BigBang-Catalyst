@@ -271,6 +271,14 @@
   - Identify and document third-party services/libraries
   - Assess licensing and security implications
   - Create dependency tracking entry
+- ⏸️ **Enforce Test/Validate Requirements from WonkeyPOAM Analysis**
+  - Ensure every task ends with explicit "Test" and "Validate" steps
+  - Implement automated validation enforcement in templates
+  - Create template compliance checking mechanisms
+- ⏸️ **Implement Template Maintenance Protocols**
+  - Define post-Gate 4 template update procedures
+  - Establish lightweight maintenance workflows for operational phase
+  - Create version control and change management for templates
 
 **Level B - Template-Specific Engineering Subtasks:**
 
@@ -423,6 +431,14 @@
   - Document post-Gate 4 template update procedures
   - Establish lightweight maintenance workflows
   - Reference Genesis_LifecycleManagement.md authority
+- ⏸️ **Implement WonkeyPOAM Governance Controls**
+  - Enforce Test/Validate requirements for all templates
+  - Create template compliance automation mechanisms
+  - Document AI conflict resolution protocols within templates
+- ⏸️ **Create Mock Project Testing Framework**
+  - Develop independent project creation using Catalyst Framework
+  - Test template instantiation and customization procedures
+  - Validate governance separation and compliance enforcement
 
 **Level D - Test & Validate:**
 - ⏸️ **Test Structural Validation**
@@ -453,6 +469,14 @@
   - Use inject_git_log.sh for audit history
   - Verify version control and change tracking
   - Validate repository structure and access controls
+- ⏸️ **Test WonkeyPOAM Governance Control Implementation**
+  - Validate Test/Validate requirement enforcement in all templates
+  - Test template compliance automation mechanisms
+  - Verify AI conflict resolution protocol documentation
+- ⏸️ **Test Mock Project Framework Independence**
+  - Validate independent project creation using Catalyst Framework
+  - Test template instantiation without Genesis dependencies
+  - Verify complete governance separation and compliance
 
 ---
 
@@ -465,6 +489,10 @@
   - Implement RLS policies with role-based access
   - Create validation triggers and automated checks
   - Add template tracking and lifecycle management tables
+  - **NEW:** Deploy missing `template_tasks` table for template lifecycle tracking
+  - **NEW:** Deploy missing `infra_tasks` table for infrastructure task management
+  - **NEW:** Add enhanced task metadata fields (phase_id, gate, source, owner)
+  - **NEW:** Implement canonical phase-gate mapping table for dashboard consistency
 - ⏸️ **Enhanced Validation Script Development**
   - Structure validation scripts (validate_structure.sh)
   - Conflation checking scripts (check_conflation.sh)
@@ -484,6 +512,9 @@
   - Template lifecycle tracking tables
   - Enhanced audit logging and compliance reporting
   - Role-based access control and permission management
+  - Deploy missing `template_tasks` and `infra_tasks` tables
+  - Implement canonical phase-gate mapping table
+  - Add enhanced metadata fields to existing tables
 - ⏸️ **Create Comprehensive Automated Validation Suite**
   - Integration testing for all validation scripts
   - Performance optimization and error handling
@@ -519,6 +550,12 @@
   - **NEW:** Last 5 changes real-time display requirement
   - **NEW:** Full audit log access and reporting functionality
   - **NEW:** Role-based access control and permission management
+- ⏸️ **Critical Dashboard Features from WonkeyPOAM Analysis**
+  - Source lineage display showing traceability chain (Genesis_Command.md → POAM → Dashboard)
+  - Canonical phase-gate mapping table integration
+  - Recursive subtask expansion with deep Level D drill-down capability
+  - Dashboard cloning protocol with conflation prevention validation
+  - Standardized status terminology enforcement across all systems
 
 **Level C Subtasks:**
 - ✅ **Review and Enhance Existing GENESIS_DASHBOARD.html**
@@ -527,11 +564,29 @@
 - ⏸️ **Add Comprehensive Compliance Tracking Features**
 - ⏸️ **Implement Template Cloning Protocol and Validation**
 - ⏸️ **Create Dashboard Audit Trail Requirements Compliance**
+- ⏸️ **Complete Bootstrap 5 CSS Framework Migration**
+  - Replace CSS overlay approach with proper Bootstrap integration
+  - Implement responsive grid system and mobile compatibility
+  - Standardize Bootstrap components (cards, tables, navigation)
+- ⏸️ **Implement Real-time Dashboard Features from WonkeyPOAM Analysis**
+  - Deploy last 5 changes display with live updates
+  - Create full audit log access with filtering and search
+  - Build source lineage traceability display system
+- ⏸️ **Deploy Role-based Access Control and Permission Management**
+  - Implement user authentication and authorization
+  - Create role-based dashboard views and permissions
+  - Build permission management interface and controls
 
 **Level D - Test & Validate:**
 - ✅ **Test Dashboard Review Process and User Experience**
 - ✅ **Validate Enhanced Dashboard Requirements and Performance**
 - ⏸️ **Test Dashboard Cloning Protocol and Conflation Prevention**
+- ⏸️ **Test Bootstrap 5 CSS Framework Migration and Responsiveness**
+- ⏸️ **Validate Real-time Dashboard Features and Performance**
+- ⏸️ **Test Role-based Access Control and Permission Management**
+- ⏸️ **Validate Source Lineage Display and Traceability Chain**
+- ⏸️ **Test Canonical Phase-Gate Mapping Integration**
+- ⏸️ **Validate Bi-directional Synchronization and Conflict Resolution**
 
 ---
 
@@ -787,6 +842,10 @@
   - Deploy enhanced lifecycle dashboard with real-time monitoring
   - Configure comprehensive operational monitoring systems
   - Establish detailed operational procedures and emergency contacts
+  - **NEW:** Deploy separate operational dashboard for post-Gate 4 management
+  - **NEW:** Implement authority transfer protocols from build to operational governance
+  - **NEW:** Create emergency procedures documentation and incident response protocols
+  - **NEW:** Establish template maintenance protocols for operational phase updates
 - ⏸️ **Enhanced Release Preparation**
   - Prepare Catalyst Framework v1.0 release package with documentation
   - Validate framework independence from Genesis artifacts
@@ -800,6 +859,10 @@
 - ⏸️ **Configure Comprehensive Real-time Monitoring Systems**
 - ⏸️ **Create Enhanced Framework Release Package**
 - ⏸️ **Validate Comprehensive Framework Documentation Completeness**
+- ⏸️ **Deploy Separate Operational Dashboard for Post-Gate 4 Management**
+- ⏸️ **Implement Authority Transfer Protocols and Documentation**
+- ⏸️ **Create Emergency Procedures and Incident Response Documentation**
+- ⏸️ **Establish Template Maintenance Protocols for Operational Phase**
 
 **Level D - Test & Validate:**
 - ⏸️ **Test Comprehensive Lifecycle Plan and Operational Readiness**
@@ -908,22 +971,42 @@
 - **Performance Optimization**: Enhanced dashboard and validation script performance
 - **Comprehensive Documentation**: Detailed procedures for all processes
 
+### **WonkeyPOAM Dashboard Analysis Integration**
+- **Real-time Dashboard Features**: Last 5 changes display and full audit log access
+- **Bootstrap 5 CSS Framework**: Complete migration with proper responsive design
+- **Role-based Access Control**: User authentication and permission management
+- **Source Lineage Display**: Traceability chain visualization (Genesis_Command.md → POAM → Dashboard)
+- **Canonical Phase-Gate Mapping**: Standardized terminology and consistent mapping
+- **Database Schema Completion**: Missing `template_tasks` and `infra_tasks` tables
+- **Operational Dashboard Deployment**: Separate post-Gate 4 management interface
+- **Authority Transfer Protocols**: Build-to-operational governance transition procedures
+- **Emergency Procedures Documentation**: Incident response and escalation protocols
+- **Template Maintenance Protocols**: Post-Gate 4 operational update procedures
+
+### **Governance Enforcement Enhancements**
+- **Test/Validate Requirement Enforcement**: Every task must end with explicit validation steps
+- **Template Compliance Automation**: Automated checking of governance requirements
+- **AI Conflict Resolution Framework**: Documented processes for handling disagreements
+- **Mock Project Testing Framework**: Independent Catalyst Framework validation
+- **Bi-directional Synchronization**: Real-time POAM-dashboard-governance integration
+
 ---
 
 ## 📈 **ENHANCED SUMMARY STATISTICS**
 
 - **Total Gates:** 4
-- **Total Tasks:** 11 (Enhanced with comprehensive subtasks)
-- **Total Level B Subtasks:** 52 (Enhanced from 34)
-- **Total Level C Subtasks:** 85+ (Enhanced from 60+)
-- **Total Level D Test/Validate Items:** 65+ (Enhanced from 40+)
+- **Total Tasks:** 11 (Enhanced with comprehensive subtasks + WonkeyPOAM analysis integration)
+- **Total Level B Subtasks:** 58+ (Enhanced from 34, +6 from WonkeyPOAM analysis)
+- **Total Level C Subtasks:** 95+ (Enhanced from 60+, +10 from WonkeyPOAM analysis)
+- **Total Level D Test/Validate Items:** 75+ (Enhanced from 40+, +10 from WonkeyPOAM analysis)
 - **New Validation Scripts:** 4 additional automated validation tools
-- **Enhanced Templates:** 12 templates with comprehensive subtask frameworks
+- **Enhanced Templates:** 4 core templates created (ProjectControl, PRD, PAD, FS) + 8 additional planned
+- **WonkeyPOAM Enhancements:** Dashboard features, database schema, operational readiness, governance controls
 
 **Gate 1 (Complete):** 6 tasks, 18 subtasks ✅  
-**Gate 2 (Enhanced In Progress):** 5 tasks, 28 enhanced subtasks 🟡  
-**Gate 3 (Enhanced Pending):** 2 tasks, 12 enhanced subtasks ⏸️  
-**Gate 4 (Enhanced Pending):** 4 tasks, 27 enhanced subtasks ⏸️  
+**Gate 2 (Enhanced + WonkeyPOAM Integration):** 6 tasks, 38+ enhanced subtasks 🟡  
+**Gate 3 (Enhanced Pending):** 2 tasks, 15+ enhanced subtasks ⏸️  
+**Gate 4 (Enhanced + Operational Readiness):** 4 tasks, 32+ enhanced subtasks ⏸️  
 
 ---
 
