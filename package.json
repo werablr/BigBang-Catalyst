@@ -1,0 +1,18 @@
+{
+  "name": "project-builder-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "npm run lint:md && npm run lint:sql && npm run lint:sh && npm run lint:html",
+    "lint:md": "markdownlint **/*.md --ignore node_modules",
+    "lint:sql": "find . -name '*.sql' -exec sql-lint {} \\;",
+    "lint:sh": "find . -name '*.sh' -exec shellcheck {} \\;",
+    "lint:html": "htmlhint **/*.html"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "^0.37.0",
+    "sql-lint": "^1.0.0",
+    "shellcheck": "^0.1.0",
+    "htmlhint": "^1.1.4"
+  }
+}
