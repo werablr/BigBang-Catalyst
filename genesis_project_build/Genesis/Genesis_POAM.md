@@ -600,6 +600,7 @@
 
 ---
 
+
 #### **Task 2.8: Confirm Infra Task Visibility in Dashboard**
 **Status:** ⏸️ Pending  
 **Owner:** Brian Rogers  
@@ -617,6 +618,29 @@
 - ⏸️ Validate dashboard traceability to POAM and SSoT structure
  
 ---
+
+#### **Task 2.5: Local Supabase Governance Integration**
+**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **phase_id:** 2 | **gate:** Gate 2 | **source:** Genesis_Command.md §3.3.1, LocalSupabase_Sync.md
+
+**Level B Subtasks:**
+- ⏸️ Define local development protocol for Supabase (e.g., `127.0.0.1` use cases)
+  - Clarify roles and responsibilities for local environment management
+  - Establish guidelines for data integrity in local development
+- ⏸️ Document migration, synchronization, and rollback workflow for local to remote Supabase
+  - Outline tools and procedures for `pg_dump`, `supabase db pull/push`
+  - Define steps for conflict resolution during synchronization
+- ⏸️ Ensure audit and validation controls are referenced in the local development workflow
+  - Link to `inject_git_log.sh` for sync logging
+  - Reference relevant validation scripts (e.g., `validate_structure.sh`, `check_conflation.sh`)
+- ⏸️ Assign cross-link to `LocalSupabase_Sync.md` for detailed protocol guidance
+  - Ensure protocol document is accessible and authoritative
+
+**Level D - Test & Validate:**
+- ⏸️ Test local Supabase environment setup and initial data loading
+- ⏸️ Validate local-to-remote Supabase synchronization procedure
+- ⏸️ Test schema drift protection and conflict resolution mechanisms
+- ⏸️ Validate audit logging for local environment syncs
+
 
 ### 🧪 **Gate 3: ENHANCED VALIDATION - PENDING** ⏸️
 
