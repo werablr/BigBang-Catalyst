@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enrich Existing Tasks with POAM Data</title>
+</head>
+<body>
+  <h1>Enrich Your 23 Tasks with POAM Structure</h1>
+  <p>This will update your existing tasks with proper phases, statuses, and add many more subtasks</p>
+  <button onclick="enrichTasks()" style="padding: 20px; font-size: 18px; background: #28a745; color: white; border: none; border-radius: 8px; cursor: pointer;">
+    Enrich Existing Tasks + Add Subtasks
+  </button>
+  <div id="status" style="margin-top: 20px; font-family: monospace; white-space: pre-line;"></div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const ENV = {
+      supabaseUrl: 'https://jtjtoyfpzdoddsvwygth.supabase.co',
+      supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
+    };
+
+    const supabase = createClient(ENV.supabaseUrl, ENV.supabaseKey);
+
+    window.enrichTasks = async function() {
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerHTML = 'Enriching existing tasks with POAM data...\n';
+
+      try {
+        // Get all existing tasks
+        const { data: tasks, error: fetchError } = await supabase
+          .from('tasks')
+          .select('*');
+          
+        if (fetchError) {
+          statusDiv.innerHTML += `❌ Error: ${fetchError.message}\n`;
+          return;
+        }
+
+        statusDiv.innerHTML += `Found ${tasks.length} tasks to enrich\n`;
+
+        // Update existing tasks with better POAM structure
+        let updated = 0;
+        for (const task of tasks) {
+          let updates = {};
+          
+          // Set phases based on task content
+          if (task.description.includes('template') || task.description.includes('Template')) {
+            updates.phase_id = 2;
+            if (task.description.includes('Create template_tasks') || task.description.includes('seed data')) {
+              updates.status = 'done';
+            } else {
+              updates.status = 'pending';
+            }
+          } else if (task.description.includes('infra') || task.description.includes('Dashboard')) {
+            updates.phase_id = 2;
+            if (task.description.includes('Create template_tasks') || 
+                task.description.includes('Insert POAM') || 
+                task.description.includes('Update Genesis Dashboard')) {
+              updates.status = 'done';
+            } else {
+              updates.status = 'pending';
+            }
+          }
+
+          // Apply updates if we have any
+          if (Object.keys(updates).length > 0) {
+            const { error } = await supabase
+              .from('tasks')
+              .update(updates)
+              .eq('id', task.id);
+              
+            if (!error) {
+              updated++;
+            }
+          }
+        }
+
+        statusDiv.innerHTML += `✅ Updated ${updated} tasks with proper phases/status\n`;
+
+        // Now add lots of subtasks to give rich detail
+        statusDiv.innerHTML += '\nAdding comprehensive subtasks...\n';
+        
+        const allSubtasks = [];
+        
+        // Add subtasks to each existing task
+        for (const task of tasks) {
+          let subtasksForTask = [];
+          
+          if (task.description.includes('template_tasks')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Design table schema with proper constraints', status: 'done' },
+              { id: task.id, description: 'Create migration script', status: 'done' },
+              { id: task.id, description: 'Test table creation locally', status: 'done' },
+              { id: task.id, description: 'Deploy to production Supabase', status: 'done' }
+            ];
+          } else if (task.description.includes('POAM seed data')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Extract task data from POAM document', status: 'done' },
+              { id: task.id, description: 'Format data for database insertion', status: 'done' },
+              { id: task.id, description: 'Execute insert statements', status: 'done' },
+              { id: task.id, description: 'Validate data integrity', status: 'done' }
+            ];
+          } else if (task.description.includes('Dashboard HTML')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Consolidate local and production dashboards', status: 'done' },
+              { id: task.id, description: 'Add environment configuration block', status: 'done' },
+              { id: task.id, description: 'Test dashboard functionality', status: 'done' },
+              { id: task.id, description: 'Implement task filtering and display', status: 'done' }
+            ];
+          } else if (task.description.includes('infra_tasks')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Define infrastructure task schema', status: 'pending' },
+              { id: task.id, description: 'Create table with proper relationships', status: 'pending' },
+              { id: task.id, description: 'Set up RLS policies', status: 'pending' }
+            ];
+          } else if (task.description.includes('infra tasks in dashboard')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Update dashboard JavaScript to fetch infra tasks', status: 'pending' },
+              { id: task.id, description: 'Add infra task rendering logic', status: 'pending' },
+              { id: task.id, description: 'Test infra task display', status: 'pending' }
+            ];
+          } else if (task.description.includes('governance to SSoT')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Update Genesis_Command.md with infra governance', status: 'pending' },
+              { id: task.id, description: 'Define approval workflows for infra changes', status: 'pending' },
+              { id: task.id, description: 'Document traceability requirements', status: 'pending' }
+            ];
+          } else if (task.description.includes('activity log')) {
+            subtasksForTask = [
+              { id: task.id, description: 'Create activity log table structure', status: 'pending' },
+              { id: task.id, description: 'Implement logging triggers', status: 'pending' },
+              { id: task.id, description: 'Add log viewing interface', status: 'pending' }
+            ];
+          } else {
+            // Generic subtasks for other tasks
+            subtasksForTask = [
+              { id: task.id, description: 'Plan implementation approach', status: 'pending' },
+              { id: task.id, description: 'Execute core functionality', status: 'pending' },
+              { id: task.id, description: 'Test and validate results', status: 'pending' }
+            ];
+          }
+          
+          allSubtasks.push(...subtasksForTask);
+        }
+
+        statusDiv.innerHTML += `Inserting ${allSubtasks.length} subtasks...\n`;
+        
+        // Insert subtasks in batches
+        const batchSize = 5;
+        let subtaskAdded = 0;
+        
+        for (let i = 0; i < allSubtasks.length; i += batchSize) {
+          const batch = allSubtasks.slice(i, i + batchSize);
+          
+          try {
+            const { error } = await supabase
+              .from('subtasks')
+              .insert(batch);
+              
+            if (!error) {
+              subtaskAdded += batch.length;
+            }
+          } catch (err) {
+            // Continue with next batch
+          }
+          
+          // Small delay between batches
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
+
+        statusDiv.innerHTML += `\n🎉 ENRICHMENT COMPLETE!\n`;
+        statusDiv.innerHTML += `📊 Updated ${updated} tasks with proper POAM structure\n`;
+        statusDiv.innerHTML += `📋 Added ${subtaskAdded} detailed subtasks\n`;
+        statusDiv.innerHTML += `\n🎯 Your dashboard now has rich POAM data!\n`;
+        statusDiv.innerHTML += `Go refresh GENESIS_DASHBOARD.html to see the enhanced view!\n`;
+
+      } catch (err) {
+        statusDiv.innerHTML += `❌ Error: ${err.message}\n`;
+      }
+    };
+  </script>
+</body>
+</html>

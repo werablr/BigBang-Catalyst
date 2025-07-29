@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Load Full POAM - All Tasks & Subtasks</title>
+</head>
+<body>
+  <h1>Load Complete POAM Data</h1>
+  <button onclick="loadFullPOAM()" style="padding: 20px; font-size: 18px; background: #0d6efd; color: white; border: none; border-radius: 8px; cursor: pointer;">
+    Load All POAM Tasks + Subtasks
+  </button>
+  <div id="status" style="margin-top: 20px; font-family: monospace; white-space: pre-line;"></div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const ENV = {
+      supabaseUrl: 'https://jtjtoyfpzdoddsvwygth.supabase.co',
+      supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
+    };
+
+    const supabase = createClient(ENV.supabaseUrl, ENV.supabaseKey);
+
+    window.loadFullPOAM = async function() {
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerHTML = 'Starting POAM data load...\n';
+
+      try {
+        // Clear existing POAM data
+        statusDiv.innerHTML += 'Clearing existing data...\n';
+        await supabase.from('tasks').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        await supabase.from('subtasks').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+
+        // Main tasks with their subtasks
+        const taskData = [
+          // GATE 1: GOVERNANCE FOUNDATION - COMPLETE ✅
+          {
+            task: { description: 'Authority Structure & Governance Framework', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Establish Brian Rogers as sole governance authority', status: 'done' },
+              { description: 'Define AI Agent Advisory Roles', status: 'done' },
+              { description: 'Create Delegation Framework', status: 'done' }
+            ]
+          },
+          {
+            task: { description: 'Change Management & Control Framework', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Implement 4-Phase Change Protocol', status: 'done' },
+              { description: 'Establish Genesis_Command.md Update Priority', status: 'done' },
+              { description: 'Create Change Request Template System', status: 'done' }
+            ]
+          },
+          {
+            task: { description: 'Schema & Database Governance', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Establish SupabaseSchema.sql Subordination', status: 'done' },
+              { description: 'Create Schema Change Control Process', status: 'done' },
+              { description: 'Implement Database Governance Controls', status: 'done' }
+            ]
+          },
+          {
+            task: { description: 'Template Governance & Control System', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Establish Template Enforcement Rules', status: 'done' },
+              { description: 'Create Template Validation Framework', status: 'done' },
+              { description: 'Implement Template Change Controls', status: 'done' }
+            ]
+          },
+          {
+            task: { description: 'Gate-Based Approval System', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Define 4-Gate Structure', status: 'done' },
+              { description: 'Establish Gate Approval Requirements', status: 'done' },
+              { description: 'Create Gate Status Tracking System', status: 'done' }
+            ]
+          },
+          {
+            task: { description: 'Anti-Conflation Controls & Emergency Protocols', status: 'done', phase_id: 1 },
+            subtasks: [
+              { description: 'Create Project/Product Separation Controls', status: 'done' },
+              { description: 'Establish Emergency Separation Protocol', status: 'done' },
+              { description: 'Implement Meta-Problem Solution Framework', status: 'done' }
+            ]
+          },
+
+          // GATE 2: BUILD & CONFIGURE - IN PROGRESS 🟡
+          {
+            task: { description: 'Template Engineering & Creation Framework', status: 'in-progress', phase_id: 2 },
+            subtasks: [
+              { description: 'AI ↔ Supabase Integration Bootstrap', status: 'done' },
+              { description: 'Define Template Purpose and Scope', status: 'in-progress' },
+              { description: 'Draft YAML Front Matter', status: 'pending' },
+              { description: 'Insert Mandatory Agent Handoff Block', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Enhanced Infrastructure & Automation', status: 'pending', phase_id: 2 },
+            subtasks: [
+              { description: 'Supabase Schema Implementation with Enhanced Validation', status: 'pending' },
+              { description: 'Enhanced Validation Script Development', status: 'pending' },
+              { description: 'Automated Audit and Compliance Systems', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Enhanced Dashboard Creation & Governance Integration', status: 'in-progress', phase_id: 2 },
+            subtasks: [
+              { description: 'Dashboard Requirements & Enhanced Schema Mapping', status: 'in-progress' },
+              { description: 'Real-time Data Integration with Enhanced Features', status: 'in-progress' },
+              { description: 'Enhanced Dashboard Governance & Comprehensive Audit Trail', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Comprehensive Lifecycle Management Plan', status: 'pending', phase_id: 2 },
+            subtasks: [
+              { description: 'Enhanced Lifecycle Framework Development', status: 'pending' },
+              { description: 'Integration with Enhanced POAM Framework', status: 'pending' }
+            ]
+          },
+
+          // Template Creation Tasks
+          {
+            task: { description: 'Dashboard Template Creation', status: 'pending', phase_id: 2 },
+            subtasks: [
+              { description: 'Define Dashboard.md Template Structure', status: 'pending' },
+              { description: 'Populate Dashboard.md with Governance Logic', status: 'pending' },
+              { description: 'Validate Dashboard.md Template', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'ProjectControl Template Creation', status: 'pending', phase_id: 2 },
+            subtasks: [
+              { description: 'Define ProjectControl.md Template Structure', status: 'pending' },
+              { description: 'Populate ProjectControl.md with C.1.1 Governance', status: 'pending' },
+              { description: 'Validate ProjectControl.md', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'PRD Template Creation', status: 'pending', phase_id: 2 },
+            subtasks: [
+              { description: 'Define PRD.md Template Structure', status: 'pending' },
+              { description: 'Populate PRD Content', status: 'pending' },
+              { description: 'Validate PRD Template', status: 'pending' }
+            ]
+          },
+
+          // Infrastructure Tasks
+          {
+            task: { description: 'Infrastructure Enablement', status: 'in-progress', phase_id: 2 },
+            subtasks: [
+              { description: 'Create template_tasks table', status: 'done' },
+              { description: 'Insert POAM seed data into template_tasks', status: 'done' },
+              { description: 'Update Genesis Dashboard HTML', status: 'done' },
+              { description: 'Create infra_tasks table in Supabase', status: 'pending' },
+              { description: 'Display infra tasks in dashboard', status: 'pending' }
+            ]
+          },
+
+          // GATE 3: ENHANCED VALIDATION - PENDING ⏸️
+          {
+            task: { description: 'Comprehensive Validation Framework', status: 'pending', phase_id: 3 },
+            subtasks: [
+              { description: 'Enhanced Validation Procedure Development', status: 'pending' },
+              { description: 'Template Validation Framework Enhancement', status: 'pending' },
+              { description: 'Automated Compliance and Audit Validation', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Enhanced Dry Run Preparation with Gap Closure', status: 'pending', phase_id: 3 },
+            subtasks: [
+              { description: 'Create Enhanced Validation Scripts Requirements', status: 'pending' },
+              { description: 'Create Comprehensive DryRun Criteria', status: 'pending' },
+              { description: 'Develop Mock Project Testing Framework', status: 'pending' }
+            ]
+          },
+
+          // GATE 4: RELEASE & LIFECYCLE TRANSITION - PENDING ⏸️
+          {
+            task: { description: 'Comprehensive System Dry Run', status: 'pending', phase_id: 4 },
+            subtasks: [
+              { description: 'Full System Test Execution with Enhanced Validation', status: 'pending' },
+              { description: 'Defect Resolution & Comprehensive Retest', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Enhanced Catalyst Framework Finalization', status: 'pending', phase_id: 4 },
+            subtasks: [
+              { description: 'Comprehensive Framework Documentation Completion', status: 'pending' },
+              { description: 'Enhanced Lifecycle Plan Extraction & Approval', status: 'pending' },
+              { description: 'Enhanced Release Preparation', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Genesis-to-Lifecycle Transition & Project Archival', status: 'pending', phase_id: 4 },
+            subtasks: [
+              { description: 'Comprehensive Operational Transition Execution', status: 'pending' },
+              { description: 'Enhanced POAM & Build Artifact Archival', status: 'pending' },
+              { description: 'Comprehensive Operational Authority Transfer', status: 'pending' }
+            ]
+          },
+          {
+            task: { description: 'Post-Transition Validation & Project Closure', status: 'pending', phase_id: 4 },
+            subtasks: [
+              { description: 'Comprehensive Operational System Validation', status: 'pending' },
+              { description: 'Enhanced Framework Independence Validation', status: 'pending' },
+              { description: 'Comprehensive Project Closure & Lessons Learned', status: 'pending' }
+            ]
+          }
+        ];
+
+        statusDiv.innerHTML += `Loading ${taskData.length} main tasks with subtasks...\n`;
+
+        let taskCount = 0;
+        let subtaskCount = 0;
+
+        for (const item of taskData) {
+          // Insert main task
+          const { data: taskData, error: taskError } = await supabase
+            .from('tasks')
+            .insert([item.task])
+            .select()
+            .single();
+
+          if (taskError) {
+            statusDiv.innerHTML += `❌ Error inserting task: ${taskError.message}\n`;
+            continue;
+          }
+
+          taskCount++;
+          const taskId = taskData.id;
+
+          // Insert subtasks for this task
+          if (item.subtasks && item.subtasks.length > 0) {
+            const subtasksWithTaskId = item.subtasks.map(subtask => ({
+              ...subtask,
+              id: taskId // Link subtask to main task
+            }));
+
+            const { error: subtaskError } = await supabase
+              .from('subtasks')
+              .insert(subtasksWithTaskId);
+
+            if (subtaskError) {
+              statusDiv.innerHTML += `❌ Error inserting subtasks: ${subtaskError.message}\n`;
+            } else {
+              subtaskCount += item.subtasks.length;
+            }
+          }
+        }
+
+        statusDiv.innerHTML += `\n✅ SUCCESS!\n`;
+        statusDiv.innerHTML += `📊 Loaded ${taskCount} main tasks\n`;
+        statusDiv.innerHTML += `📋 Loaded ${subtaskCount} subtasks\n`;
+        statusDiv.innerHTML += `\n🎯 Go back to your dashboard and refresh to see all POAM tasks with subtasks!\n`;
+
+      } catch (err) {
+        statusDiv.innerHTML += `❌ Error: ${err.message}\n`;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -255,9 +255,14 @@
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-    const supabaseUrl = 'https://jtjtoyfpzdoddsvwygth.supabase.co';
-    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE';
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    // Environment configuration
+    const ENV = {
+      mode: 'production', // change to 'local' for testing
+      supabaseUrl: 'https://jtjtoyfpzdoddsvwygth.supabase.co',
+      supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
+    };
+
+    const supabase = createClient(ENV.supabaseUrl, ENV.supabaseKey);
 
     // Global state
     let currentPhase = 2;
@@ -284,6 +289,14 @@
 
     // Initialize dashboard
     async function init() {
+      // Add dev mode banner if in local mode
+      if (ENV.mode === 'local') {
+        const banner = document.createElement('div');
+        banner.innerText = '⚠️ LOCAL MODE: This is running against live dashboard code!';
+        banner.style.cssText = 'background: orange; color: white; text-align: center; font-weight: bold; padding: 4px;';
+        document.body.prepend(banner);
+      }
+      
       setupEventListeners();
       await fetchAllData();
       renderDashboard();

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Load POAM Tasks - Fixed</title>
+</head>
+<body>
+  <h1>Load POAM Tasks (Fixed)</h1>
+  <button onclick="loadTasks()" style="padding: 20px; font-size: 18px; background: #0d6efd; color: white; border: none; border-radius: 8px; cursor: pointer;">
+    Click to Load All POAM Tasks
+  </button>
+  <div id="status" style="margin-top: 20px; font-family: monospace;"></div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    const ENV = {
+      supabaseUrl: 'https://jtjtoyfpzdoddsvwygth.supabase.co',
+      supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0anRveWZwemRvZGRzdnd5Z3RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMjE1NTQsImV4cCI6MjA2Nzg5NzU1NH0.qj2RW-dOHXpZXxeCtR83aPoyTm1PcOq_j-pJAyTDUhE'
+    };
+
+    const supabase = createClient(ENV.supabaseUrl, ENV.supabaseKey);
+
+    // Generate UUID-like string
+    function generateId() {
+      return crypto.randomUUID();
+    }
+
+    window.loadTasks = async function() {
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerHTML = 'Loading POAM tasks...';
+
+      const tasks = [
+        // Gate 1 - Complete tasks
+        { description: 'Authority Structure & Governance Framework', status: 'done', phase_id: 1, task_number: '1.1' },
+        { description: 'Change Management & Control Framework', status: 'done', phase_id: 1, task_number: '1.2' },
+        { description: 'Schema & Database Governance', status: 'done', phase_id: 1, task_number: '1.3' },
+        { description: 'Template Governance & Control System', status: 'done', phase_id: 1, task_number: '1.4' },
+        { description: 'Gate-Based Approval System', status: 'done', phase_id: 1, task_number: '1.5' },
+        { description: 'Anti-Conflation Controls & Emergency Protocols', status: 'done', phase_id: 1, task_number: '1.6' },
+
+        // Gate 2 - In progress/pending
+        { description: 'Template Engineering & Creation Framework', status: 'in-progress', phase_id: 2, task_number: '2.1' },
+        { description: 'AI ↔ Supabase Integration Bootstrap', status: 'done', phase_id: 2, task_number: '2.1.1' },
+        { description: 'Enhanced Infrastructure & Automation', status: 'pending', phase_id: 2, task_number: '2.2' },
+        { description: 'Enhanced Dashboard Creation & Governance Integration', status: 'in-progress', phase_id: 2, task_number: '2.3' },
+        { description: 'Comprehensive Lifecycle Management Plan', status: 'pending', phase_id: 2, task_number: '2.4' },
+        { description: 'Local Supabase Governance Integration', status: 'pending', phase_id: 2, task_number: '2.5' },
+        { description: 'Add Infra Task Governance to SSoT', status: 'pending', phase_id: 2, task_number: '2.6' },
+        { description: 'Add Infra Activity Log Entries', status: 'pending', phase_id: 2, task_number: '2.7' },
+        { description: 'Confirm Infra Task Visibility in Dashboard', status: 'pending', phase_id: 2, task_number: '2.8' },
+
+        // Template tasks
+        { description: 'Define Dashboard.md Template Structure', status: 'pending', phase_id: 2, task_number: 'T2.1.1' },
+        { description: 'Populate Dashboard.md with Governance Logic', status: 'pending', phase_id: 2, task_number: 'T2.1.2' },
+        { description: 'Define ProjectControl.md Template Structure', status: 'pending', phase_id: 2, task_number: 'T2.2.1' },
+        { description: 'Define PRD.md Template Structure', status: 'pending', phase_id: 2, task_number: 'T2.3.1' },
+
+        // Infrastructure tasks  
+        { description: 'Create template_tasks table', status: 'done', phase_id: 2, task_number: 'I3.1' },
+        { description: 'Insert POAM seed data into template_tasks', status: 'done', phase_id: 2, task_number: 'I3.2' },
+        { description: 'Update Genesis Dashboard HTML', status: 'done', phase_id: 2, task_number: 'I3.3' },
+
+        // Gate 3 & 4
+        { description: 'Comprehensive Validation Framework', status: 'pending', phase_id: 3, task_number: '3.1' },
+        { description: 'Enhanced Dry Run Preparation with Gap Closure', status: 'pending', phase_id: 3, task_number: '3.2' },
+        { description: 'Comprehensive System Dry Run', status: 'pending', phase_id: 4, task_number: '4.1' },
+        { description: 'Enhanced Catalyst Framework Finalization', status: 'pending', phase_id: 4, task_number: '4.2' },
+        { description: 'Genesis-to-Lifecycle Transition & Project Archival', status: 'pending', phase_id: 4, task_number: '4.3' },
+        { description: 'Post-Transition Validation & Project Closure', status: 'pending', phase_id: 4, task_number: '4.4' }
+      ];
+
+      try {
+        statusDiv.innerHTML += '<br>Inserting ' + tasks.length + ' tasks...';
+        
+        // Insert each task individually to handle any conflicts
+        let inserted = 0;
+        for (const task of tasks) {
+          const { data, error } = await supabase
+            .from('tasks')
+            .insert([task]);
+
+          if (error) {
+            console.log('Skipped task (might already exist):', task.task_number);
+          } else {
+            inserted++;
+          }
+        }
+
+        statusDiv.innerHTML += '<br>✅ Successfully loaded ' + inserted + ' new POAM tasks!';
+        statusDiv.innerHTML += '<br><br>🎯 <strong>Go back to your dashboard and refresh to see all tasks!</strong>';
+        
+      } catch (err) {
+        statusDiv.innerHTML += '<br>❌ Error: ' + err.message;
+      }
+    };
+  </script>
+</body>
+</html>

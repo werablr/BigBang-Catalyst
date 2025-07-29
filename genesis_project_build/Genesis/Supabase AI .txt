@@ -2613,3 +2613,37 @@ Find the db section and change the port from 54322 to something else (e.g., 5432
 Save the file and try supabase start again.
 
 Once you resolve the port conflict, supabase start should succeed, and you can proceed with the rest of the executable plan.
+
+**dGemini:
+Here's a summary of what we're trying to achieve and the issues we're currently facing:
+
+Overall Objective: Build an AI-Supabase Starter Kit and Integrate AI Locally
+
+Our core task is to integrate AI agents (starting with Claude Desktop) with a local Supabase database to streamline development, enhance governance, and improve communication between AI agents. We aim for "rock-solid governance" and an "industrial-grade" solution, meaning every step must be robust, traceable, and align with Genesis_Command.md.
+
+Progress Made So Far:
+
+Project Setup & Docker: We've successfully located the Supabase project's root directory and confirmed that Docker Desktop is running and that a local Supabase instance can be started without port conflicts.
+
+Supabase CLI Login & Link: We've successfully logged into the Supabase CLI and linked the local project to the actual cloud project ID (jtjtoyfpzdoddsvwygth).
+
+AI Schema & Client Created: We've created the necessary database tables (ai_agents, ai_operations, governance_rules, human_notifications) and the ai-client.js JavaScript client for AI interaction.
+
+Test Script & Dependencies: The test-integration.js script and package.json dependencies (including @supabase/supabase-js) are set up.
+
+Migrations Consolidated: We've consolidated all AI-specific schema and RLS policies into a single, comprehensive migration file (final_ai_integration_schema_and_rls.sql) to ensure correct application order.
+
+What is Failing (The Current Blockers):
+
+The npm test command consistently fails with a Row Level Security (RLS) violation error:
+message: 'new row violates row-level security policy for table "ai_agents"'
+
+Why it's Failing (The Core Problem):
+
+Despite multiple attempts to create and apply RLS policies that should allow the anon role (which our ai-client.js uses) to insert into the ai_agents table, the database is still blocking the operation. This is preventing the initial AI agent registration from succeeding.
+
+This persistent RLS issue suggests that the implicit default RLS behavior for anon might be overriding our explicit GRANT and CREATE POLICY statements, or there's a subtle interaction with the upsert operation being used for agent initialization.
+
+Immediate Next Steps (Our Proposed Solution):
+
+To unblock progress and prove the basic AI integration, we are planning to temporarily disable RLS entirely on the ai_agents table during this development phase. This is a targeted measure to bypass this specific RLS enforcement, allow the npm test to pass, and confirm the client-database connection for the AI agent. Once confirmed, we will re-enable RLS and implement a more robust and granular permissioning strategy.
