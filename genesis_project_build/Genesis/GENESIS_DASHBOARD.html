@@ -265,12 +265,14 @@
     const supabase = createClient(ENV.supabaseUrl, ENV.supabaseKey);
 
     // Global state
-    let currentPhase = 2;
+    let currentPhase = 2; // Keep as 2 to start with Gate 2
     let viewMode = 'current';
     let selectedTask = null;
     let expandedTasks = new Set();
-    let allTasks = [];
-    let allSubtasks = [];
+    let allTasks = []; // This will hold all main POAM tasks
+    let allSubtasks = []; // This will hold all granular subtasks
+    let allInfraTasks = []; // New: to hold all infrastructure tasks
+    let combinedPOAMData = {}; // New: To store a structured view of all tasks (main, sub, infra)
     
     const phases = [
       { id: 1, name: 'Governance', gate: 'Gate 1', status: 'complete' },
@@ -279,13 +281,33 @@
       { id: 4, name: 'Release', gate: 'Gate 4', status: 'pending' }
     ];
 
-    // Status mappings
+    // Status mappings (unified for dashboard display, handles DB variants)
     const statusConfig = {
-      'done': { icon: 'bi-check-circle-fill', class: 'text-success', label: 'Complete' },
+      'complete': { icon: 'bi-check-circle-fill', class: 'text-success', label: 'Complete' },
       'in-progress': { icon: 'bi-arrow-right-circle-fill', class: 'text-warning', label: 'In Progress' },
-      'pending': { icon: 'bi-circle', class: 'text-secondary', label: 'Pending' },
+      'not-started': { icon: 'bi-circle', class: 'text-secondary', label: 'Not Started' }, // Used for 'pending' too
       'blocked': { icon: 'bi-x-circle-fill', class: 'text-danger', label: 'Blocked' }
     };
+
+    // Helper to normalize DB status values to dashboard status keys
+    function normalizeStatus(dbStatus) {
+        if (!dbStatus) return 'not-started'; // Default for null/undefined status
+        const lowerCaseStatus = dbStatus.toLowerCase();
+        if (lowerCaseStatus === 'done' || lowerCaseStatus === 'complete') return 'complete';
+        if (lowerCaseStatus === 'in-progress') return 'in-progress';
+        if (lowerCaseStatus === 'not started' || lowerCaseStatus === 'pending') return 'not-started';
+        if (lowerCaseStatus === 'blocked') return 'blocked';
+        return 'not-started'; // Fallback
+    }
+
+    // Helper to check for "Test" and "Validate" subtasks for governance compliance
+    function hasRequiredTestValidate(children) {
+        if (!children || children.length === 0) return false; // No children means no test/validate here
+        const lowerCaseDescriptions = children.map(c => (c.description || c.task || '').toLowerCase());
+        const hasTest = lowerCaseDescriptions.some(desc => desc.includes('test'));
+        const hasValidate = lowerCaseDescriptions.some(desc => desc.includes('validate'));
+        return hasTest && hasValidate;
+    }
 
     // Initialize dashboard
     async function init() {
@@ -341,14 +363,17 @@
 
     async function fetchAllData() {
       try {
+        // Fetch all main tasks
         const { data: tasksData, error: tasksError } = await supabase
           .from('tasks')
           .select('*')
-          .order('id');
+          .order('phase_id')
+          .order('description'); // Order by description within phase for consistency
 
         if (tasksError) throw tasksError;
         allTasks = tasksData || [];
 
+        // Fetch all subtasks
         const { data: subtasksData, error: subtasksError } = await supabase
           .from('subtasks')
           .select('*');
@@ -356,11 +381,122 @@
         if (subtasksError) throw subtasksError;
         allSubtasks = subtasksData || [];
 
-        updateSyncStatus('success', 'Database connected successfully');
+        // New: Fetch all infra tasks (with fallback if table doesn't exist)
+        try {
+          const { data: infraTasksData, error: infraTasksError } = await supabase
+            .from('infra_tasks')
+            .select('*')
+            .order('phase') // Assuming 'phase' for ordering infra tasks
+            .order('task'); // Order by task description within phase
+
+          if (infraTasksError) {
+            console.warn('infra_tasks table not found or accessible:', infraTasksError.message);
+            allInfraTasks = [];
+          } else {
+            allInfraTasks = infraTasksData || [];
+          }
+        } catch (infraError) {
+          console.warn('Could not fetch infra_tasks:', infraError.message);
+          allInfraTasks = [];
+        }
+
+        // New: Process all fetched data into a combined, hierarchical structure
+        processPOAMData();
+
+        updateSyncStatus('success', 'Database connected and data loaded successfully');
       } catch (error) {
         console.error('Error fetching data:', error);
-        updateSyncStatus('error', 'Database connection failed');
+        updateSyncStatus('error', 'Database connection or data fetching failed');
       }
+    }
+
+    // Function to combine and structure all POAM data hierarchically
+    function processPOAMData() {
+        combinedPOAMData = {}; // Reset
+
+        // Create maps for quick lookup of tasks and infra tasks by ID
+        const tasksMap = {};
+        allTasks.forEach(task => {
+            tasksMap[task.id] = {
+                ...task,
+                normalizedStatus: normalizeStatus(task.status), // Normalize status for display
+                children: [], // Will hold subtasks/child tasks
+                type: 'main' // Mark type for rendering differentiation
+            };
+        });
+
+        const infraTasksMap = {}; // Map for quick parent lookup within infra_tasks
+        allInfraTasks.forEach(infraTask => {
+            infraTasksMap[infraTask.id] = {
+                ...infraTask,
+                normalizedStatus: normalizeStatus(infraTask.status), // Normalize status for display
+                children: [], // For nested infra tasks
+                type: 'infra' // Mark type for rendering differentiation
+            };
+        });
+
+        // 1. Attach subtasks to their parent main tasks (in tasksMap)
+        allSubtasks.forEach(subtask => {
+            const parentTask = tasksMap[subtask.task_id]; // subtask.task_id links to tasks.id
+            if (parentTask) {
+                // Attach subtask's phase_id from its parent task for grouping
+                subtask.phase_id = parentTask.phase_id;
+                subtask.normalizedStatus = normalizeStatus(subtask.status); // Normalize status
+                parentTask.children.push({
+                    ...subtask,
+                    type: 'subtask' // Mark type for rendering
+                });
+            } else {
+                console.warn(`Subtask "${subtask.description}" (ID: ${subtask.id}) has no matching parent task (ID: ${subtask.task_id}).`);
+            }
+        });
+
+        // 2. Build hierarchy for infra tasks (within infraTasksMap itself)
+        Object.values(infraTasksMap).forEach(infraTask => {
+            if (infraTask.parent_id) {
+                const parentInfraTask = infraTasksMap[infraTask.parent_id];
+                if (parentInfraTask) {
+                    parentInfraTask.children.push(infraTask);
+                }
+            }
+            // If it has no parent_id or parent is not found, it's a top-level infra task
+        });
+
+        // 3. Populate combinedPOAMData structure
+        // Group all top-level main tasks
+        Object.values(tasksMap).forEach(task => {
+            if (!task.parent_id) { // Only top-level tasks from 'tasks' table
+                const phase = task.phase_id;
+                if (!combinedPOAMData[phase]) {
+                    combinedPOAMData[phase] = { mainTasks: [], infraTasks: [] };
+                }
+                combinedPOAMData[phase].mainTasks.push(task);
+            }
+        });
+
+        // Add top-level infra tasks to their respective phases (using infraTask.phase)
+        Object.values(infraTasksMap).forEach(infraTask => {
+            if (!infraTask.parent_id) { // Only top-level infra tasks
+                const phase = infraTask.phase;
+                if (!combinedPOAMData[phase]) {
+                    combinedPOAMData[phase] = { mainTasks: [], infraTasks: [] };
+                }
+                combinedPOAMData[phase].infraTasks.push(infraTask);
+            }
+        });
+
+        // Sort tasks and infra tasks within each phase for consistent display
+        Object.keys(combinedPOAMData).forEach(phase => {
+            if (combinedPOAMData[phase].mainTasks) {
+                combinedPOAMData[phase].mainTasks.sort((a, b) => a.description.localeCompare(b.description));
+            }
+            if (combinedPOAMData[phase].infraTasks) {
+                combinedPOAMData[phase].infraTasks.sort((a, b) => a.task.localeCompare(b.task));
+            }
+        });
+
+
+        console.log("Combined POAM Data:", combinedPOAMData); // For debugging
     }
 
     function renderDashboard() {
@@ -371,28 +507,39 @@
 
     function renderTasks() {
       const taskList = document.getElementById('task-list');
-      const filteredTasks = getFilteredTasks();
+      taskList.innerHTML = ''; // Clear previous content
 
-      if (filteredTasks.length === 0) {
+      const phaseData = combinedPOAMData[currentPhase];
+
+      if (!phaseData || (phaseData.mainTasks.length === 0 && phaseData.infraTasks.length === 0)) {
         taskList.innerHTML = `
           <div class="list-group-item text-center text-muted py-4">
             <i class="bi bi-inbox fs-1 opacity-25"></i>
-            <p class="mb-0 mt-2">No tasks found for current filter</p>
+            <p class="mb-0 mt-2">No tasks found for Phase ${currentPhase}</p>
           </div>
         `;
         return;
       }
 
-      taskList.innerHTML = filteredTasks.map(task => {
-        const status = statusConfig[task.status] || statusConfig['pending'];
-        const isSelected = selectedTask === task.id;
-        const isExpanded = expandedTasks.has(task.id);
-        const subtasks = allSubtasks.filter(st => st.id === task.id);
-        
-        return `
-          <div class="list-group-item task-item ${isSelected ? 'selected' : ''}" data-task-id="${task.id}">
+      // Helper to render a single task/infra-task and its children recursively
+      const renderTaskItem = (item, isMainTask = true, level = 0) => {
+        const itemId = item.id;
+        const description = item.description || item.task; // Use 'description' for tasks, 'task' for infra
+        const status = statusConfig[item.normalizedStatus] || statusConfig['not-started'];
+        const isSelected = selectedTask === itemId;
+        const isExpanded = expandedTasks.has(itemId);
+        const children = item.children || [];
+        const hasChildren = children.length > 0;
+
+        // Governance check for Test/Validate (applies to tasks that are expected to have subtasks)
+        const governanceWarning = (isMainTask || item.type === 'infra') && hasChildren && !hasRequiredTestValidate(children)
+                                 ? `<span class="badge bg-danger ms-2" title="Missing 'Test' or 'Validate' subtasks as per governance.">⚠️ Gov. Warning</span>`
+                                 : '';
+
+        let html = `
+          <div class="list-group-item task-item ${isSelected ? 'selected' : ''}" data-task-id="${itemId}" style="padding-left: ${1.5 + level * 2}rem;">
             <div class="d-flex align-items-center">
-              ${subtasks.length > 0 ? `
+              ${hasChildren ? `
                 <button class="btn btn-sm btn-link expand-btn p-0 me-2" style="width: 20px;">
                   <i class="bi ${isExpanded ? 'bi-chevron-down' : 'bi-chevron-right'} text-muted"></i>
                 </button>
@@ -403,53 +550,68 @@
               <div class="flex-grow-1">
                 <div class="d-flex justify-content-between align-items-start">
                   <div>
-                    <h6 class="mb-1">${task.description}</h6>
+                    <h6 class="mb-1">${description}</h6>
                     <small class="text-muted">
-                      Phase ${task.phase_id} • 
-                      ${subtasks.length} subtask(s)
+                      ${isMainTask ? `Phase ${item.phase_id}` : `Phase ${item.phase}`} • 
+                      ${item.owner ? `Owner: ${item.owner}` : ''} •
+                      ${hasChildren ? `${children.length} child task(s)` : ''}
                     </small>
                   </div>
-                  <span class="badge phase-badge bg-secondary">${status.label}</span>
+                  <span class="badge phase-badge ${status.class}">${status.label}</span>
+                  ${governanceWarning}
                 </div>
               </div>
               <i class="bi bi-info-circle text-muted ms-2"></i>
             </div>
-            
-            ${isExpanded && subtasks.length > 0 ? `
-              <div class="subtasks-container mt-3 ms-5">
-                ${subtasks.map(subtask => {
-                  const stStatus = statusConfig[subtask.status] || statusConfig['pending'];
-                  return `
-                    <div class="d-flex align-items-center py-2 border-bottom border-light">
-                      <div class="status-icon ${stStatus.class} me-3" style="width: 16px; height: 16px; font-size: 0.7rem;">
-                        <i class="${stStatus.icon}"></i>
-                      </div>
-                      <div class="flex-grow-1">
-                        <div class="small">${subtask.description}</div>
-                        <div class="text-muted" style="font-size: 0.75rem;">
-                          ${stStatus.label}
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            ` : ''}
-          </div>
         `;
-      }).join('');
+
+        if (isExpanded && hasChildren) {
+          // Render children recursively
+          // Sort children for consistent display
+          children.sort((a, b) => (a.description || a.task).localeCompare(b.description || b.task));
+          html += `
+            <div class="subtasks-container mt-3">
+              ${children.map(child => renderTaskItem(child, false, level + 1)).join('')}
+            </div>
+          `;
+        }
+        html += `</div>`; // Close task-item div
+        return html;
+      };
+
+      // Render Main Tasks
+      if (phaseData.mainTasks && phaseData.mainTasks.length > 0) {
+        // Sort main tasks by description for consistent display
+        phaseData.mainTasks.sort((a, b) => a.description.localeCompare(b.description));
+        phaseData.mainTasks.forEach(task => {
+          taskList.innerHTML += renderTaskItem(task, true, 0); // isMainTask = true
+        });
+      }
+
+      // Render Infra Tasks (top-level only, their children are handled recursively)
+      if (phaseData.infraTasks && phaseData.infraTasks.length > 0) {
+          // Add a separator or heading for Infra Tasks if needed
+          if (phaseData.mainTasks.length > 0) {
+              taskList.innerHTML += `<div class="list-group-item text-muted py-2 bg-light">Infrastructure Tasks</div>`;
+          }
+          // Sort infra tasks by task description for consistent display
+          phaseData.infraTasks.sort((a, b) => a.task.localeCompare(b.task));
+          phaseData.infraTasks.forEach(infraTask => {
+              taskList.innerHTML += renderTaskItem(infraTask, false, 0); // isMainTask = false, type is infra
+          });
+      }
     }
 
     function renderStatusSummary() {
       const counts = {
-        pending: allTasks.filter(t => t.status === 'pending').length,
-        'in-progress': allTasks.filter(t => t.status === 'in-progress').length,
-        done: allTasks.filter(t => t.status === 'done').length
+        'not-started': allTasks.filter(t => normalizeStatus(t.status) === 'not-started').length,
+        'in-progress': allTasks.filter(t => normalizeStatus(t.status) === 'in-progress').length,
+        'complete': allTasks.filter(t => normalizeStatus(t.status) === 'complete').length
       };
 
-      document.getElementById('pending-count').textContent = counts.pending;
+      document.getElementById('pending-count').textContent = counts['not-started'];
       document.getElementById('in-progress-count').textContent = counts['in-progress'];
-      document.getElementById('complete-count').textContent = counts.done;
+      document.getElementById('complete-count').textContent = counts['complete'];
     }
 
     function getFilteredTasks() {
@@ -461,7 +623,7 @@
           filtered = filtered.filter(task => task.phase_id === currentPhase);
           break;
         case 'completed':
-          filtered = filtered.filter(task => task.status === 'done');
+          filtered = filtered.filter(task => normalizeStatus(task.status) === 'complete');
           break;
         // 'all' shows everything
       }
@@ -508,8 +670,8 @@
 
       // Render task details
       if (task) {
-        const status = statusConfig[task.status] || statusConfig['pending'];
-        const subtasks = allSubtasks.filter(st => st.id === taskId);
+        const status = statusConfig[normalizeStatus(task.status)];
+        const subtasks = allSubtasks.filter(st => st.task_id === taskId);
         
         document.getElementById('task-details').innerHTML = `
           <div class="mb-3">
@@ -528,7 +690,7 @@
               <h6 class="small text-muted mb-2">SUBTASKS (${subtasks.length})</h6>
               <div class="list-group list-group-flush">
                 ${subtasks.map(st => {
-                  const stStatus = statusConfig[st.status] || statusConfig['pending'];
+                  const stStatus = statusConfig[normalizeStatus(st.status)];
                   return `
                     <div class="list-group-item px-0 py-2 border-0">
                       <div class="d-flex align-items-center">
