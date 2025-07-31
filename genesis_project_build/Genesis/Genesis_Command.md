@@ -214,6 +214,54 @@ There is no alternate decision-maker. This limitation is acknowledged and accept
 
 Recovery relies on Brian's return or a re-initiation of governance by him. This risk is public, documented, and not mitigated by fallback delegation protocols.
 
+### 3.11 Cybersecurity Governance Framework
+
+To secure Project Genesis under the "Army of One + AI Agents" model, this section defines the cybersecurity governance framework mandated across build and operational phases. It establishes the structure for all cybersecurity-related tasks, templates, and validations—enforceable from Gate 3 onward and traceable through the POAM and Supabase `infra_tasks` and `template_tasks` tables.
+
+This framework ensures that cybersecurity is not bolted on as an afterthought, but rather *baked into the project architecture from the outset*, consistent with foundational principles from CIS Controls IG1, lean security doctrine, and AI/ML risk models.
+
+#### 3.11.1 Scope of Cybersecurity Governance
+
+This framework governs all security-related:
+- POAM tasks (Phase 3)
+- Agent permissions, sandboxing, access logging
+- Template security requirements and change control
+- Infrastructure configuration hardening and firewalling
+- AI-specific threat mitigation: prompt injection, data leakage, privilege escalation
+- Cryptographic agent identity and inter-agent trust models
+
+#### 3.11.2 Source Artifacts
+
+Cybersecurity controls defined here are derived from and extend the following:
+- `GnattsAssDetails_CyberSecurityPolicy.txt` — primary discovery document
+- `Genesis_POAM.md` — Phase 3 task structure
+- CIS Controls v8 Implementation Group 1 (IG1)
+- AI-specific controls sourced from OpenAI, NIST AI RMF, OWASP LLM Top 10
+
+#### 3.11.3 Governance Model
+
+- **Brian Rogers** retains full authority over all cybersecurity governance decisions.
+- All cybersecurity tasks must be reflected in `Genesis_POAM.md` under Phase 3 and synchronized to Supabase under `infra_tasks` or `template_tasks`.
+- All tasks must be explicitly structured with:
+  - Level B strategic objective
+  - Level C actionable implementation steps
+  - Level D validation (Test & Validate)
+- All tasks must trace back to this section (`§3.11`) via a `source:` reference in metadata and SQL.
+- **No security-relevant logic may be added to the project** unless governed by this section.
+
+#### 3.11.4 Enforcement Rules
+
+- All cybersecurity tasks must end with "Test" and "Validate" subtasks, executed and logged.
+- All POAM entries governed by this section must appear in the dashboard under Gate 3 or 4.
+- Automated scripts must reject commits that:
+  - Introduce security logic not governed by §3.11
+  - Skip validation or fail task traceability
+- `Genesis_POAM_Tasks_Structured.md` and Supabase task tables must regenerate from this section on every commit.
+
+---
+
+This section forms the single authoritative cybersecurity governance source for Project Genesis and must be referenced explicitly in all derived work. No AI Agent, script, or operator may bypass this structure.
+
 ---
 
 3.2 Change Request Protocol

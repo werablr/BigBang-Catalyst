@@ -9,7 +9,8 @@
 | 1.4 | 1 | 1 | Gate 1 | Template Governance & Control System** | ✅ Complete | Brian Rogers | Genesis_Command.md §3.4 |
 | 1.5 | 1 | 1 | Gate 1 | Gate-Based Approval System** | ✅ Complete | Brian Rogers | Genesis_Command.md §3.5 |
 | 1.6 | 1 | 1 | Gate 4 | Anti-Conflation Controls & Emergency Protocols** | ✅ Complete | Brian Rogers | Genesis_Command.md §6.1, §6.2 |
-| 1.7 | 1 | 1 | Gate 4 | Emergency Succession & Continuity Planning** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §3.10 |
+| 1.7 | 1 | 1 | Gate 4 | Emergency Succession & Continuity Planning** | 🔜 Ready for Finalization | Brian Rogers | Genesis_Command.md §3.10 |
+| 1.8 | 1 | 1 | Gate 4 | Lifecycle Governance & Operational Transition** | 🔲 Not Started | Brian Rogers | Genesis_Command.md §3.8.1–§3.8.3 |
 | 2.1 | 2 | 2 | Gate 2 | Template Engineering & Creation Framework** | Unknown | Unknown | Supabase AI Integration Plan (dClaude Final) |
 | 2.1.1 | 2.1 | 2 | Gate 2 | AI ↔ Supabase Integration Bootstrap**   | Unknown | Unknown | Supabase AI Integration Plan (dClaude Final) |
 | 2.1.1.1 | 2.1.1 | 2 | Gate 2 | Test AI ↔ Supabase Integration Bootstrap | ✅ Complete | AI Team | Supabase Test Plan |

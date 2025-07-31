@@ -206,31 +206,68 @@
 ---
 
 #### **Task 1.7: Emergency Succession & Continuity Planning**
-**Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §3.10
+**Status:** 🔜 Ready for Finalization | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §3.10
 
 **Level B Subtasks:**
-- ⏸️ **Document Non-Delegable Authority Risk**
+- ✅ **Document Non-Delegable Authority Risk**
   - Acknowledge Brian Rogers as sole authority with no backup
   - Document project halt procedures in case of unavailability
   - Establish recovery procedures requiring Brian's return
-- ⏸️ **Create Authority Risk Documentation**
+- ✅ **Create Authority Risk Documentation**
   - Publicly document authority limitation and associated risks
   - Define risk acceptance framework for single-point authority
   - Create governance risk registry and mitigation strategies
-- ⏸️ **Establish Recovery Protocols**
+- ✅ **Establish Recovery Protocols**
   - Define procedures for Brian Rogers return and governance re-initiation
   - Create project status preservation requirements during halt
   - Document stakeholder communication during authority gaps
 
 **Level C Subtasks:**
-- ⏸️ **Draft Authority Risk Statement Documentation**
-- ⏸️ **Create Project Halt and Recovery Procedures**
-- ⏸️ **Establish Stakeholder Communication Protocols**
-- ⏸️ **Design Risk Registry and Acceptance Framework**
+- ⏳ **Draft Authority Risk Statement Documentation**
+- ⏳ **Create Project Halt and Recovery Procedures**
+- ⏳ **Establish Stakeholder Communication Protocols**
+- ⏳ **Design Risk Registry and Acceptance Framework**
+- ⏳ **Define Authority Restoration Workflows (upon return or relaunch)**
+- ⏳ **Document governance continuity in Genesis_LifecycleManagement.md stub**
 
 **Level D - Test & Validate:**
-- ⏸️ **Test Authority Risk Documentation Completeness**
-- ⏸️ **Validate Recovery Protocol Effectiveness**
+- ⏳ **Test Risk Documentation Completeness**
+- ⏳ **Validate Recovery Protocol Effectiveness via Simulated Outage**
+- ⏳ **Validate Governance Freeze on Loss of Authority**
+- ⏳ **Validate Reactivation Process from Halted State**
+- ⏳ **Verify Risk Registry Population**
+- ⏳ **Confirm Stakeholder Communication Mock Delivery**
+
+---
+
+#### **Task 1.8: Lifecycle Governance & Operational Transition**
+**Status:** 🔲 Not Started | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §3.8.1–§3.8.3
+
+**Purpose:** Establish governance enforcement for post-Gate 4 operations, including lifecycle plan activation, operational change control, and artifact separation between build and Catalyst phases.
+
+**Level B Subtasks:**
+- 🔲 **Define lifecycle governance scope and separation model**
+- 🔲 **Create transfer protocol from Genesis_POAM.md → Genesis_LifecycleManagement.md**
+- 🔲 **Define change control protocols for Catalyst (B.1.1-OPS)**
+- 🔲 **Establish artifact separation enforcement mechanisms**
+- 🔲 **Define post-Gate 4 dashboard governance controls**
+
+**Level C Subtasks:**
+- 🔲 **Draft lifecycle ownership rules for operational phase**
+- 🔲 **Create lifecycle plan activation criteria (triggered by Gate 4)**
+- 🔲 **Document validation checkpoints for governance handoff**
+- 🔲 **Create tracking template for lifecycle operational changes**
+- 🔲 **Define separation audit logic (between /genesis and /catalyst)**
+- 🔲 **Insert lifecycle governance stub in Genesis_LifecycleManagement.md**
+- 🔲 **Define rollback/reversion mechanism to Genesis governance if transition fails**
+
+**Level D - Test & Validate:**
+- 🔲 **Test Genesis → Catalyst lifecycle transition simulation**
+- 🔲 **Validate lifecycle plan activation rules via controlled dry run**
+- 🔲 **Audit separation enforcement: No post-Gate 4 changes allowed in /genesis/**
+- 🔲 **Validate lifecycle change request handling from Catalyst dashboard**
+- 🔲 **Validate rollback plan for failed lifecycle activation**
+- 🔲 **Confirm test run logs in governance_state_log and audit_logs Supabase tables**
 
 ---
 
