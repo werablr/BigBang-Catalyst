@@ -642,6 +642,10 @@ Every derived file must:
 
 Failure to comply constitutes a violation of §4.2 Validation Protocols and §6.1 Anti-Conflation Controls.
 
+#### 4.4.4 Supabase Synchronization Enforcement
+
+All derived artifacts intended for live runtime use (e.g., dashboards, agent orchestration) must synchronize automatically from governed structured source files. For the POAM, this includes mandatory propagation of Genesis_POAM_Tasks_Structured.md into the Supabase poam_tasks table via CI/CD pipeline or local governance hook.
+
 5. Industrial-Grade Framework Specifications
 5.1 Supabase Schema (Reference & Governance)
 
