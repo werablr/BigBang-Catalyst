@@ -655,6 +655,53 @@ As part of this enforcement, a post-sync validation check must be executed after
 
 Any mismatch shall block the commit and trigger governance review. Validation script must run automatically post-sync and emit results to a log dashboard tile for visual confirmation.
 
+### 4.5 Multi-Artifact Synchronization Enforcement
+
+In addition to the POAM, all governed project artifacts must follow a unified synchronization and validation pipeline to ensure consistency, integrity, and runtime reliability. This section mandates the creation of structured derivatives, validation scripts, and Supabase synchronization tables for all declared governed files.
+
+#### 4.5.1 Scope
+
+Governed artifacts subject to this enforcement include, but are not limited to:
+- Lifecycle Management Plan
+- Project Activity Logs
+- Template Registries
+- Shift Change SOPs
+- Governance Framework Indexes
+
+#### 4.5.2 Structure and Derivation Rules
+
+Each governed file must:
+- Be authored in a tracked markdown format as part of the SSoT
+- Generate a structured derivative (e.g., .md, .json, .csv) via an automated script
+- Be marked "DO NOT EDIT MANUALLY" if derived
+
+#### 4.5.3 Supabase Synchronization Requirements
+
+Each structured derivative must sync to its own Supabase runtime table with:
+- Required indexes
+- Row Level Security (RLS) enforcement
+- Anonymous read access (or stricter as defined per use case)
+- Authenticated write access for automated sync
+
+#### 4.5.4 Post-Sync Validation Protocol
+
+Each artifact must implement a validation script that:
+- Verifies data row alignment
+- Confirms structural and referential integrity
+- Logs results to a dashboard tile
+- Blocks commits if critical validation fails
+
+#### 4.5.5 Dashboard Integration
+
+The Genesis Dashboard must display:
+- Live sync/validation status for each governed file
+- Visual indicators for errors or outdated status
+- Timestamp of last validation
+
+#### 4.5.6 Enforcement
+
+All new artifacts introduced under Genesis governance must conform to this section. Violations block commits via pre-commit hooks and must be resolved prior to task approval.
+
 5. Industrial-Grade Framework Specifications
 5.1 Supabase Schema (Reference & Governance)
 
