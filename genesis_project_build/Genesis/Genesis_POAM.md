@@ -734,6 +734,24 @@
 
 ---
 
+#### Task 2.10: Governance Enforcement Hooks & Automation Protocols  
+**Status:** ✅ Complete (Immediate + Deferred actions established)  
+**Owner:** Brian Rogers  
+**Gate:** Gate 2  
+**Source:** Genesis_Command.md §4.4, Governance_Automation_Protocols.md  
+
+**Level B Subtasks:**
+- ✅ Add Governance Enforcement Hooks section to Genesis_Command.md
+- ✅ Create supporting file Governance_Automation_Protocols.md
+- ✅ Define Git pre-commit enforcement rules and validation scripts
+- ✅ Reference protocol in POAM lifecycle task requirements
+
+**Level D - Test & Validate:**
+- ⏸️ Test Git hook blocks commit if structured POAM is stale
+- ⏸️ Validate YAML signature and last_synced_sha in regenerated outputs
+
+---
+
 ### 🧪 **Gate 3: ENHANCED VALIDATION - PENDING** ⏸️
 
 **Objective:** Comprehensive validation framework with gap closure and best practices implementation
