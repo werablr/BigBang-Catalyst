@@ -206,6 +206,16 @@ No independent authority to modify files.
 
 
 
+### 3.10 Continuity & Authority Risk Acknowledgment
+
+Brian Rogers is a non-delegable authority. In the event of unavailability, the project halts.
+
+There is no alternate decision-maker. This limitation is acknowledged and accepted as a project safeguard.
+
+Recovery relies on Brian's return or a re-initiation of governance by him. This risk is public, documented, and not mitigated by fallback delegation protocols.
+
+---
+
 3.2 Change Request Protocol
 
 All changes must follow this process:
@@ -862,6 +872,48 @@ Owner: Brian.
 | Dry Run Successful         | TBD         | ⏸️ Pending    | Brian  | 4    | DryRun_Criteria.md   | §6.2   | All components | ⏸️ Pending         |
 | Framework Released v1.0    | TBD         | ⏸️ Pending    | Brian  | 4    | Catalyst_Framework_v1.md | §9.1 | Dry run success | ⏸️ Pending      |
 
+### 7.3 Data Migration & Continuity Protocols
+
+All Supabase schema changes must be accompanied by:
+
+- Full data backup snapshot pre-migration
+- Migration script with rollback database plan
+- **validate_data_integrity.sh** to verify migration correctness
+- Triggered rollback execution protocol if validation fails
+- Change request approval (per §3.2) required for all migrations or rollbacks
+
+### 7.4 Disaster Recovery & Business Continuity (DR/BCP)
+
+Project Genesis must define and maintain:
+
+- Full-system backup cadence (minimum: weekly)
+- Emergency recovery path using local Supabase and offline repo cloning
+- RTO (Recovery Time Objective): 24 hours
+- Emergency communication steps (restore email/Supabase/Git)
+- Action log template for DR events added to POAM
+
+### 7.5 Security Incident & Threat Response Governance
+
+In addition to Catalyst's product-level security:
+
+- Genesis must maintain a project threat model
+- Implement **penetration testing validation scripts**
+- Enable Git commit monitoring for anomalous activity
+- Define incident response SOP: detection, staging, rollback, log generation
+- Encrypt `.env` and config-related Supabase secrets via CI pipeline
+
+### 7.6 Testing Infrastructure & Validation Environment Requirements
+
+"Test & Validate" is meaningless without infrastructure.
+
+Project Genesis mandates:
+
+- Defined semantic test environments (dev, staging, test)
+- Automated test runners and test data generation queues
+- Cleanup job after each test run
+- `test_env_config.yaml` must define environment config
+- Testing asset traceability implemented in POAM and Supabase
+
 8. Risk Management & Continuous Improvement
 8.1 Identified Risks & Mitigation
 
@@ -1177,6 +1229,35 @@ At Gate 4, the following lifecycle transition procedures are mandatory:
 - [ ] All operational procedures tested successfully
 - [ ] Stakeholder communication channels established
 - [ ] Brian Rogers confirms operational transition complete
+
+### 9.18 Semantic Versioning & Compatibility Governance
+
+All major governed artifacts (Catalyst templates, Genesis_Command.md, POAM) must:
+
+- Use **semantic versioning** (major.minor.patch)
+- Maintain backward compatibility documentation on each patch
+- Explicitly document upgrade path from each minor version
+- Validate all version.UPGRADE.md before release of any bump
+- Reject gate approval if compatibility undefined
+
+### 9.19 Integration Validation & API Contract Testing
+
+All functional interfaces between Genesis components (AI ↔ Supabase, Scripts ↔ Dashboard) must be:
+
+- Listed in Integration_Specifications.md
+- Tested regularly via defined CI runner
+- Bound by **validate_api_contracts.sh**
+- Include failure fallback scenarios (e.g., if Supabase API fails, retry queue triggers)
+- Logged to audit trail under `integration_failures`
+
+### 9.20 Meta-Validation Framework
+
+Every validation script (e.g., validate_structure.sh) is itself:
+
+- Required to have a test runner verifying false positive/negative thresholds
+- Tracked in `validation_script_log` (new Supabase table)
+- Auto-validates on each update using `validate_validators.sh`
+- Can be bypassed by Brian only via documented emergency override (Genesis_Command.md §9.11)
 
 ---
 
