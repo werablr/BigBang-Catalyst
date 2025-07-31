@@ -603,6 +603,45 @@ Invalid Gate Skip
 
 Block commit, escalate to audit protocol 
 
+### 4.4 Governance Enforcement Hooks
+
+All files subordinate to `Genesis_Command.md` (the Single Source of Truth) must be governed by automated enforcement mechanisms to maintain alignment, audit traceability, and semantic consistency across the project.
+
+#### 4.4.1 Supporting File Regeneration
+
+Any file that is derived from, reflects, or supports content in `Genesis_Command.md` or `Genesis_POAM.md` must be regenerated automatically at the time of Git commit using deterministic automation.
+
+**Examples of governed files:**
+- `Genesis_POAM_Tasks_Structured.md`
+- Dashboard summary data sources
+- Supabase insert scripts (e.g., `template_tasks`, `infra_tasks`)
+- Precompiled audit exports
+- Machine-readable derivative templates
+
+Manual edits to these files are explicitly prohibited.
+
+#### 4.4.2 Enforcement Mechanism
+
+All commits modifying the SSoT or POAM must trigger:
+- Automated regeneration of dependent artifacts
+- Git auto-staging (`git add`) of changed files
+- Structural and semantic validation scripts
+
+The `.git/hooks/pre-commit` mechanism or CI/CD enforcement is required. A commit is blocked if:
+- Regeneration fails
+- Validation fails
+- Derived files are stale or missing
+
+#### 4.4.3 Compliance Requirements
+
+Every derived file must:
+- Be marked `DO NOT EDIT MANUALLY`
+- Include the last synced Git SHA (if applicable)
+- Be traceable to its source file in metadata
+- Be tracked in the POAM as a governed artifact
+
+Failure to comply constitutes a violation of §4.2 Validation Protocols and §6.1 Anti-Conflation Controls.
+
 5. Industrial-Grade Framework Specifications
 5.1 Supabase Schema (Reference & Governance)
 
