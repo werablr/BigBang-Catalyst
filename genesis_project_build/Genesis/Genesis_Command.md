@@ -646,6 +646,15 @@ Failure to comply constitutes a violation of §4.2 Validation Protocols and §6.
 
 All derived artifacts intended for live runtime use (e.g., dashboards, agent orchestration) must synchronize automatically from governed structured source files. For the POAM, this includes mandatory propagation of Genesis_POAM_Tasks_Structured.md into the Supabase poam_tasks table via CI/CD pipeline or local governance hook.
 
+As part of this enforcement, a post-sync validation check must be executed after each successful synchronization. This check compares Supabase contents against the structured POAM file to verify:
+
+- Task count alignment
+- Status field accuracy (e.g., known updates such as Task 2.1.1.1)
+- Hierarchical fidelity via task_id and parent_id
+- Timestamp consistency reflecting most recent commit
+
+Any mismatch shall block the commit and trigger governance review. Validation script must run automatically post-sync and emit results to a log dashboard tile for visual confirmation.
+
 5. Industrial-Grade Framework Specifications
 5.1 Supabase Schema (Reference & Governance)
 
