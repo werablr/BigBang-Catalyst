@@ -236,6 +236,12 @@
 - ✅ Validate Governance Rule Blocking
 - ✅ Validate Human Notification Dispatch
 - ✅ Validate Failure Queue and Retry Mechanism
+
+#### Task 2.1.1.1: Test AI ↔ Supabase Integration Bootstrap
+**Status:** ⏸️ Pending | **Owner:** AI Team | **Source:** Supabase Test Plan
+
+#### Task 2.1.1.2: Validate AI ↔ Supabase Integration Bootstrap
+**Status:** ⏸️ Pending | **Owner:** AI Team | **Source:** Supabase Validation Protocol
 **Status:** 🟡 In Progress | **Owner:** AI Team | **Source:** Genesis_Command.md §7.1, Template Discussion Analysis
 
 **Level B - Universal Template Engineering Subtasks (All Templates):**
