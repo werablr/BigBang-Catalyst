@@ -242,6 +242,9 @@
 
 #### Task 2.1.1.2: Validate AI ↔ Supabase Integration Bootstrap
 **Status:** ⏸️ Pending | **Owner:** AI Team | **Source:** Supabase Validation Protocol
+
+#### Task 2.1.1.3: Sync Structured POAM to Supabase Runtime Table
+**Status:** ⏸️ Pending | **Owner:** AI Team | **Gate:** Gate 2 | **Source:** Genesis_Command.md §4.4.4
 **Status:** 🟡 In Progress | **Owner:** AI Team | **Source:** Genesis_Command.md §7.1, Template Discussion Analysis
 
 **Level B - Universal Template Engineering Subtasks (All Templates):**

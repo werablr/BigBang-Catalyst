@@ -13,6 +13,7 @@
 | 2.1.1 | 2.1 | 2 | Gate 2 | AI ↔ Supabase Integration Bootstrap**   | Unknown | Unknown | Supabase AI Integration Plan (dClaude Final) |
 | 2.1.1.1 | 2.1.1 | 2 | Gate 2 | Test AI ↔ Supabase Integration Bootstrap | ⏸️ Pending | AI Team | Supabase Test Plan |
 | 2.1.1.2 | 2.1.1 | 2 | Gate 2 | Validate AI ↔ Supabase Integration Bootstrap | ⏸️ Pending | AI Team | Supabase Validation Protocol |
+| 2.1.1.3 | 2.1.1 | 2 | Gate 2 | Sync Structured POAM to Supabase Runtime Table | ⏸️ Pending | AI Team | Genesis_Command.md §4.4.4 |
 | 2.2 | 2 | 2 | Gate 4 | Enhanced Infrastructure & Automation** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.1, Gap Analysis |
 | 2.3 | 2 | 2 | Gate 4 | Enhanced Dashboard Creation & Governance Integration** | 🟡 In Progress | AI Team | Genesis_Command.md §9.0, Dashboard Enhancement Requirements |
 | 2.4 | 2 | 2 | Gate 4 | Comprehensive Lifecycle Management Plan** | ⏸️ Pending | AI Team | Genesis_Command.md §1.2, §9.17 |
