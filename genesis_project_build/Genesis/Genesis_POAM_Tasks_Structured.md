@@ -25,6 +25,14 @@
 | 2.10 | 2 | 2 | Gate 2 | Governance Enforcement Hooks & Automation Protocols   | Unknown | Unknown | Genesis_Command.md §4.4, Governance_Automation_Protocols.md |
 | 3.1 | 3 | 3 | Gate 3 | Comprehensive Validation Framework** | ⏸️ Pending | AI Team | Genesis_Command.md §7.1, Enhanced Validation Requirements |
 | 3.2 | 3 | 3 | Gate 3 | Enhanced Dry Run Preparation with Gap Closure** | ⏸️ Pending | AI Team | Genesis_Command.md §7.1, Comprehensive Testing Requirements |
+| 3.3 | 3 | 3 | Gate 3 | Expand Governance Enforcement to All Artifacts** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.1 | 3.3 | 3 | Gate 3 | Identify All Governed Files Needing Sync Enforcement** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.2 | 3.3 | 3 | Gate 3 | Create Structured Derivation Scripts for Each File** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.3 | 3.3 | 3 | Gate 3 | Create Supabase Tables for Each Governed File** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.4 | 3.3 | 3 | Gate 3 | Create Validation Scripts Per Artifact** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.5 | 3.3 | 3 | Gate 3 | Add Pre-commit Enforcement for Each** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.6 | 3.3 | 3 | Gate 3 | Update Dashboard to Reflect Multi-file Sync & Validation Status** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
+| 3.3.7 | 3.3 | 3 | Gate 3 | Final Governance Review and Closeout** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
 | 4.1 | 4 | 4 | Gate 4 | Comprehensive System Dry Run** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.1, Enhanced Testing Requirements |
 | 4.2 | 4 | 4 | Gate 4 | Enhanced Catalyst Framework Finalization & Lifecycle Activation** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.1, §9.17, Enhanced Lifecycle Requirements |
 | 4.3 | 4 | 4 | Gate 4 | Comprehensive Genesis-to-Lifecycle Transition & Project Archival** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §9.17, Enhanced Transition Requirements |
