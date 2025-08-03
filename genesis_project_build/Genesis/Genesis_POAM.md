@@ -1310,7 +1310,7 @@
 
 ---
 
-#### **Task 3.10: Semantic Versioning & Compatibility Governance**
+#### **Task 3.11: Semantic Versioning & Compatibility Governance**
 **Status:** ⏸️ Pending | **Owner:** AI Team | **Source:** Genesis_Command.md §9.18
 
 **Level B Subtasks:**
@@ -1411,7 +1411,80 @@
 
 ---
 
-#### **Task 3.8: Integration Boundary & API Contract Validation**
+#### **Task 3.8: Cryptographic Identity & Signed Agent Ops (MCP, Inter-Agent ACL)**
+**Status:** 🔲 Not Started | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §3.11.8
+
+**Purpose:** Define comprehensive cryptographic identity framework for AI agents with unique machine identities, signed operations, Model Context Protocol (MCP) standardization, and Inter-Agent Access Control Lists to ensure authenticated, authorized, and auditable agent interactions.
+
+**Level B Subtasks:**
+- 🔲 **Define a policy for assigning unique machine identities to each AI agent**
+  - Establish machine identity lifecycle management for agent registration, authentication, and decommissioning
+  - Create hierarchical identity structures with role-based identity classification and inheritance
+  - Define identity verification and validation procedures with certificate authority integration
+- 🔲 **Mandate cryptographic validation of all inter-agent requests and system interactions**
+  - Implement digital signature requirements for all agent-to-agent and agent-to-system communications
+  - Establish cryptographic standards (RSA, ECDSA, Ed25519) and key management protocols
+  - Define signature verification procedures with revocation list integration and certificate validation
+- 🔲 **Establish the Model Context Protocol (MCP) as the standard for structured interactions**
+  - Adopt MCP specification for standardized agent communication and tool interaction protocols
+  - Define MCP compliance requirements and validation procedures for all agent interactions
+  - Create MCP extension framework for Genesis-specific functionality and security enhancements
+- 🔲 **Define an Inter-Agent Access Control List (ACL) to govern permissions**
+  - Create granular permission models for agent-to-agent interaction authorization
+  - Establish dynamic ACL management with role-based and attribute-based access controls
+  - Define permission inheritance, delegation, and time-based access control mechanisms
+- 🔲 **Mandate tamper-proof logging of all cryptographically-signed actions**
+  - Implement immutable audit logging with cryptographic integrity verification
+  - Create comprehensive logging schemas for signed operations with full provenance tracking
+  - Establish log verification procedures and tamper detection mechanisms
+
+**Level C Subtasks:**
+- 🔲 **Assign and manage unique machine identities (e.g., JWTs, API keys) for each agent**
+  - Deploy PKI infrastructure with certificate generation, distribution, and lifecycle management
+  - Implement JWT-based identity tokens with claims-based authorization and expiration handling
+  - Create secure key storage and rotation procedures with hardware security module integration
+- 🔲 **Implement a signing mechanism for agent requests to validate their authenticity**
+  - Deploy cryptographic signing libraries with multiple algorithm support and secure key handling
+  - Create request signing standards with timestamp verification and replay attack prevention
+  - Implement signature verification middleware with performance optimization and caching
+- 🔲 **Integrate a tool or library to parse and validate MCP-compliant requests**
+  - Deploy MCP protocol libraries with comprehensive validation and schema enforcement
+  - Create MCP message routing and transformation systems with security policy integration
+  - Implement MCP monitoring and debugging tools with comprehensive logging and metrics
+- 🔲 **Create and enforce an ACL to specify which agents can interact with others**
+  - Implement centralized ACL management system with real-time policy enforcement
+  - Create ACL policy languages with fine-grained permission specification and condition evaluation
+  - Deploy ACL enforcement points with distributed policy evaluation and caching mechanisms
+- 🔲 **Build a tamper-proof audit trail for cryptographically-signed actions**
+  - Implement blockchain or hash-chain based audit logging with immutability guarantees
+  - Create audit log aggregation and analysis systems with anomaly detection and alerting
+  - Deploy log verification tools with integrity checking and forensic analysis capabilities
+
+**Level D - Test & Validate:**
+- 🔲 **Validate that a request from an unsigned or unauthorized agent is rejected**
+  - Conduct comprehensive unauthorized access testing with various attack vectors and bypass attempts
+  - Validate rejection mechanisms and error handling with proper security response procedures
+  - Test enforcement consistency across all system endpoints and interaction points
+- 🔲 **Simulate a forged agent request and confirm it fails cryptographic validation**
+  - Execute signature forgery attacks with various cryptographic attack methodologies
+  - Validate signature verification robustness and tamper detection capabilities
+  - Test replay attack prevention and timestamp validation mechanisms
+- 🔲 **Test that the ACL correctly blocks a non-authorized agent from accessing a specific resource**
+  - Perform comprehensive authorization testing with permission boundary validation
+  - Test ACL policy enforcement across different resource types and access patterns
+  - Validate dynamic permission changes and policy propagation effectiveness
+- 🔲 **Confirm that all cryptographically-signed actions are logged with full provenance**
+  - Verify audit log completeness and integrity with comprehensive coverage validation
+  - Test provenance tracking accuracy and tamper detection capabilities
+  - Validate log correlation and forensic analysis functionality across distributed systems
+- 🔲 **Validate task completion artifacts in Genesis_POAM_Tasks_Structured.md**
+  - Document all implemented cryptographic identity and signing capabilities
+  - Create comprehensive artifact inventory for agent identity and ACL framework
+  - Verify compliance with established security policies and regulatory requirements
+
+---
+
+#### **Task 3.9: Integration Boundary & API Contract Validation**
 **Status:** ⏸️ Pending | **Owner:** AI Team | **Source:** Genesis_Command.md §9.19
 
 **Level B Subtasks:**
@@ -1439,7 +1512,7 @@
 
 ---
 
-#### **Task 3.9: Meta-Validation & Validator Integrity Enforcement**
+#### **Task 3.10: Meta-Validation & Validator Integrity Enforcement**
 **Status:** ⏸️ Pending | **Owner:** Brian Rogers | **Source:** Genesis_Command.md §9.20
 
 **Level B Subtasks:**
