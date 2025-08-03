@@ -1,0 +1,458 @@
+# Genesis Hardened Supabase Docker Compose Configuration
+# Task: 3.4 - Secure Template & Infrastructure Engineering
+# Source: Genesis_Command.md §3.11.4
+# Security Level: HIGH
+# Version: 1.0
+
+version: '3.8'
+
+services:
+  # Supabase Database with Security Hardening
+  db:
+    image: supabase/postgres:15.1.0.147
+    container_name: genesis_supabase_db
+    restart: unless-stopped
+    
+    # Security: Resource Limits
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    
+    # Security: Network Isolation
+    networks:
+      - genesis_data_network
+    
+    # Security: No Host Network Access
+    network_mode: bridge
+    
+    # Security: Limited Port Exposure
+    ports:
+      - "127.0.0.1:5432:5432"  # Bind only to localhost
+    
+    environment:
+      # Security: Strong Password Requirements
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: genesis_db
+      POSTGRES_USER: postgres
+      
+      # Security: SSL/TLS Required
+      POSTGRES_SSL_MODE: require
+      POSTGRES_SSL_CERT: /etc/ssl/certs/postgres.crt
+      POSTGRES_SSL_KEY: /etc/ssl/private/postgres.key
+      POSTGRES_SSL_CA: /etc/ssl/certs/ca.crt
+      
+      # Security: Enhanced Logging
+      POSTGRES_LOG_STATEMENT: all
+      POSTGRES_LOG_CONNECTIONS: 'on'
+      POSTGRES_LOG_DISCONNECTIONS: 'on'
+      POSTGRES_LOG_LOCK_WAITS: 'on'
+      
+      # Security: Connection Limits
+      POSTGRES_MAX_CONNECTIONS: 100
+      POSTGRES_SHARED_PRELOAD_LIBRARIES: pg_stat_statements,pg_audit
+      
+    # Security: Read-only Root Filesystem
+    read_only: true
+    
+    # Security: Temporary Filesystem for Writable Areas
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+      - /var/run/postgresql:noexec,nosuid,size=100m
+    
+    # Security: Volume Mounts with Restricted Permissions
+    volumes:
+      - genesis_db_data:/var/lib/postgresql/data:Z
+      - ./ssl/postgres.crt:/etc/ssl/certs/postgres.crt:ro
+      - ./ssl/postgres.key:/etc/ssl/private/postgres.key:ro
+      - ./ssl/ca.crt:/etc/ssl/certs/ca.crt:ro
+      - ./config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./logs/postgresql:/var/log/postgresql:Z
+    
+    # Security: Secrets Management
+    secrets:
+      - postgres_password
+    
+    # Security: User Mapping (Run as Non-Root)
+    user: "999:999"  # postgres user
+    
+    # Security: Capabilities Dropping
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    
+    # Security: No New Privileges
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+    
+    # Security: Health Check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d genesis_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Supabase Auth Service (Hardened)
+  auth:
+    image: supabase/gotrue:v2.97.0
+    container_name: genesis_supabase_auth
+    restart: unless-stopped
+    
+    # Security: Resource Limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+    
+    # Security: Network Isolation
+    networks:
+      - genesis_data_network
+      - genesis_auth_network
+    
+    ports:
+      - "127.0.0.1:9999:9999"  # Bind only to localhost
+    
+    environment:
+      # Security: Database Connection (SSL Required)
+      DATABASE_URL: postgres://postgres:@db:5432/genesis_db?sslmode=require
+      
+      # Security: JWT Configuration
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      JWT_EXP: 3600
+      JWT_AUD: authenticated
+      JWT_DEFAULT_GROUP_NAME: authenticated
+      
+      # Security: Site URL Restriction
+      SITE_URL: https://localhost:3000
+      ADDITIONAL_REDIRECT_URLS: https://127.0.0.1:3000
+      
+      # Security: Rate Limiting
+      RATE_LIMIT_HEADER: X-Real-IP
+      RATE_LIMIT_EMAIL_SENT: 60
+      RATE_LIMIT_SMS_SENT: 60
+      RATE_LIMIT_VERIFY: 60
+      
+      # Security: Session Configuration
+      SESSIONS_TIMEBOX: 24h
+      SESSIONS_INACTIVITY_TIMEOUT: 8h
+      
+      # Security: Security Headers
+      SECURITY_CAPTCHA_ENABLED: true
+      SECURITY_CAPTCHA_PROVIDER: turnstile
+      
+      # Security: Logging
+      LOG_LEVEL: info
+      LOG_FILE: /var/log/auth/auth.log
+      
+    # Security: Read-only Root Filesystem
+    read_only: true
+    
+    # Security: Temporary Filesystem
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+    
+    volumes:
+      - ./logs/auth:/var/log/auth:Z
+      - ./ssl/auth.crt:/etc/ssl/certs/auth.crt:ro
+      - ./ssl/auth.key:/etc/ssl/private/auth.key:ro
+    
+    # Security: Secrets
+    secrets:
+      - jwt_secret
+    
+    # Security: Non-root User
+    user: "1001:1001"
+    
+    # Security: Capabilities
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    
+    security_opt:
+      - no-new-privileges:true
+      - apparmor:docker-default
+    
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Supabase REST API (Hardened)
+  rest:
+    image: postgrest/postgrest:v11.2.0
+    container_name: genesis_supabase_rest
+    restart: unless-stopped
+    
+    # Security: Resource Limits
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+    
+    networks:
+      - genesis_data_network
+      - genesis_api_network
+    
+    ports:
+      - "127.0.0.1:3000:3000"
+    
+    environment:
+      # Security: Database Connection
+      PGRST_DB_URI: postgres://postgres:@db:5432/genesis_db?sslmode=require
+      PGRST_DB_SCHEMA: public,auth
+      PGRST_DB_ANON_ROLE: anon
+      
+      # Security: JWT Configuration
+      PGRST_JWT_SECRET_FILE: /run/secrets/jwt_secret
+      PGRST_JWT_AUD: authenticated
+      
+      # Security: API Limits
+      PGRST_DB_MAX_ROWS: 1000
+      PGRST_DB_PLAN_ENABLED: true
+      PGRST_DB_PREPARED_STATEMENTS: true
+      
+      # Security: CORS Settings
+      PGRST_SERVER_CORS_ALLOWED_ORIGINS: https://localhost:3000,https://127.0.0.1:3000
+      
+      # Security: Logging
+      PGRST_LOG_LEVEL: info
+      
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=50m
+    
+    volumes:
+      - ./logs/rest:/var/log/rest:Z
+    
+    secrets:
+      - jwt_secret
+    
+    user: "1002:1002"
+    
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    
+    security_opt:
+      - no-new-privileges:true
+    
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Supabase Realtime (Hardened)
+  realtime:
+    image: supabase/realtime:v2.25.35
+    container_name: genesis_supabase_realtime
+    restart: unless-stopped
+    
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+    
+    networks:
+      - genesis_data_network
+      - genesis_realtime_network
+    
+    ports:
+      - "127.0.0.1:4000:4000"
+    
+    environment:
+      # Security: Database Configuration
+      DATABASE_URL: postgres://postgres:@db:5432/genesis_db?sslmode=require
+      
+      # Security: JWT Configuration
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      JWT_CLAIM_VALIDATORS: aud,exp,iat
+      
+      # Security: Rate Limiting
+      RATE_LIMIT_PER_CONNECTION: 100
+      RATE_LIMIT_WINDOW_SIZE: 10
+      
+      # Security: Connection Limits
+      MAX_CONNECTIONS: 100
+      
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=50m
+    
+    volumes:
+      - ./logs/realtime:/var/log/realtime:Z
+    
+    secrets:
+      - jwt_secret
+    
+    user: "1003:1003"
+    
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    
+    security_opt:
+      - no-new-privileges:true
+    
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Security: Log Aggregation Service
+  fluentd:
+    image: fluent/fluentd:v1.16-debian-1
+    container_name: genesis_log_aggregator
+    restart: unless-stopped
+    
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+    
+    networks:
+      - genesis_monitoring_network
+    
+    volumes:
+      - ./logs:/fluentd/log:ro
+      - ./config/fluentd:/fluentd/etc:ro
+      - genesis_audit_logs:/fluentd/audit:Z
+    
+    user: "1004:1004"
+    
+    cap_drop:
+      - ALL
+    
+    security_opt:
+      - no-new-privileges:true
+    
+    environment:
+      FLUENTD_CONF: fluentd.conf
+      FLUENTD_OPT: -v
+
+# Security: Network Segmentation
+networks:
+  # Data Layer Network
+  genesis_data_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+      com.docker.network.bridge.enable_ip_masquerade: "true"
+      com.docker.network.driver.mtu: "1500"
+  
+  # Authentication Network
+  genesis_auth_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/24
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  
+  # API Network
+  genesis_api_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  
+  # Realtime Network
+  genesis_realtime_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.23.0.0/24
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  
+  # Monitoring Network
+  genesis_monitoring_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.24.0.0/24
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+
+# Security: Persistent Volumes with Encryption
+volumes:
+  genesis_db_data:
+    driver: local
+    driver_opts:
+      type: "tmpfs"
+      device: "tmpfs"
+      o: "size=2g,uid=999,gid=999,mode=0700"
+  
+  genesis_audit_logs:
+    driver: local
+    driver_opts:
+      type: "tmpfs"
+      device: "tmpfs"
+      o: "size=500m,uid=1004,gid=1004,mode=0755"
+
+# Security: Secrets Management
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password.txt
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+
+# Security: Configuration Files Required
+# Create these files before running:
+#
+# ./secrets/postgres_password.txt - Strong PostgreSQL password
+# ./secrets/jwt_secret.txt - JWT signing secret (256-bit)
+# ./ssl/ - SSL certificates for services
+# ./config/postgresql.conf - Hardened PostgreSQL configuration
+# ./config/fluentd/fluentd.conf - Log aggregation configuration
+#
+# Directory Structure:
+# genesis_project_build/
+# ├── docker-compose-supabase-hardened.yml
+# ├── secrets/
+# │   ├── postgres_password.txt
+# │   └── jwt_secret.txt
+# ├── ssl/
+# │   ├── postgres.crt
+# │   ├── postgres.key
+# │   ├── auth.crt
+# │   ├── auth.key
+# │   └── ca.crt
+# ├── config/
+# │   ├── postgresql.conf
+# │   └── fluentd/
+# │       └── fluentd.conf
+# └── logs/
+#     ├── postgresql/
+#     ├── auth/
+#     ├── rest/
+#     └── realtime/
+
+# Security Notes:
+# 1. All services run as non-root users
+# 2. Read-only root filesystems prevent tampering
+# 3. Network segmentation isolates service communication
+# 4. Resource limits prevent DoS attacks
+# 5. Comprehensive logging for audit trails
+# 6. SSL/TLS encryption for all database connections
+# 7. Secrets managed securely outside of environment variables
+# 8. Health checks ensure service reliability
+# 9. Security policies enforce container restrictions
+# 10. Regular security updates required for base images

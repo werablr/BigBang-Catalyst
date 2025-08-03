@@ -29,7 +29,7 @@
 | 2.12 | 2 | 2 | Gate 2 | Disaster Recovery & BCP Implementation** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.4 |
 | 2.13 | 2 | 2 | Gate 2 | Security & Threat Management Framework** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.5 |
 | 2.14 | 2 | 2 | Gate 2 | Testing Infrastructure & Automation Environment** | ⏸️ Pending | AI Team | Genesis_Command.md §7.6 |
-| 3.1 | 3 | 3 | Gate 3 | Comprehensive Validation Framework** | ⏸️ Pending | AI Team | Genesis_Command.md §7.1, Enhanced Validation Requirements |
+| 3.1 | 3 | 3 | Gate 3 | AI Agent Security Framework** | Unknown | Brian Rogers | Genesis_Command.md §4.0 |
 | 3.2 | 3 | 3 | Gate 3 | Enhanced Dry Run Preparation with Gap Closure** | ⏸️ Pending | AI Team | Genesis_Command.md §7.1, Comprehensive Testing Requirements |
 | 3.3 | 3 | 3 | Gate 3 | Expand Governance Enforcement to All Artifacts** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
 | 3.3.1 | 3.3 | 3 | Gate 3 | Identify All Governed Files Needing Sync Enforcement** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
@@ -39,9 +39,12 @@
 | 3.3.5 | 3.3 | 3 | Gate 3 | Add Pre-commit Enforcement for Each** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
 | 3.3.6 | 3.3 | 3 | Gate 3 | Update Dashboard to Reflect Multi-file Sync & Validation Status** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
 | 3.3.7 | 3.3 | 3 | Gate 3 | Final Governance Review and Closeout** | ⏸️ Pending | AI Team | Genesis_Command.md §4.5 |
-| 3.4 | 3 | 3 | Gate 3 | Semantic Versioning & Compatibility Governance** | ⏸️ Pending | AI Team | Genesis_Command.md §9.18 |
-| 3.5 | 3 | 3 | Gate 3 | Integration Boundary & API Contract Validation** | ⏸️ Pending | AI Team | Genesis_Command.md §9.19 |
-| 3.6 | 3 | 3 | Gate 3 | Meta-Validation & Validator Integrity Enforcement** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §9.20 |
+| 3.4 | 3 | 3 | Gate 3 | Secure Template & Infrastructure Engineering** | ✅ Complete | Brian Rogers | Genesis_Command.md §3.11.4 |
+| 3.5 | 3 | 3 | Gate 3 | AI Agent Security Framework: Input Validation, Role Isolation** | 🔲 Not Started | Brian Rogers | Genesis_Command.md §3.11.5 |
+| 3.6 | 3 | 3 | Gate 3 | AI Data Lifecycle Security (Encryption, Provenance, Storage)** | 🔲 Not Started | Brian Rogers | Genesis_Command.md §3.11.6 |
+| 3.9 | 3 | 3 | Gate 3 | Semantic Versioning & Compatibility Governance** | ⏸️ Pending | AI Team | Genesis_Command.md §9.18 |
+| 3.7 | 3 | 3 | Gate 3 | Integration Boundary & API Contract Validation** | ⏸️ Pending | AI Team | Genesis_Command.md §9.19 |
+| 3.8 | 3 | 3 | Gate 3 | Meta-Validation & Validator Integrity Enforcement** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §9.20 |
 | 4.1 | 4 | 4 | Gate 4 | Comprehensive System Dry Run** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.1, Enhanced Testing Requirements |
 | 4.2 | 4 | 4 | Gate 4 | Enhanced Catalyst Framework Finalization & Lifecycle Activation** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §7.1, §9.17, Enhanced Lifecycle Requirements |
 | 4.3 | 4 | 4 | Gate 4 | Comprehensive Genesis-to-Lifecycle Transition & Project Archival** | ⏸️ Pending | Brian Rogers | Genesis_Command.md §9.17, Enhanced Transition Requirements |
