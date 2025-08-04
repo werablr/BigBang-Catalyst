@@ -264,6 +264,45 @@ This section forms the single authoritative cybersecurity governance source for 
 
 ---
 
+## 4.0 Security Architecture & Governance
+
+### 4.1 Security Philosophy
+Project Genesis operates under a **security-by-design** mandate where:
+- All components implement zero-trust architecture principles
+- AI agents operate under strict least-privilege controls
+- Security is embedded in templates, not bolted on later
+- Continuous validation and monitoring are mandatory
+
+### 4.2 Army of One + AI Agent Security Model
+**Threat Model**: Single human operator with privileged AI agents requires:
+- Machine identity management for all AI agents
+- Isolation and sandboxing of agent operations  
+- Input validation and output sanitization for all agent interactions
+- Emergency shutdown and access revocation capabilities
+
+### 4.3 AI Agent Security Requirements
+All AI agents must implement:
+- **Input Validation**: Structured JSON inputs, control character filtering
+- **Output Sanitization**: Schema validation, sensitive data scanning
+- **Isolation**: Sandboxed execution environments
+- **Audit Logging**: Complete input/output logging with agent attribution
+- **Emergency Controls**: Immediate access revocation and isolation capabilities
+
+### 4.4 Infrastructure Security Baselines
+- CIS Controls IG1 compliance for all systems
+- Network segmentation with dedicated AI agent zones
+- Encrypted data handling (TLS 1.3+ transit, AES-256 at rest)
+- Automated vulnerability scanning and patch management
+
+### 4.5 Governance Authority
+Brian Rogers retains sole authority over:
+- All security policy modifications
+- AI agent privilege assignments
+- Emergency access revocation
+- Security incident response decisions
+
+---
+
 3.2 Change Request Protocol
 
 All changes must follow this process:
@@ -569,29 +608,36 @@ Strict separation maintained between:
 
 ### 3.9 Infrastructure Tracking
 
-All infrastructure tasks that support Genesis execution — such as dashboard HTML updates, Supabase schema creation, and task orchestration systems — shall be explicitly tracked under Gate 2 of the POAM (phases 2.1-2.8).
+All infrastructure tasks that support Genesis execution — such as dashboard HTML updates, Supabase schema creation, and task orchestration systems — shall be explicitly tracked under Gate 2 of the POAM (phases 2.1-2.14).
 
 **Phase 2 Infrastructure Tasks:**
 - 2.1: Template Engineering & Creation Framework
 - 2.2: Enhanced Infrastructure & Automation  
 - 2.3: Enhanced Dashboard Creation & Governance Integration
 - 2.4: Comprehensive Lifecycle Management Plan
+- 2.5: Local Supabase Governance Integration
 - 2.6: Add Infra Task Governance to SSoT
 - 2.7: Add Infra Activity Log Entries
 - 2.8: Confirm Infra Task Visibility in Dashboard
+- 2.9: Framework Adoption Guide & Training Materials
+- 2.10: Governance Enforcement Hooks & Automation Protocols
+- 2.11: Data Migration & Rollback Framework
+- 2.12: Disaster Recovery & BCP Implementation
+- 2.13: Security & Threat Management Framework
+- 2.14: Testing Infrastructure & Automation Environment
 
 These tasks are stored in the `infra_tasks` table in Supabase and visualized in the Genesis Dashboard under Gate 2 alongside core POAM tasks.
 
-**Gate Linkage Rules:**
+**Gate Linkage Rules for Infrastructure Tasks:**
 All infrastructure changes must be:
 
-1. Assigned phase_id: 2 and gate: "Gate 2"
-2. Include source reference to this section (Genesis_Command.md §3.9)
-3. Scoped and defined with a clear phase and owner  
-4. Represented in the Genesis Dashboard under Gate 2
-5. Logged in the Genesis Project Log upon execution  
-6. End with Test and Validate subtasks per governance requirements
-7. Aligned with governance described in this Genesis_Command.md file
+1.  Assigned `phase_id: 2` and `gate: "Gate 2"`.
+2.  Include `source` reference to this section (`Genesis_Command.md §3.9`).
+3.  Scoped and defined with a clear phase and owner.
+4.  Represented in the Genesis Dashboard under Gate 2.
+5.  Logged in the Genesis Project Log upon execution.
+6.  End with **Test** and **Validate** subtasks per governance requirements.
+7.  Aligned with governance described in this `Genesis_Command.md` file.
 
 This ensures infrastructure buildout is first-class and governed like any other deliverable.
 
